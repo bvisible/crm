@@ -394,6 +394,8 @@ import {
 import Draggable from 'vuedraggable'
 import _ from 'lodash'
 import { importListFilters, withoutImportQuery } from '@/utils/dataImport'
+//// Neoffice — a reload asked while the list loads waits for it (utils/whenIdle.js)
+import { whenIdle } from '@/utils/whenIdle'
 import ImportIcon from '~icons/lucide/import'
 
 const props = defineProps({
@@ -1772,13 +1774,17 @@ watch(
       return
     }
     if (_.isEqual(value, old_value)) return
-    reload()
+    //// Neoffice — the views arrive while the first list loads when the page is opened by its link or
+    //// reloaded: reload() returned on the request in flight and the default list stayed under the
+    //// view's name. The reload now waits for that request (utils/whenIdle.js).
+    whenIdle(isLoading, reload)
   },
   { deep: true },
 )
 
 watch([() => route, () => route.params.viewType], (value, old_value) => {
   if (value[0] === old_value[0] && value[1] === value[0]) return
-  reload()
+  //// Neoffice — a view type changed while a list loads is applied once it is back (utils/whenIdle.js)
+  whenIdle(isLoading, reload)
 })
 </script>

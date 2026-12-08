@@ -77,6 +77,8 @@
                       <div
                         class="grid min-h-[28px] flex-1 items-center overflow-hidden text-base"
                       >
+                        <!-- //// Neoffice — a long read-only text wraps on as many lines as it needs (min-h-7, not
+                             h-7): in a 28 px row a visitor's message was cut to two half lines. -->
                         <div
                           v-if="
                             field.read_only &&
@@ -97,16 +99,17 @@
                               'Text Editor',
                             ].includes(field.fieldtype)
                           "
-                          class="flex h-7 cursor-pointer items-center px-2 py-1 text-ink-gray-5"
+                          class="flex cursor-pointer items-center px-2 py-1 text-ink-gray-5"
+                          :class="
+                            isTextareaField(field)
+                              ? 'min-h-7 whitespace-pre-wrap break-words'
+                              : 'h-7'
+                          "
                         >
-                          <!-- //// Neoffice — a read-only Select shows its option translated (« Entrée par : Person » stayed English) -->
+                          <!-- //// Neoffice — a read-only value reads as the lists show it: a Select translated, a date in the user's format (utils/readOnlyValue.js) -->
                           <Tooltip :text="__(field.tooltip)">
                             <div>
-                              {{
-                                field.fieldtype === 'Select'
-                                  ? __(doc[field.fieldname])
-                                  : doc[field.fieldname]
-                              }}
+                              {{ readOnlyValue(field, doc[field.fieldname]) }}
                             </div>
                           </Tooltip>
                         </div>
@@ -456,6 +459,8 @@ import {
   interpolateTemplate,
 } from '@/utils'
 import { flt } from '@/utils/numberFormat.js'
+//// Neoffice — the side panel's read-only value, formatted (utils/readOnlyValue.js)
+import { readOnlyValue } from '@/utils/readOnlyValue'
 import {
   Checkbox,
   DatePicker,
