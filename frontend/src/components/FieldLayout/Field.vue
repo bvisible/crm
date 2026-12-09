@@ -314,9 +314,10 @@
       :disabled="Boolean(field.disabled)"
       @change="(v) => fieldChange(v, field)"
     />
+    <!-- //// Neoffice — a Phone field is a text input that nothing tells apart from any other: `type="tel"` is what lets the theme's one phone field (flag, country list, Switzerland first, a bad number refused) take it over. Nothing else changes: the value is still the text the user typed. To remove if the upstream control ever types a phone field `tel` itself. -->
     <FormControl
       v-else-if="field.options === 'Phone'"
-      type="text"
+      type="tel"
       :placeholder="getPlaceholder(field)"
       :value="data[field.fieldname]"
       :disabled="Boolean(field.disabled)"
