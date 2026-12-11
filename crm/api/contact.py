@@ -42,7 +42,8 @@ def get_linked_deals(contact: str):
 		"CRM Deal",
 		filters=[["CRM Contacts", "contact", "=", contact]],
 		fields=["name"],
-		order_by="modified desc",
+		# //// Neoffice — the child table has a `modified` column too: unqualified, MariaDB answers "ambiguous" (1052)
+		order_by="`tabCRM Deal`.modified desc",
 		distinct=True,
 	)
 
