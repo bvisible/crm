@@ -94,7 +94,7 @@ class TestCRMInvitation(FrappeTestCase):
 		self.assertIn("/update-password?key=", frappe.local.response["location"])
 
 	def test_accept_invitation_logs_in_existing_user(self):
-		"""An existing user already has a password, so log them straight in."""
+		"""An existing user already has a password, so no password is set: they land in the CRM."""
 		from crm.api import accept_invitation
 
 		frappe.get_doc(
@@ -106,10 +106,18 @@ class TestCRMInvitation(FrappeTestCase):
 		).insert(ignore_permissions=True)
 		invitation = self.make_invitation(email="existing-invitee@example.com")
 
+		# //// Neoffice — upstream version-15 signs the invitee in with the key alone, so the link signs ANYONE
+		# //// in as that existing account (and as a System User). The key now only goes through for the
+		# //// invitee's own session: here the invitee is signed in, `login_as` is never called and a
+		# //// signed-out visitor is sent to the login page (test_neoffice_security_ports.py).
+		# //// Contract `accept_invitation` in the fork manifest: drop when upstream version-15 carries the same.
+		frappe.set_user("existing-invitee@example.com")
+		self.addCleanup(frappe.set_user, "Administrator")
 		with patch.object(frappe.local, "login_manager", create=True) as login_manager:
 			accept_invitation(key=invitation.key)
 
-		login_manager.login_as.assert_called_once_with("existing-invitee@example.com")
+		# //// Neoffice — the key no longer signs anyone in
+		login_manager.login_as.assert_not_called()
 		self.assertEqual(frappe.local.response["location"], "/crm")
 
 	def test_desk_accept_mails_new_user_a_set_password_link(self):
