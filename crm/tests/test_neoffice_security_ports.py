@@ -17,9 +17,9 @@ OTHER = "ports.other@example.com"
 
 
 class TestSecurityPorts(CRMTestCase):
-	@classmethod
-	def setUpClass(cls):
-		super().setUpClass()
+	# The accounts are made for each test: `tearDown` rolls the database back, which would take them away after the first one.
+	def setUp(self):
+		super().setUp()
 		make_user(OWNER, roles=["Sales User"])
 		make_user(OTHER, roles=["Sales User"])
 
