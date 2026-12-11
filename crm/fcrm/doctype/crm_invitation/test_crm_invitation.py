@@ -1,12 +1,16 @@
 # Copyright (c) 2024, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
-from contextlib import contextmanager  # //// Neoffice — for the faked site name of the invitation tests (16.10)
+from contextlib import (
+	contextmanager,  # //// Neoffice — for the faked site name of the invitation tests (16.10)
+)
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, now
+
+from crm.permissions.test_org_hierarchy import make_user
 
 
 class TestCRMInvitation(FrappeTestCase):
@@ -201,3 +205,69 @@ class TestCRMInvitation(FrappeTestCase):
 		)
 		self.assertIn("You have been invited to join Neoffice CRM", html)
 		self.assertNotIn("Frappe", html)
+
+	# //// Neoffice — upstream's tests of the invitation controller (merge of 2026-12-11), appended after our tests above
+	def set_sales_manager(self):
+		frappe.set_user(make_user("invitation.manager@example.com", ["Sales Manager"]).name)
+		self.addCleanup(frappe.set_user, "Administrator")
+
+	def test_sales_manager_can_only_invite_sales_users(self):
+		self.set_sales_manager()
+
+		for role in ("System Manager", "Sales Manager"):
+			with self.assertRaises(frappe.PermissionError):
+				self.insert_as_session_user(email=f"{role.split()[0].lower()}@example.com", role=role)
+
+		invitation = self.insert_as_session_user(email="sales.user@example.com", role="Sales User")
+		self.assertTrue(frappe.db.get_value("CRM Invitation", invitation.name, "key"))
+
+	def test_system_manager_can_invite_any_role(self):
+		for role in ("System Manager", "Sales Manager", "Sales User"):
+			invitation = self.insert_as_session_user(
+				email=f"{role.split()[0].lower()}@example.com", role=role
+			)
+			self.assertTrue(invitation.key)
+
+	def test_role_and_email_cannot_change_after_insert(self):
+		invitation = self.make_invitation(email="sales.user@example.com")
+		self.set_sales_manager()
+
+		invitation = frappe.get_doc("CRM Invitation", invitation.name)
+		invitation.role = "System Manager"
+		with self.assertRaises(frappe.CannotChangeConstantError):
+			invitation.save()
+
+		invitation.reload()
+		invitation.email = "other@example.com"
+		with self.assertRaises(frappe.CannotChangeConstantError):
+			invitation.save()
+
+	def test_key_is_only_exposed_through_the_invite(self):
+		from frappe.client import get as client_get
+
+		invitation = self.make_invitation(email="sales.user@example.com")
+		key = invitation.key
+		self.set_sales_manager()
+
+		self.assertIsNone(client_get("CRM Invitation", invitation.name).get("key"))
+
+		doc = frappe.get_doc("CRM Invitation", invitation.name)
+		doc.key = "changed"
+		doc.save()
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "key"), key)
+
+	def test_guest_can_accept_system_manager_invite(self):
+		from crm.api import accept_invitation
+
+		invitation = self.make_invitation(email="admin.invitee@example.com", role="System Manager")
+		frappe.set_user("Guest")
+		self.addCleanup(frappe.set_user, "Administrator")
+
+		accept_invitation(key=invitation.key)
+
+		frappe.set_user("Administrator")
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "status"), "Accepted")
+
+	def insert_as_session_user(self, email, role):
+		with patch.object(frappe, "sendmail"):
+			return frappe.get_doc(doctype="CRM Invitation", email=email, role=role).insert()

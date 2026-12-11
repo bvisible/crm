@@ -13601,3 +13601,8 @@ msgstr "{0} {1} existe déjà"
 #: crm/api/dashboard.py:728
 msgid "Forecasted"
 msgstr "Prévisionnel"
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py:128
+#, python-brace-format
+msgid "You are not allowed to invite {0}"
+msgstr "Vous n'êtes pas autorisé(e) à inviter un utilisateur ayant le rôle {0}"

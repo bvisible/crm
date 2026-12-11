@@ -16,6 +16,21 @@ Tooling: `bvisible/neoffice-ci` → `scripts/fork_markers.py`
 Fork `bvisible/crm`, branch `version-15`. Upstream `frappe/crm` (default branch `develop`;
 we track its `version-15` branch since 2026-11-13; `main` and its v1.x tags before).
 
+### Fork contracts (`scripts/fork_contracts.py` of `bvisible/neoffice-ci`)
+
+The security fixes below are ports from upstream `develop`: version-15 had not got them at v15.1.1 (2026-12-11). If a
+row turns red, upstream put the old code back (or moved it): read the merge, keep the fix.
+
+| Contract | Rule | Pattern | Why |
+| --- | --- | --- | --- |
+| `crm/api/__init__.py` | present | `frappe\.session\.user != invitation\.email` | 2026-12-11: a guest with the key of an invitation for an account that already exists was logged in as that account (`accept_invitation`, `allow_guest`); the owner signs in first |
+| `crm/api/__init__.py` | absent | `login_as\(invitation\.email\)` | same: no `login_as` from a guest request |
+| `crm/fcrm/doctype/crm_invitation/crm_invitation.py` | present | `frappe\.only_for\("System Manager"\)` | 2026-12-11: only a System Manager accepts, from the desk, the invitation of an account that already exists |
+| `crm/api/contact.py` | present | `filters=\[\["CRM Contacts", "contact", "=", contact\]\]` | 2026-12-11: `get_linked_deals` reads the deals through `get_list` (permissions applied), not `get_cached_doc` |
+| `crm/api/todo.py` | present | `def assignment_changed\(doc\)` | 2026-12-11: editing an existing ToDo to another lead, deal or assignee is checked like a new assignment |
+| `frontend/src/components/UserDropdown.vue` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` |
+| `frontend/src/components/UserDropdown.vue` | present | `safeRoute\(_item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s) (no `javascript:`) |
+
 ### French pass on the representatives' screens, 2026-11-18
 
 What a French desk still showed in English, or in the wrong words, on the lists, the lead and deal sheets, the tasks and the notes. Every code
@@ -32,6 +47,21 @@ hunk carries its own `//// Neoffice` comment; what a comment cannot say:
 | **The assignment box lists the team** | `Controls/Link.vue` sends a search of the CRM's users (a `name in [...]` filter on the User doctype: « Attribuer à », the owner fields) to `crm.api.session.search_crm_users` (added, with its test). Frappe's `search_link` answers a desk user who may not read the User doctype with the account itself and nobody else: a manager could assign a prospect to no representative. Drop when the User doctype lets the CRM's roles search their colleagues. |
 | **Read-only Select** | the side panel shows a read-only Select field (« Entrée par ») with its option translated. |
 | **Not done** | the editor toolbar's « Heading » and table buttons (frappe-ui's TextEditor), dayjs's English month names in the call log. |
+
+### Merge record — upstream `version-15` v15.1.1, 2026-12-11
+
+**BASE is now upstream `version-15` at `1e7f7cb7e`** (tag `v15.1.1`, "chore(release): Bumped to Version 15.1.1"), merged on
+top of `844c00757` (2026-11-12): 104 upstream commits, one conflicting file (`crm/fcrm/doctype/crm_invitation/test_crm_invitation.py`,
+both sides appended tests at the end of the class: both kept). Measure the next merge with
+`git merge-tree --write-tree origin/version-15 upstream/version-15`.
+
+| | |
+|---|---|
+| **Absorbed upstream** | invitations validated in the controller (role checked on the server, `key` readable only through the invite, role and e-mail fixed after insert), permission checks before bulk delete, only managers change quick filters, permlevel fields hidden from the activity timeline, `get_deal_contacts` returning every e-mail and phone, the Twilio and Exotel recording proxy authenticating its caller. |
+| **Security ports from `develop`, marked and under contract** | `accept_invitation` (an existing account is no longer logged in by a guest; the sign-in page comes first), the desk method `accept_invitation` (System Manager only for an existing account), `get_linked_deals` (deals read with their permissions), the ToDo `validate` (every change of record or assignee is an assignment anew), the saved SVG icon and the saved route of a menu row. Upstream's other `develop` change to the ToDo hooks (a co-assignee no longer takes the lead's owner) is a behaviour change, not a security fix: not ported. |
+| **Migration** | one patch (`add_user_email_subject_fields`), `crm_deal.json`, `crm_invitation.json` and `crm_view_settings.json` change: `bench migrate` is required. |
+| **Front** | sources changed (grouped lists, e-mail subject settings, deal contact details): the committed build under `crm/public/frontend/` is rebuilt by the `build-frontend` workflow after the push (never by hand). |
+| **French catalogue** | one new msgid (`You are not allowed to invite {0}`, replacing the two old sentences), translated by the PO tool. |
 
 ### Merge record — upstream `version-15` (v15.0.1 and its hotfixes), 2026-11-13
 

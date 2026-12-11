@@ -5,16 +5,33 @@ from crm.fcrm.doctype.crm_notification.crm_notification import notify_user
 
 
 def validate(doc, method):
-	"""Require write access when directly assigning a CRM lead or deal."""
-	# assign_to and assignment rules insert with ignore_permissions after their
-	# own permission check.
+	"""Require write access when a ToDo starts to assign a CRM lead or deal."""
+	# assign_to and assignment rules save with ignore_permissions after their own permission check.
+	# //// Neoffice — security port from upstream `develop` (not in upstream version-15 at v15.1.1): the check ran
+	# //// for a NEW ToDo only, so whoever may edit an existing ToDo (its assignee) pointed it at another lead or
+	# //// deal, or handed it to someone else, and an open ToDo gives its assignee access to the record. Each edit
+	# //// that changes the record or the assignee is an assignment anew (`assignment_changed`).
+	# //// Drop when upstream version-15 carries it (contract `assignment_changed` in the fork manifest).
 	if (
-		doc.is_new()
-		and doc.reference_type in ["CRM Lead", "CRM Deal"]
+		doc.reference_type in ["CRM Lead", "CRM Deal"]
 		and doc.reference_name
 		and not doc.flags.ignore_permissions
+		# //// Neoffice — an edit that changes the record or the assignee is checked too (see above)
+		and (doc.is_new() or assignment_changed(doc))
 	):
 		frappe.get_doc(doc.reference_type, doc.reference_name).check_permission("write")
+
+
+# //// Neoffice — added, as upstream `develop` has it: tells an edit that assigns anew from one that does not
+def assignment_changed(doc):
+	"""An open ToDo gives its assignee access to the record, so each of these edits assigns anew."""
+	before = doc.get_doc_before_save()
+	if not before:
+		return True
+	return any(
+		(before.get(field) or None) != (doc.get(field) or None)
+		for field in ["reference_type", "reference_name", "allocated_to"]
+	) or (before.status == "Cancelled" and doc.status != "Cancelled")
 
 
 def after_insert(doc, method):

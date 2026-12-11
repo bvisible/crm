@@ -58,6 +58,7 @@ import { confirmLoginToFrappeCloud } from '@/composables/frappecloud'
 import { useCloudSettings } from '@/composables/cloudSettings'
 import CreditCardIcon from '~icons/lucide/credit-card'
 import { spriteIcon } from '@/utils/spriteIcon'
+import { sanitizeHTML } from '@/utils' //// Neoffice — for the saved SVG icon of a menu row
 import { createResource, Dropdown } from 'frappe-ui'
 import { computed, h, markRaw } from 'vue'
 
@@ -110,11 +111,26 @@ const dropdownItems = computed(() => {
   return _dropdownItems
 })
 
+//// Neoffice — added (upstream `develop` has the same helper in `composables/appMenu.js`): the link as an absolute
+//// http(s) address, or '' for anything else, such as `javascript:`.
+function safeRoute(route) {
+  if (typeof route !== 'string' || !route) return ''
+  try {
+    const url = new URL(route, window.location.origin)
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : ''
+  } catch {
+    return ''
+  }
+}
+
 function dropdownItemObj(item) {
   let _item = JSON.parse(JSON.stringify(item))
   let icon = _item.icon || 'external-link'
   if (typeof icon === 'string' && icon.startsWith('<svg')) {
-    icon = markRaw(h('div', { innerHTML: icon }))
+    //// Neoffice — security port from upstream `develop` (not in version-15 at v15.1.1): the saved SVG of a menu
+    //// row went into `innerHTML` as it was, so `<svg onload=…>` ran for every user who opened the menu; it is
+    //// cleaned like every other saved HTML of this app. Drop when version-15 does it (contract `sanitizeHTML(icon)`).
+    icon = markRaw(h('div', { innerHTML: sanitizeHTML(icon) }))
   }
   _item.icon = spriteIcon(icon)
 
@@ -125,8 +141,12 @@ function dropdownItemObj(item) {
   return {
     icon: _item.icon,
     label: __(_item.label),
-    onClick: () =>
-      window.open(_item.route, _item.open_in_new_window ? '_blank' : ''),
+    //// Neoffice — security port from upstream `develop` (not in version-15 at v15.1.1): a saved route such as
+    //// `javascript:…` was handed to `window.open`; only an http(s) address is opened (contract `safeRoute(`).
+    onClick: () => {
+      const href = safeRoute(_item.route)
+      if (href) window.open(href, _item.open_in_new_window ? '_blank' : '')
+    },
   }
 }
 

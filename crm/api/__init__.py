@@ -1,3 +1,5 @@
+from urllib.parse import urlencode  # //// Neoffice — for the sign-in redirect of `accept_invitation`
+
 import frappe
 from bs4 import BeautifulSoup
 from frappe import _
@@ -108,6 +110,18 @@ def accept_invitation(key: str | None = None):
 	if not result:
 		frappe.throw(_("Invalid or expired key"))
 	invitation = frappe.get_doc("CRM Invitation", result[0])
+
+	# //// Neoffice — security port from upstream `develop` (not in upstream version-15 at v15.1.1): a guest holding
+	# //// the key of an invitation for an ACCOUNT THAT ALREADY EXISTS was logged in as that account
+	# //// (`login_as`, below) with no password or second factor, and the role was added to it before anyone had
+	# //// signed in. The account owner signs in first; the same link, once signed in, accepts the invitation.
+	# //// Drop when upstream version-15 carries this branch (contract `accept_invitation` in the fork manifest).
+	if frappe.db.exists("User", invitation.email) and frappe.session.user != invitation.email:
+		accept_url = f"/api/method/crm.api.accept_invitation?key={key}"
+		frappe.local.response["type"] = "redirect"
+		frappe.local.response["location"] = "/login?" + urlencode({"redirect-to": accept_url})
+		return
+
 	is_new_user = invitation.accept()
 	invitation.reload()
 
@@ -128,24 +142,17 @@ def accept_invitation(key: str | None = None):
 				getattr(user, "_reset_password", None) or user.reset_password
 			)()
 		else:
-			frappe.local.login_manager.login_as(invitation.email)
+			# //// Neoffice — no `login_as` any more: the guard above lets an existing account through only when it
+			# //// is already the signed-in user. Upstream `develop` made the same change.
 			frappe.local.response["location"] = "/crm"
 
 
 @frappe.whitelist()
 def invite_by_email(emails: str, role: str):
+	from crm.fcrm.doctype.crm_invitation.crm_invitation import validate_can_invite
+
 	frappe.only_for(["Sales Manager", "System Manager"], True)
-
-	user_roles = frappe.get_roles(frappe.session.user)
-
-	if role == "System Manager" and "System Manager" not in user_roles:
-		frappe.throw(_("You are not allowed to invite System Managers"), frappe.PermissionError)
-
-	if role == "Sales Manager" and "System Manager" not in user_roles:
-		frappe.throw(_("You are not allowed to invite Sales Managers"), frappe.PermissionError)
-
-	if role not in ["System Manager", "Sales Manager", "Sales User"]:
-		frappe.throw(_("Cannot invite for this role"), frappe.PermissionError)
+	validate_can_invite(role)
 
 	if not emails:
 		return

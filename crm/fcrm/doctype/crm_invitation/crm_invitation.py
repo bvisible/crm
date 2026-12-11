@@ -30,9 +30,14 @@ class CRMInvitation(Document):
 		frappe.utils.validate_email_address(self.email, True)
 		self.validate_existing_user()
 
-		self.key = frappe.generate_hash(length=12)
 		self.invited_by = frappe.session.user
 		self.status = "Pending"
+
+	def validate(self):
+		if self.is_new():
+			validate_can_invite(self.role)
+			# not in before_insert, permlevel fields are reset right after it for users without access
+			self.key = frappe.generate_hash(length=12)
 
 	def after_insert(self):
 		self.invite_via_email()
@@ -63,6 +68,11 @@ class CRMInvitation(Document):
 	@frappe.whitelist()
 	def accept_invitation(self):
 		frappe.only_for(["System Manager", "Sales Manager"], True)
+		# //// Neoffice — security port from upstream `develop` (not in version-15 at v15.1.1): a Sales Manager
+		# //// accepted, from the desk, an invitation for an account that already exists and so gave a role to a
+		# //// colleague's account. Only a System Manager does that. Drop when version-15 carries it (contract).
+		if frappe.db.exists("User", self.email):
+			frappe.only_for("System Manager")
 		if self.accept():
 			# the invitee was not around to set a password, mail them a link to do it
 			frappe.get_doc("User", self.email).send_welcome_mail_to_user()
@@ -119,6 +129,14 @@ class CRMInvitation(Document):
 			return user, True
 
 		return frappe.get_doc("User", self.email), False
+
+
+def validate_can_invite(role: str):
+	if role not in ("System Manager", "Sales Manager", "Sales User"):
+		frappe.throw(_("Cannot invite for this role"), frappe.PermissionError)
+
+	if role != "Sales User" and "System Manager" not in frappe.get_roles():
+		frappe.throw(_("You are not allowed to invite {0}").format(_(role)), frappe.PermissionError)
 
 
 def expire_invitations():
