@@ -18,7 +18,11 @@ except ImportError:
 from frappe.model.document import Document
 from frappe.utils import validate_email_address
 
+from crm.api.whatsapp import is_whatsapp_installed
+from crm.api.whatsapp_conversation import move_conversations
+from crm.api.whatsapp_number_change import apply_number_change, check_number_change
 from crm.automation.events import emit_lead_converted
+from crm.fcrm.doctype.crm_products.crm_products import set_product_totals
 from crm.fcrm.doctype.crm_service_level_agreement.utils import get_sla
 from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import (
 	add_status_change_log,
@@ -44,6 +48,7 @@ class CRMLead(Document):
 		from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import CRMStatusChangeLog
 
 		annual_revenue: DF.Currency
+		awaiting_reply_since: DF.Datetime | None
 		communication_status: DF.Link | None
 		converted: DF.Check
 		email: DF.Data | None
@@ -56,7 +61,9 @@ class CRMLead(Document):
 		image: DF.AttachImage | None
 		industry: DF.Link | None
 		job_title: DF.Data | None
+		last_inbound_at: DF.Datetime | None
 		last_name: DF.Data | None
+		last_outbound_at: DF.Datetime | None
 		last_responded_on: DF.Datetime | None
 		last_response_time: DF.Duration | None
 		lead_name: DF.Data | None
@@ -104,6 +111,8 @@ class CRMLead(Document):
 		self.validate_email()
 		self.validate_unique_fields()
 		self.validate_lost_reason()
+		set_product_totals(self)
+		check_number_change(self)
 		if not self.is_new() and self.has_value_changed("lead_owner") and self.lead_owner:
 			self.share_with_agent(self.lead_owner)
 			self.assign_agent(self.lead_owner)
@@ -123,6 +132,9 @@ class CRMLead(Document):
 
 	def before_save(self):
 		self.apply_sla()
+
+	def on_update(self):
+		apply_number_change(self)
 
 	def validate_status(self):
 		if self.is_new() and not self.status:
@@ -562,13 +574,13 @@ def convert_to_deal(
 	deal: str | dict | None = None,
 	existing_contact: str | None = None,
 	existing_organization: str | None = None,
-	if_converted: str = "Create",
+	if_converted: str = "Fail",
 ):
 	"""Convert a Lead into a Deal.
 
-	`if_converted` decides what an already-converted Lead does: "Create" (the interactive
-	default) makes another Deal, "Return Existing" replays the first one - which is what makes
-	an automation retry idempotent - and "Fail" refuses.
+	`if_converted` decides what an already-converted Lead does: "Fail" (the default) refuses,
+	"Return Existing" replays the first one - which is what makes an automation retry
+	idempotent - and "Create" makes another Deal.
 	"""
 	validate_conversion_access(lead, doc)
 	lead = lock_lead(lead)
@@ -582,6 +594,8 @@ def convert_to_deal(
 	organization = lead.create_organization(existing_organization)
 	new_deal = lead.create_deal(contact, organization, deal)
 	mark_converted(lead)
+	if is_whatsapp_installed():
+		move_conversations("CRM Lead", lead.name, "CRM Deal", new_deal)
 	emit_lead_converted(lead, new_deal, contact, organization)
 	return new_deal
 

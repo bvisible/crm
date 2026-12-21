@@ -9,13 +9,13 @@ from frappe import _
 # //// the body — same signature, same kwargs — so the bare import raised
 # //// ImportError and this DocType controller would not load at all. Drop this
 # //// shim the day our frappe fork is brought up to current version-15.
-try:
-	from frappe.desk.form.assign_to import _add as assign
-except ImportError:
-	from frappe.desk.form.assign_to import add as assign
+# //// Neoffice (16) — Frappe 16 has `_add`: the shim is gone, upstream's import is back.
+from frappe.desk.form.assign_to import _add as assign
 from frappe.model.document import Document
 
 from crm.api.exchange_rate import get_exchange_rate
+from crm.api.whatsapp_number_change import apply_number_change, check_number_change
+from crm.fcrm.doctype.crm_products.crm_products import set_product_totals
 from crm.fcrm.doctype.crm_service_level_agreement.utils import get_sla
 from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import add_status_change_log
 from crm.fcrm.doctype.utils import add_or_remove_lost_reason_section_in_sidepanel
@@ -38,6 +38,7 @@ class CRMDeal(Document):
 		from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import CRMStatusChangeLog
 
 		annual_revenue: DF.Currency
+		awaiting_reply_since: DF.Datetime | None
 		closed_date: DF.Date | None
 		communication_status: DF.Link | None
 		contact: DF.Link | None
@@ -55,7 +56,9 @@ class CRMDeal(Document):
 		gender: DF.Link | None
 		industry: DF.Link | None
 		job_title: DF.Data | None
+		last_inbound_at: DF.Datetime | None
 		last_name: DF.Data | None
+		last_outbound_at: DF.Datetime | None
 		last_responded_on: DF.Datetime | None
 		last_response_time: DF.Duration | None
 		lead: DF.Link | None
@@ -99,6 +102,7 @@ class CRMDeal(Document):
 		self.validate_status()
 		self.set_primary_contact()
 		self.set_primary_email_mobile_no()
+		check_number_change(self)
 		if not self.is_new() and self.has_value_changed("deal_owner") and self.deal_owner:
 			self.share_with_agent(self.deal_owner)
 			self.assign_agent(self.deal_owner)
@@ -114,6 +118,7 @@ class CRMDeal(Document):
 				stage_probability = frappe.db.get_value("CRM Deal Status", self.status, "probability")
 				if stage_probability is not None:
 					self.probability = stage_probability
+		set_product_totals(self)
 		self.validate_forecasting_fields()
 		self.validate_lost_reason()
 		self.update_exchange_rate()
@@ -133,6 +138,9 @@ class CRMDeal(Document):
 
 	def before_save(self):
 		self.apply_sla()
+
+	def on_update(self):
+		apply_number_change(self)
 
 	def validate_status(self):
 		if self.is_new() and not self.status:

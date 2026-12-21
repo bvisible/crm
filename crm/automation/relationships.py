@@ -11,11 +11,7 @@ fields behind them.
 """
 
 import frappe
-
-try:
-	from frappe.automation_engine.relationships import AutomationRelationshipProvider
-except ImportError:  # automation engine ships with frappe v16+
-	AutomationRelationshipProvider = object
+from frappe.automation_engine.relationships import AutomationRelationshipProvider
 
 COMMUNICATION_REFERENCE_DOCTYPES = ["CRM Lead", "CRM Deal"]
 

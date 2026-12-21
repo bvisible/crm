@@ -1,10 +1,10 @@
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from crm.api.doc import get_quick_filters, update_quick_filters
 
 
-class TestUpdateQuickFilters(FrappeTestCase):
+class TestUpdateQuickFilters(IntegrationTestCase):
 	"""Only managers change a doctype's quick filters, and only to its own fields."""
 
 	def setUp(self):
@@ -25,13 +25,8 @@ class TestUpdateQuickFilters(FrappeTestCase):
 	def test_sales_user_cannot_set_quick_filters(self):
 		frappe.set_user("crm.user1@example.com")
 
-		# frappe v15's only_for skips its check while tests run
-		frappe.flags.in_test = False
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				update_quick_filters('["status"]', "[]", "CRM Deal")
-		finally:
-			frappe.flags.in_test = True
+		with self.assertRaises(frappe.PermissionError):
+			update_quick_filters('["status"]', "[]", "CRM Deal")
 
 		self.assertFalse(frappe.db.exists("CRM Global Settings", {"dt": "CRM Deal", "type": "Quick Filters"}))
 

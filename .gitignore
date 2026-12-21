@@ -32,6 +32,7 @@ build
 crm/locale/*.mo
 
 frontend/coverage
+frontend/.cache
 
 e2e/.auth
 test-results

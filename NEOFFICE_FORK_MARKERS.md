@@ -28,8 +28,8 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `crm/fcrm/doctype/crm_invitation/crm_invitation.py` | present | `frappe\.only_for\("System Manager"\)` | 2026-12-11: only a System Manager accepts, from the desk, the invitation of an account that already exists |
 | `crm/api/contact.py` | present | `filters=\[\["CRM Contacts", "contact", "=", contact\]\]` | 2026-12-11: `get_linked_deals` reads the deals through `get_list` (permissions applied), not `get_cached_doc` |
 | `crm/api/todo.py` | present | `def assignment_changed\(doc\)` | 2026-12-11: editing an existing ToDo to another lead, deal or assignee is checked like a new assignment |
-| `frontend/src/components/UserDropdown.vue` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` |
-| `frontend/src/components/UserDropdown.vue` | present | `safeRoute\(_item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s) (no `javascript:`) |
+| `frontend/src/composables/appMenu.js` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` (upstream's own code on version-16) |
+| `frontend/src/composables/appMenu.js` | present | `safeRoute\(item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s), no `javascript:` (upstream's own code on version-16) |
 
 ### French pass on the representatives' screens, 2026-11-18
 

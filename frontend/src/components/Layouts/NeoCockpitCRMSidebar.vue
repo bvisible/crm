@@ -54,6 +54,8 @@ const surfaceApp = {
 //// cockpit showed these entries in English (« Leads », « Deals », « Call Logs »…)
 //// under a French page, and a literal is what the catalogue extraction finds (07.10).
 const LINKS = [
+  //// Neoffice (16) — the Home page upstream 16 added to its own sidebar: our menu replaces that sidebar
+  { label: () => __('Home'), icon: 'lucide-house', to: 'Home' },
   {
     label: () => __('Dashboard'),
     icon: 'lucide-layout-dashboard',

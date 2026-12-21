@@ -76,7 +76,7 @@ The motivation behind building Frappe CRM stems from the need for a simple, cust
 
 -   **Twilio:** Integrate Twilio to make and receive calls from the CRM. You can also record calls. It is a built-in integration.
 -   **Exotel:** Integrate Exotel to make and receive calls via agents mobile phone from the CRM. You can also record calls. It is a built-in integration.
--   **WhatsApp:** Integrate WhatsApp to send and receive messages from the CRM. [Frappe WhatsApp](https://github.com/shridarpatil/frappe_whatsapp) is used for this integration.
+-   **WhatsApp:** Integrate WhatsApp to send and receive messages from the CRM. It needs the optional [WhatsApp](https://github.com/frappe/whatsapp) app. If you add it after CRM, run `bench build --app crm` again.
 -   **ERPNext:** Integrate with [ERPNext](https://erpnext.com) to extend the CRM capabilities to include invoicing, accounting, and more.
 
 ### Under the Hood
@@ -148,6 +148,7 @@ The script will set up a production-ready instance of Frappe CRM with all the ne
     //// the upstream repo would get neither the committed build nor the
     //// NeoCockpit sidebar. Commits 484c49f1 / 3d81d9e8. -->
     ```sh
+    $ bench get-app whatsapp # optional, for WhatsApp; get it before crm so crm builds with it
     $ bench get-app https://github.com/bvisible/crm.git
     $ bench new-site sitename.localhost --install-app crm or bench --site prod.local install-app crm
     $ bench browse sitename.localhost --user Administrator

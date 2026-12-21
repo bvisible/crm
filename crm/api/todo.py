@@ -12,6 +12,7 @@ def validate(doc, method):
 	# //// deal, or handed it to someone else, and an open ToDo gives its assignee access to the record. Each edit
 	# //// that changes the record or the assignee is an assignment anew (`assignment_changed`).
 	# //// Drop when upstream version-15 carries it (contract `assignment_changed` in the fork manifest).
+	# //// Neoffice (16) — upstream 16 carries the same check and `assignment_changed`.
 	if (
 		doc.reference_type in ["CRM Lead", "CRM Deal"]
 		and doc.reference_name

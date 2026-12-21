@@ -93,32 +93,63 @@ class TestCRMInvitation(FrappeTestCase):
 		self.assertEqual(frappe.local.response["type"], "redirect")
 		self.assertIn("/update-password?key=", frappe.local.response["location"])
 
-	def test_accept_invitation_logs_in_existing_user(self):
-		"""An existing user already has a password, so no password is set: they land in the CRM."""
-		from crm.api import accept_invitation
-
-		frappe.get_doc(
+	def make_user(self, email, *roles):
+		user = frappe.get_doc(
 			doctype="User",
 			user_type="System User",
-			email="existing-invitee@example.com",
+			email=email,
 			send_welcome_email=0,
-			first_name="Existing Invitee",
+			first_name=email.split("@")[0],
 		).insert(ignore_permissions=True)
+		if roles:
+			user.add_roles(*roles)
+		return user
+
+	def test_accept_invitation_sends_existing_user_to_login(self):
+		"""An existing user must sign in first, the key alone does not accept or log in."""
+		from crm.api import accept_invitation
+
+		self.make_user("existing-invitee@example.com")
 		invitation = self.make_invitation(email="existing-invitee@example.com")
+
+		with patch.object(frappe.local, "login_manager", create=True) as login_manager:
+			accept_invitation(key=invitation.key)
+
+		login_manager.login_as.assert_not_called()
+		self.assertTrue(frappe.local.response["location"].startswith("/login?redirect-to="))
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "status"), "Pending")
+
+	def test_accept_invitation_sends_signed_in_existing_user_to_crm(self):
+		from crm.api import accept_invitation
+
+		self.make_user("self-invitee@example.com")
+		invitation = self.make_invitation(email="self-invitee@example.com")
+		frappe.set_user("self-invitee@example.com")
+		self.addCleanup(frappe.set_user, "Administrator")
 
 		# //// Neoffice — upstream version-15 signs the invitee in with the key alone, so the link signs ANYONE
 		# //// in as that existing account (and as a System User). The key now only goes through for the
 		# //// invitee's own session: here the invitee is signed in, `login_as` is never called and a
 		# //// signed-out visitor is sent to the login page (test_neoffice_security_ports.py).
 		# //// Contract `accept_invitation` in the fork manifest: drop when upstream version-15 carries the same.
-		frappe.set_user("existing-invitee@example.com")
-		self.addCleanup(frappe.set_user, "Administrator")
+		# //// Neoffice (16) — upstream 16 has these two tests of its own; our assertion is added to the second.
 		with patch.object(frappe.local, "login_manager", create=True) as login_manager:
 			accept_invitation(key=invitation.key)
 
 		# //// Neoffice — the key no longer signs anyone in
 		login_manager.login_as.assert_not_called()
 		self.assertEqual(frappe.local.response["location"], "/crm")
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "status"), "Accepted")
+
+	def test_sales_manager_cannot_desk_accept_for_existing_user(self):
+		self.make_user("desk-target@example.com")
+		invitation = self.make_invitation(email="desk-target@example.com")
+		self.make_user("desk-sales-manager@example.com", "Sales Manager", "Sales User")
+		frappe.set_user("desk-sales-manager@example.com")
+		self.addCleanup(frappe.set_user, "Administrator")
+
+		with self.assertRaises(frappe.PermissionError):
+			invitation.accept_invitation()
 
 	def test_desk_accept_mails_new_user_a_set_password_link(self):
 		invitation = self.make_invitation(email="desk-invitee@example.com")
@@ -279,3 +310,34 @@ class TestCRMInvitation(FrappeTestCase):
 	def insert_as_session_user(self, email, role):
 		with patch.object(frappe, "sendmail"):
 			return frappe.get_doc(doctype="CRM Invitation", email=email, role=role).insert()
+
+	def test_invite_by_email_reinvites_after_expiry(self):
+		from crm.api import invite_by_email
+
+		expired = self.make_invitation(email="expired.invitee@example.com")
+		frappe.db.set_value("CRM Invitation", expired.name, "status", "Expired")
+		self.make_invitation(email="pending.invitee@example.com")
+
+		with patch.object(frappe, "sendmail"):
+			result = invite_by_email("expired.invitee@example.com, pending.invitee@example.com", "Sales User")
+
+		self.assertEqual(result["to_invite"], ["expired.invitee@example.com"])
+		self.assertEqual(result["existing_invites"], ["pending.invitee@example.com"])
+		self.assertTrue(
+			frappe.db.exists("CRM Invitation", {"email": "expired.invitee@example.com", "status": "Pending"})
+		)
+
+	def test_invite_by_email_reinvites_when_pending_invitation_is_past_expiry(self):
+		"""The daily expiry job may not have run yet, so a stale Pending invite must not block a new one."""
+		from crm.api import invite_by_email
+
+		stale = self.make_invitation(email="stale.invitee@example.com")
+		frappe.db.set_value(
+			"CRM Invitation", stale.name, "creation", add_days(now(), -4), update_modified=False
+		)
+
+		with patch.object(frappe, "sendmail"):
+			result = invite_by_email("stale.invitee@example.com", "Sales User")
+
+		self.assertEqual(result["to_invite"], ["stale.invitee@example.com"])
+		self.assertEqual(frappe.db.get_value("CRM Invitation", stale.name, "status"), "Expired")

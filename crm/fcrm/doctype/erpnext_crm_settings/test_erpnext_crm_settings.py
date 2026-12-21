@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
 
 import frappe
+from frappe.tests import IntegrationTestCase, UnitTestCase
 
 from crm.fcrm.doctype.erpnext_crm_settings import erpnext_crm_settings
 from crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings import (
@@ -12,10 +13,9 @@ from crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings import (
 	get_quotation_url,
 	prefill_quotation_items,
 )
-from crm.tests import CRMTestCase
 
 
-class TestERPNextQuotationPermissions(CRMTestCase):
+class TestERPNextQuotationPermissions(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -37,7 +37,7 @@ class TestERPNextQuotationPermissions(CRMTestCase):
 		self.assertEqual(prefill_quotation_items(self.deal), [])
 
 
-class TestERPNextCRMSettings(CRMTestCase):
+class TestERPNextCRMSettings(UnitTestCase):
 	def test_quotation_url_encodes_values(self):
 		settings = frappe._dict(is_erpnext_in_different_site=0, erpnext_company="Acme & Co")
 		with patch.multiple(
@@ -63,7 +63,7 @@ class TestERPNextCRMSettings(CRMTestCase):
 		)
 
 
-class TestERPNextQuotationAddressPermissions(CRMTestCase):
+class TestERPNextQuotationAddressPermissions(UnitTestCase):
 	def setUp(self):
 		self.db = self.enterContext(patch.object(frappe, "db", new=MagicMock()))
 		self.db.get_value.side_effect = ["Test Org", "Test Address"]

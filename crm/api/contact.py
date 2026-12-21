@@ -1,6 +1,8 @@
 import frappe
 from frappe import _
 
+from crm.api.whatsapp_number_change import NumberChange
+
 
 def validate(doc, method):
 	update_deals_email_mobile_no(doc)
@@ -15,20 +17,38 @@ def update_deals_email_mobile_no(doc):
 
 	for linked_deal in linked_deals:
 		deal = frappe.db.get_values("CRM Deal", linked_deal.parent, ["email", "mobile_no"], as_dict=True)[0]
-		if deal.email != doc.email_id or deal.mobile_no != doc.mobile_no:
-			frappe.db.set_value(
-				"CRM Deal",
-				linked_deal.parent,
-				{
-					"email": doc.email_id,
-					"mobile_no": doc.mobile_no,
-				},
-			)
+		changed = [
+			[fieldname, deal[fieldname], value]
+			for fieldname, value in (("email", doc.email_id), ("mobile_no", doc.mobile_no))
+			if (deal[fieldname] or "") != (value or "")
+		]
+		if not changed:
+			continue
+
+		number_change = NumberChange.agreed("CRM Deal", linked_deal.parent, deal.mobile_no, doc.mobile_no)
+		frappe.db.set_value(
+			"CRM Deal", linked_deal.parent, {fieldname: new for fieldname, _old, new in changed}
+		)
+		if number_change:
+			number_change.apply()
+		add_deal_version(linked_deal.parent, changed)
+
+
+def add_deal_version(deal: str, changed: list) -> None:
+	"""Write the timeline entry that `frappe.db.set_value` skips but a save would have made."""
+	frappe.get_doc(
+		{
+			"doctype": "Version",
+			"ref_doctype": "CRM Deal",
+			"docname": deal,
+			"data": frappe.as_json({"changed": changed}),
+		}
+	).insert(ignore_permissions=True)
 
 
 @frappe.whitelist()
 def get_linked_deals(contact: str):
-	"""Get linked deals for a contact"""
+	"""The deals that list the contact and that the user can read, the last changed first."""
 
 	if not frappe.has_permission("Contact", "read", contact):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
@@ -38,37 +58,29 @@ def get_linked_deals(contact: str):
 	# //// the amount, status and owner of EVERY deal linked to it, including those a representative's own rules hide
 	# //// from them. `get_list` applies the deal's permissions: only the deals the user may read are loaded below.
 	# //// Drop when upstream version-15 carries it (contract `get_linked_deals` in the fork manifest).
-	deal_names = frappe.get_list(
+	# //// Neoffice (16) — upstream 16 carries it: the `get_list` rows are returned as they are, so our two lines
+	# //// below have no code of their own left (the engine of 16 qualifies `modified` by itself).
+	# //// Neoffice — the child table has a `modified` column too: unqualified, MariaDB answers "ambiguous" (1052)
+	# //// Neoffice — the deal's own name, as `get_list` returns it (it was the `parent` of a CRM Contacts row)
+	return frappe.get_list(
 		"CRM Deal",
 		filters=[["CRM Contacts", "contact", "=", contact]],
-		fields=["name"],
-		# //// Neoffice — the child table has a `modified` column too: unqualified, MariaDB answers "ambiguous" (1052)
-		order_by="`tabCRM Deal`.modified desc",
+		fields=[
+			"name",
+			"organization",
+			"organization.organization_logo as organization_logo",
+			"currency",
+			"deal_value",
+			"status",
+			"email",
+			"mobile_no",
+			"deal_owner",
+			"deal_owner.full_name as deal_owner_name",
+			"modified",
+		],
+		order_by="modified desc",
 		distinct=True,
 	)
-
-	# get deals data
-	deals = []
-	for d in deal_names:
-		deal = frappe.get_cached_doc(
-			"CRM Deal",
-			# //// Neoffice — the deal's own name, as `get_list` returns it (it was the `parent` of a CRM Contacts row)
-			d.name,
-			fields=[
-				"name",
-				"organization",
-				"currency",
-				"deal_value",
-				"status",
-				"email",
-				"mobile_no",
-				"deal_owner",
-				"modified",
-			],
-		)
-		deals.append(deal.as_dict())
-
-	return deals
 
 
 @frappe.whitelist()

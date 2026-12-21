@@ -236,6 +236,72 @@ class TestCRMDeal(FrappeTestCase):
 
 		self.assertEqual(frappe.db.get_value("CRM Deal", deal.name, "deal_owner"), "crm.user2@example.com")
 
+	def test_todo_reference_change_requires_deal_access(self):
+		"""Pointing an existing ToDo at a deal is rejected when the user cannot access it"""
+		deal = create_test_deal(organization="Retarget Org", deal_owner="crm.user1@example.com")
+
+		frappe.set_user(create_test_user_without_deal_access())
+		todo = frappe.get_doc(
+			{"doctype": "ToDo", "description": "Unlinked", "allocated_to": frappe.session.user}
+		).insert()
+		todo.reference_type = "CRM Deal"
+		todo.reference_name = deal.name
+		with self.assertRaises(frappe.PermissionError):
+			todo.save()
+
+	def test_todo_reassignment_requires_deal_access(self):
+		"""Moving a deal's ToDo to another user is rejected when the editor cannot access the deal"""
+		user = create_test_user_without_deal_access()
+		todo_name = create_deal_todo(
+			create_test_deal(organization="Reassign ToDo Org"),
+			allocated_to="crm.user1@example.com",
+			assigned_by=user,
+		)
+
+		frappe.set_user(user)
+		todo = frappe.get_doc("ToDo", todo_name)
+		todo.allocated_to = user
+		with self.assertRaises(frappe.PermissionError):
+			todo.save()
+
+	def test_reopening_cancelled_todo_requires_deal_access(self):
+		"""A user removed from a deal cannot reopen their cancelled ToDo to get access back"""
+		user = make_user("todo-reopen@example.com", roles=["Sales User"]).name
+		deal = create_test_deal(organization="Reopen Org", deal_owner="crm.user1@example.com")
+		assign_add({"assign_to": [user], "doctype": "CRM Deal", "name": deal.name})
+		assign_remove("CRM Deal", deal.name, user)
+		todo_name = frappe.db.get_value("ToDo", {"reference_name": deal.name, "allocated_to": user})
+
+		frappe.set_user(user)
+		self.assertFalse(frappe.has_permission("CRM Deal", "read", deal.name))
+		todo = frappe.get_doc("ToDo", todo_name)
+		todo.status = "Open"
+		with self.assertRaises(frappe.PermissionError):
+			todo.save()
+
+	def test_owner_can_reassign_todo(self):
+		"""A user who can access the deal may move its ToDo to another user"""
+		deal = create_test_deal(organization="Owner Reassign Org", deal_owner="crm.user1@example.com")
+		todo_name = create_deal_todo(
+			deal, allocated_to="crm.user1@example.com", assigned_by="crm.user1@example.com"
+		)
+
+		frappe.set_user("crm.user1@example.com")
+		todo = frappe.get_doc("ToDo", todo_name)
+		todo.allocated_to = "crm.user2@example.com"
+		todo.save()
+
+	def test_other_todo_edits_skip_deal_access(self):
+		"""Editing a ToDo without changing its assignment needs no access to the deal"""
+		user = create_test_user_without_deal_access()
+		todo_name = create_deal_todo(create_test_deal(organization="Free Edit Org"), allocated_to=user)
+
+		frappe.set_user(user)
+		todo = frappe.get_doc("ToDo", todo_name)
+		todo.description = "Edited"
+		todo.status = "Closed"
+		todo.save()
+
 	def test_task_unassign_does_not_touch_owner(self):
 		"""Cancelling a CRM Task assignment is a no-op for owner fields"""
 		deal = create_test_deal(organization="Task Org")
@@ -491,6 +557,24 @@ class TestCRMDeal(FrappeTestCase):
 		deal.reload()
 		self.assertTrue(deal.closed_date)
 
+	def test_status_change_log_records_deal_status_types(self):
+		"""Status change log rows store the CRM Deal Status type of each status"""
+		deal = create_test_deal(organization="Status Log Org", status="Qualification")
+		deal.status = "Negotiation"
+		deal.save()
+		deal.reload()
+
+		qualification_type = frappe.db.get_value("CRM Deal Status", "Qualification", "type")
+		negotiation_type = frappe.db.get_value("CRM Deal Status", "Negotiation", "type")
+		log = deal.status_change_log
+		self.assertEqual(len(log), 2)
+		self.assertEqual(log[0].get("from"), "Qualification")
+		self.assertEqual(log[0].from_type, qualification_type)
+		self.assertEqual(log[0].to, "Negotiation")
+		self.assertEqual(log[0].to_type, negotiation_type)
+		self.assertEqual(log[1].get("from"), "Negotiation")
+		self.assertEqual(log[1].from_type, negotiation_type)
+
 	def test_forecasting_fields_validation(self):
 		"""Test forecasting fields validation when enabled"""
 		# Enable forecasting
@@ -638,6 +722,70 @@ class TestGetDealContacts(FrappeTestCase):
 		self.assertNotIn("crm.user1@example.com", get_assigned_users("CRM Deal", deal.name))
 
 
+class TestCRMDealProductTotals(FrappeTestCase):
+	def tearDown(self) -> None:
+		frappe.db.rollback()
+
+	def test_totals_from_product_rows(self):
+		deal = create_test_deal(
+			products=[
+				{"product_name": "Widget", "qty": 2, "rate": 100},
+				{"product_name": "Gadget", "qty": 1, "rate": 50, "discount_percentage": 10},
+			]
+		)
+
+		widget, gadget = deal.products
+		self.assertEqual((widget.amount, widget.discount_amount, widget.net_amount), (200, 0, 200))
+		self.assertEqual((gadget.amount, gadget.discount_amount, gadget.net_amount), (50, 5, 45))
+		self.assertEqual((deal.total, deal.net_total), (250, 245))
+
+	def test_save_with_only_product_rows_stores_totals(self):
+		"""An API save that sends only product rows; the server sets total and net_total from them."""
+		deal = create_test_deal()
+
+		deal.update({"products": [{"product_name": "Widget", "qty": 1, "rate": 100}]})
+		deal.save()
+
+		stored = frappe.db.get_value("CRM Deal", deal.name, ["total", "net_total"], as_dict=True)
+		self.assertEqual((stored.total, stored.net_total), (100, 100))
+
+	def test_full_discount_leaves_net_total_zero(self):
+		deal = create_test_deal(
+			products=[{"product_name": "Widget", "qty": 1, "rate": 100, "discount_percentage": 100}]
+		)
+
+		self.assertEqual((deal.total, deal.net_total), (100, 0))
+
+	def test_removing_products_clears_totals(self):
+		deal = create_test_deal(products=[{"product_name": "Widget", "qty": 1, "rate": 100}])
+
+		deal.products = []
+		deal.save()
+
+		self.assertEqual((deal.total, deal.net_total), (0, 0))
+
+	def test_expected_deal_value_follows_net_total(self):
+		frappe.db.set_single_value("FCRM Settings", "auto_update_expected_deal_value", 1)
+		deal = create_test_deal(
+			expected_deal_value=1,
+			products=[{"product_name": "Widget", "qty": 3, "rate": 100, "discount_percentage": 10}],
+		)
+
+		self.assertEqual(deal.expected_deal_value, 270)
+
+	def test_expected_deal_value_filled_from_products(self):
+		frappe.db.set_single_value("FCRM Settings", "auto_update_expected_deal_value", 1)
+		deal = create_test_deal(products=[{"product_name": "Widget", "qty": 1, "rate": 100}])
+
+		self.assertEqual(deal.expected_deal_value, 100)
+
+	def test_expected_deal_value_kept_without_products(self):
+		frappe.db.set_single_value("FCRM Settings", "auto_update_expected_deal_value", 1)
+		deal = create_test_deal(expected_deal_value=500)
+
+		self.assertEqual(deal.expected_deal_value, 500)
+
+
 def create_test_user_with_role(email, doctype, create=0):
 	"""Create (or reuse) a user whose only custom role reads `doctype`, optionally with create"""
 	role = f"Test {doctype} Access"
@@ -669,6 +817,20 @@ def create_test_user_without_deal_access():
 		user.send_welcome_email = 0
 		user.insert(ignore_permissions=True)
 	return email
+
+
+def create_deal_todo(deal, **kwargs):
+	"""Create an open ToDo on a deal the way assign_to does, past the permission check"""
+	todo = frappe.get_doc(
+		{
+			"doctype": "ToDo",
+			"description": "Assigned",
+			"reference_type": "CRM Deal",
+			"reference_name": deal.name,
+		}
+		| kwargs
+	).insert(ignore_permissions=True)
+	return todo.name
 
 
 def create_test_deal(**kwargs):
