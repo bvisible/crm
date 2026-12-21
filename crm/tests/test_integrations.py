@@ -916,6 +916,11 @@ class TestPhoneLookupPermissions(FrappeTestCase):
 class TestFindByPhone(FrappeTestCase):
 	"""find_by_phone matches a number however it was stored or received."""
 
+	# //// Neoffice — Indian numbers, some without their country code: the country of the site says how to read them
+	def setUp(self):
+		super().setUp()
+		frappe.db.set_single_value("System Settings", "country", "India")
+
 	def tearDown(self):
 		frappe.db.rollback()
 

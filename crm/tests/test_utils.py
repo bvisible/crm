@@ -16,6 +16,12 @@ from crm.utils import (
 
 
 class TestUtils(FrappeTestCase):
+	# //// Neoffice — the numbers written without a country code below are Indian. Upstream counts on a site without a country,
+	# //// which reads them so; the test site of ERPNext 16 has one, the United States, and two tests went red there.
+	def setUp(self):
+		super().setUp()
+		frappe.db.set_single_value("System Settings", "country", "India")
+
 	def test_seconds_to_duration(self):
 		# 3661 seconds = 1 hour, 1 minute, and 1 second
 		self.assertEqual(seconds_to_duration(3661), "1h 1m 1s")
