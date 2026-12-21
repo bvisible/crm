@@ -1,0 +1,1 @@
+import{I as e,X as t,Y as n}from"./vue.runtime.esm-bundler-DNNHColj.js";e();function r(e){function r(t){e()&&(t.preventDefault(),t.returnValue=!0)}n(()=>addEventListener(`beforeunload`,r)),t(()=>removeEventListener(`beforeunload`,r))}export{r as t};

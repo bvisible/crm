@@ -1,0 +1,1 @@
+import{I as e,Q as t,S as n}from"./vue.runtime.esm-bundler-DNNHColj.js";import r from"./LeadsAndDeals-DV0f_8VA.js";e();var i={__name:`Leads`,props:{config:{type:Object,default:null}},setup(e){return(e,i)=>(t(),n(r,{doctype:`Lead`}))}};export{i as default};

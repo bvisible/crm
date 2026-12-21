@@ -1,0 +1,1 @@
+import{I as e,M as t}from"./vue.runtime.esm-bundler-DNNHColj.js";import{n}from"./pinia-CdYC0L8s.js";e();var r=n(`crm-global`,()=>{let{$dialog:e,$socket:n}=t().appContext.config.globalProperties,r=()=>{};function i(e){r=e}function a(e){r(e)}return{$dialog:e,$socket:n,makeCall:a,setMakeCall:i}});export{r as t};

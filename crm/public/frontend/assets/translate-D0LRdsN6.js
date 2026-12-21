@@ -1,0 +1,1 @@
+function e(e,t=[],n){let r=globalThis.__;return r?r(e,t,n):e.replace(/\{(\d+)\}/g,(e,n)=>String(t[Number(n)]??e))}export{e as t};

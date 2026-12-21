@@ -1,0 +1,1 @@
+import{I as e,Q as t,w as n}from"./vue.runtime.esm-bundler-DNNHColj.js";import{t as r}from"./_plugin-vue_export-helper-BDNMzG2s.js";e();var i={},a={class:`fui-skeleton animate-pulse bg-surface-gray-3`,"aria-hidden":`true`};function o(e,r){return t(),n(`div`,a)}var s=r(i,[[`render`,o]]);export{s as t};
