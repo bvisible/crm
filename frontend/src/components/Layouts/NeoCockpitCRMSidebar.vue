@@ -86,7 +86,9 @@ const LINKS = [
     detail: 'Organization',
   },
   { label: () => __('Notes'), icon: 'lucide-sticky-note', to: 'Notes' },
-  { label: () => __('Tasks'), icon: 'lucide-check-square', to: 'Tasks' },
+  //// Neoffice — named after the CRM: the row above these ones is « Tasks », the tasks between colleagues, the same in
+  //// every application, and two rows of one name in one menu were two different lists (23.12.2026)
+  { label: () => __('CRM tasks'), icon: 'lucide-check-square', to: 'Tasks' },
   { label: () => __('Call Logs'), icon: 'lucide-phone', to: 'Call Logs' },
 ]
 

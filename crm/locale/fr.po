@@ -13606,3 +13606,7 @@ msgstr "Prévisionnel"
 #, python-brace-format
 msgid "You are not allowed to invite {0}"
 msgstr "Vous n'êtes pas autorisé(e) à inviter un utilisateur ayant le rôle {0}"
+
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:89
+msgid "CRM tasks"
+msgstr "Tâches du CRM"
