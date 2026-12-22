@@ -79,6 +79,10 @@ export default defineConfig(() => {
         'jsbarcode',
         // ConditionBuilder's drag handles; resolved from the host for the same reason
         'vuedraggable',
+        //// Neoffice — the Barcode field of @framework/ui imports it since frappe 16.68, whose latest release this build
+        //// takes: without it here and in package.json the build stops. Upstream's develop has both lines: drop this
+        //// marker when the merge brings them.
+        'jsbarcode',
         '@tiptap/core',
         '@tiptap/pm',
         '@tiptap/vue-3',
