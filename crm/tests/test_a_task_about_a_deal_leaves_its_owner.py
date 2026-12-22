@@ -1,5 +1,7 @@
 # //// Neoffice — added file (no upstream equivalent): a task between colleagues about a deal is not its assignment
 # //// (crm/api/todo.py, is_a_task), and an assignment has no due date nobody gave.
+from unittest.mock import patch
+
 import frappe
 from frappe.utils import add_days, get_datetime, getdate, nowdate
 
@@ -10,6 +12,13 @@ from crm.tests import CRMTestCase as FrappeTestCase
 
 class TestATaskAboutADealLeavesItsOwner(FrappeTestCase):
 	def setUp(self):
+		# Frappe's ToDo is dated of today when nobody says a day; the theme takes that default off, and these tests also run
+		# on a site without the theme.
+		no_default = patch.object(frappe.get_meta("ToDo").get_field("date"), "default", None)
+		no_default.start()
+		self.addCleanup(frappe.local.new_doc_templates.pop, "ToDo", None)
+		self.addCleanup(no_default.stop)
+		frappe.local.new_doc_templates.pop("ToDo", None)
 		self.owner = make_user("deal-owner@example.com").name
 		self.colleague = make_user("deal-colleague@example.com").name
 		self.deal = create_test_deal(organization="Task Org", deal_owner=self.owner)
