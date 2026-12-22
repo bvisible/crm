@@ -4,6 +4,7 @@
 from frappe.desk.form.assign_to import add as assign
 from frappe.desk.form.assign_to import remove as unassign
 from frappe.model.document import Document
+from frappe.utils import getdate  # //// Neoffice — see assign_to below
 
 
 class CRMTask(Document):
@@ -50,6 +51,8 @@ class CRMTask(Document):
 					"doctype": self.doctype,
 					"name": self.name,
 					"description": self.title or self.description,
+					# //// Neoffice — the task's own due date, or none: Frappe invents today's
+					"date": getdate(self.due_date) if self.due_date else None,
 				}
 			)
 
