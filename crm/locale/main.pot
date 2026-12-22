@@ -11841,3 +11841,7 @@ msgstr ""
 #: crm/api/dashboard.py:728
 msgid "Forecasted"
 msgstr ""
+
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:89
+msgid "CRM tasks"
+msgstr ""
