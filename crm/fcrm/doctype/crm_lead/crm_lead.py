@@ -212,7 +212,12 @@ class CRMLead(Document):
 					# the agent is already set as an assignee
 					return
 
-		assign({"assign_to": [agent], "doctype": "CRM Lead", "name": self.name}, ignore_permissions=True)
+		# //// Neoffice — `date`: nobody gave a due date, and Frappe invents today's, so the task of whoever has this lead
+		# //// was late the next morning (neoffice_theme `tasks`).
+		assign(
+			{"assign_to": [agent], "doctype": "CRM Lead", "name": self.name, "date": None},
+			ignore_permissions=True,
+		)
 
 	def share_with_agent(self, agent):
 		if not agent:

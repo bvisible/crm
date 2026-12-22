@@ -62,6 +62,8 @@ class CRMTask(Document):
 					"doctype": self.doctype,
 					"name": self.name,
 					"description": self.title or self.description,
+					# //// Neoffice — the task's own due date, or none: Frappe invents today's
+					"date": getdate(self.due_date) if self.due_date else None,
 				}
 			)
 

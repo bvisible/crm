@@ -35,7 +35,18 @@ def assignment_changed(doc):
 	) or (before.status == "Cancelled" and doc.status != "Cancelled")
 
 
+# //// Neoffice — added: a task between colleagues about a lead or a deal (neoffice_theme `tasks`, « call them back ») is not
+# //// the assignment of that lead: it carries a title of its own, which Frappe's assignment never does. Without this, giving
+# //// one took the deal from its owner, and ending it left the deal with nobody.
+def is_a_task(doc):
+	return bool(doc.get("neo_title"))
+
+
 def after_insert(doc, method):
+	# //// Neoffice — the owner stays, and the task has its own notice (see is_a_task)
+	if is_a_task(doc):
+		return
+
 	if doc.reference_type in ["CRM Lead", "CRM Deal"] and doc.reference_name and doc.allocated_to:
 		fieldname = "lead_owner" if doc.reference_type == "CRM Lead" else "deal_owner"
 		# Mirror assign_to: the latest assignment owns the record, overriding any prior owner.
@@ -54,6 +65,8 @@ def on_update(doc, method):
 		and doc.reference_type in ["CRM Lead", "CRM Deal", "CRM Task"]
 		and doc.reference_name
 		and doc.allocated_to
+		# //// Neoffice — calling a task off is not taking the deal back (see is_a_task)
+		and not is_a_task(doc)
 	):
 		notify_assigned_user(doc, is_cancelled=True)
 		clear_owner_on_unassign(doc)
