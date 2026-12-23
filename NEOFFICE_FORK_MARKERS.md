@@ -31,6 +31,16 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `frontend/src/composables/appMenu.js` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` (upstream's own code on version-16) |
 | `frontend/src/composables/appMenu.js` | present | `safeRoute\(item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s), no `javascript:` (upstream's own code on version-16) |
 
+### Only on `version-16`: no guided setup, no example data (2026-12-23)
+
+Upstream's `version-16` line opens a guided setup, and queues example leads, deals, tasks and accounts, the first time a
+System Manager opens `/crm` on a site whose `FCRM Settings.setup_completed` is 0. `version-15` has neither. The one door is
+`will_see_guided_setup` in `crm/www/crm.py`; `crm/tests/test_neoffice_no_guided_setup.py` holds it shut.
+
+| Contract | Rule | Pattern | Why |
+| --- | --- | --- | --- |
+| `crm/www/crm.py` | absent | `get_single_value\("FCRM Settings", "setup_completed"\)` | 2026-12-23: the page asked the setting, and opening it once filled a site that does not use the CRM with example data |
+
 ### French pass on the representatives' screens, 2026-11-18
 
 What a French desk still showed in English, or in the wrong words, on the lists, the lead and deal sheets, the tasks and the notes. Every code

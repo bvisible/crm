@@ -88,13 +88,15 @@ class TestPasswordSetup(CRMTestCase):
 
 	# ---- guided setup ----
 
-	def test_no_redirect_while_guided_setup_is_pending(self):
-		"""The guided setup asks for the password in its first step."""
+	# //// Neoffice — upstream expects no redirect here: its guided setup asks for the password in its first step. We never
+	# //// show that setup (will_see_guided_setup), so the password page is asked for whatever `setup_completed` says.
+	def test_redirects_while_setup_was_never_completed(self):
 		frappe.db.set_single_value("FCRM Settings", "setup_completed", 0)
 
-		redirect_to_set_password()
-
-		self.assertIsNone(frappe.local.flags.redirect_location)
+		# //// Neoffice — the password page, where upstream expects nothing (see above)
+		with self.assertRaises(frappe.Redirect):
+			redirect_to_set_password()
+		self.assertIn("/update-password?key=", frappe.local.flags.redirect_location)
 
 	def test_redirects_non_admin_while_guided_setup_is_pending(self):
 		frappe.db.set_single_value("FCRM Settings", "setup_completed", 0)

@@ -83,9 +83,13 @@ def redirect_to_set_password():
 
 def will_see_guided_setup() -> bool:
 	"""The guided setup asks for the password itself, so the redirect is skipped."""
-	if "System Manager" not in frappe.get_roles():
-		return False
-	return not frappe.db.get_single_value("FCRM Settings", "setup_completed")
+	# //// Neoffice — never here: no guided setup, and no example data on a company's site. Upstream answers yes to
+	# //// a System Manager while `FCRM Settings.setup_completed` is 0, which stays so for ever on a site that does not
+	# //// use the CRM (its patch sets it only where a lead or a deal exists). Opening /crm once then filled the site
+	# //// with 14 leads, 7 deals, 11 tasks and 3 accounts nobody asked for (queue_demo_data above), and sent the
+	# //// person to /crm/setup. This is the one door: the page, its boot (`crm_setup_pending`) and
+	# //// crm/api/connector.py all ask here. `restore_demo_data` of FCRM Settings, a button, still works.
+	return False
 
 
 @frappe.whitelist(methods=["POST"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
