@@ -34,6 +34,7 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
 | `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
 | `frontend/src/utils/index.js` | present | `dayInWords\(dayjsLocal\(date\), format\)` | 2026-12-24: a date is written in the user's language, not in English |
+| `frontend/src/utils/dashboardCharts.ts` | present | `translateCategory\(config\.data` | 2026-12-24: a chart says its stages and sources in the user's language |
 
 ### Only on `version-16`: no guided setup, no example data (2026-12-23)
 

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+//// Neoffice — `afterEach` and `vi` for the last block, the words of a chart
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   getAxisChartKind,
   toAxisChartProps,
@@ -148,5 +149,54 @@ describe('toNumberCardProps', () => {
       delta: -5.7,
       negativeIsBetter: true,
     })
+  })
+})
+
+//// Neoffice — upstream's charts print the records' English names and the library's own words on a French dashboard
+describe('the words of a chart follow the language of the user', () => {
+  const french = {
+    Won: 'Gagné',
+    Empty: 'Vide',
+    Count: 'Nombre',
+    Others: 'Autres',
+    Mark: 'Marque',
+  }
+  const speakFrench = () => vi.stubGlobal('__', (text) => french[text] || text)
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('says a stage and a missing source, never a person', () => {
+    speakFrench()
+    const donut = (key, name) =>
+      toDonutChartProps({
+        data: [{ [key]: name, count: 2 }],
+        categoryColumn: key,
+        valueColumn: 'count',
+      }).data[0][key]
+    expect(donut('stage', 'Won')).toBe('Gagné')
+    expect(donut('source', 'Empty')).toBe('Vide')
+    expect(donut('salesperson', 'Mark')).toBe('Mark')
+    const bars = toAxisChartProps({
+      data: [{ stage: 'Won', count: 2 }],
+      xAxis: { key: 'stage', type: 'category' },
+      series: [{ name: 'count', type: 'bar' }],
+    })
+    expect(bars.data).toEqual([{ stage: 'Gagné', count: 2 }])
+  })
+
+  it('names the middle of the ring and the group of the small slices', () => {
+    speakFrench()
+    const data = Array.from({ length: 11 }, (_, i) => ({
+      source: `Source ${i}`,
+      count: i + 1,
+    }))
+    const props = toDonutChartProps({
+      data,
+      categoryColumn: 'source',
+      valueColumn: 'count',
+    })
+    expect(props.centerLabel).toBe('Nombre')
+    expect(props.data).toHaveLength(9)
+    expect(props.data[8]).toEqual({ source: 'Autres', count: 1 + 2 + 3 })
+    expect(data).toHaveLength(11)
   })
 })

@@ -77,11 +77,48 @@ export function toNumberCardProps(config: NumberChartConfig): NumberCardProps {
   return props
 }
 
+//// Neoffice — a stage, a source, a loss reason and a territory are records the CRM installs in English, and « Empty »
+//// is what the API says for none: upstream's charts print them as they are. The lists already pass them through `__()`,
+//// so does the dashboard. A person's name (`salesperson`) is never translated.
+const TRANSLATED_CATEGORIES = ['stage', 'source', 'reason', 'territory']
+
+function translateCategory(rows: Row[], key?: string): Row[] {
+  if (!key || !TRANSLATED_CATEGORIES.includes(key)) return rows
+  return rows.map((row) =>
+    row[key] && typeof row[key] === 'string'
+      ? { ...row, [key]: __(row[key]) }
+      : row,
+  )
+}
+
+//// Neoffice — the library groups the smallest slices itself past this number, under an « Others » written in English in
+//// its code: grouping them here first gives the word in the user's language.
+const DONUT_MAX_SLICES = 9
+
+function groupSmallSlices(rows: Row[], config: DonutChartConfig): Row[] {
+  const max = config.maxSliceCount || DONUT_MAX_SLICES
+  if (rows.length <= max) return rows
+  const { categoryColumn: category, valueColumn: value } = config
+  const sorted = [...rows].sort((a, b) => Number(b[value]) - Number(a[value]))
+  const rest = sorted.slice(max - 1)
+  const total = rest.reduce((sum, row) => sum + Number(row[value]), 0)
+  return [
+    ...sorted.slice(0, max - 1),
+    { [category]: __('Others'), [value]: total },
+  ]
+}
+
 export function toDonutChartProps(config: DonutChartConfig): DonutChartProps {
   return {
     title: config.title,
     subtitle: config.subtitle,
-    data: config.data || [],
+    //// Neoffice — see `translateCategory` and `groupSmallSlices`; upstream: `config.data || []`
+    data: groupSmallSlices(
+      translateCategory(config.data || [], config.categoryColumn),
+      config,
+    ),
+    //// Neoffice — the caption in the middle of the ring; without it the library prints the column's name (« Count »)
+    centerLabel: config.valueColumn === 'count' ? __('Count') : undefined,
     category: config.categoryColumn,
     value: config.valueColumn,
     maxSlices: config.maxSliceCount,
@@ -133,7 +170,8 @@ export function toAxisChartProps(config: AxisChartConfig): BarChartProps {
   return {
     title: config.title,
     subtitle: config.subtitle,
-    data: config.data || [],
+    //// Neoffice — see `translateCategory`; upstream: `config.data || []`
+    data: translateCategory(config.data || [], config.xAxis?.key),
     x: config.xAxis?.key as string,
     y: series.filter((s) => s.axis !== 'y2').map((s) => s.name),
     y2: y2.length ? y2 : undefined,

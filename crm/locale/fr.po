@@ -1857,7 +1857,7 @@ msgstr "Impossible de mettre à jour le rapport à"
 #: crm/api/dashboard.py:647 crm/api/dashboard.py:795 crm/api/dashboard.py:852
 #: crm/api/dashboard.py:945
 msgid "Count"
-msgstr "Compter"
+msgstr "Nombre"
 
 #: frontend/src/components/Modals/ContactModal.vue:41
 #: frontend/src/components/Modals/CreateDocumentModal.vue:88
@@ -15741,3 +15741,7 @@ msgstr "{0}, échéance {1}"
 #, python-brace-format
 msgid "{0}. Or ask Flow to get something done."
 msgstr "{0}. Ou demandez à Flow d'accomplir quelque chose."
+
+#: frontend/src/components/Dashboard/DashboardItem.vue
+msgid "No data to show"
+msgstr "Aucune donnée à afficher"
