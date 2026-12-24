@@ -517,7 +517,8 @@ usePageMeta(() => {
   let label = currentView.value.label
   if (currentView.value.is_standard) {
     let routeName = route.name
-    label = `${routeName} - ${label}`
+    //// Neoffice — the browser tab says the list as the menu does (« Prospects - Liste »); upstream: ${routeName}
+    label = `${__(routeName)} - ${label}`
   }
   return {
     title: label,
