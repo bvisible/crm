@@ -44,7 +44,8 @@ const { showModal } = useDoctypeModal()
 
 const tabs = [
   { label: __('All'), value: 'all' },
-  { label: __('Due'), value: 'due' },
+  //// Neoffice — a context: the tasks due (« Échues »), alone another app says « Échéance »
+  { label: __('Due', null, 'CRM home page'), value: 'due' },
   { label: __('Upcoming'), value: 'upcoming' },
   //// Neoffice — a context: tasks with no lead or deal, alone another app says « Délié »
   { label: __('Unlinked', null, 'CRM home page'), value: 'unlinked' },

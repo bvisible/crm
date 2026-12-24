@@ -4047,6 +4047,7 @@ msgid "Dropdown items"
 msgstr ""
 
 #: frontend/src/components/Home/Widgets/Tasks.vue:47
+msgctxt "CRM home page"
 msgid "Due"
 msgstr ""
 

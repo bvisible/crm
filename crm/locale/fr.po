@@ -14312,6 +14312,11 @@ msgstr "Déposer un lien ici"
 msgid "Due at {0}"
 msgstr "Échéance à {0}"
 
+#: frontend/src/components/Home/Widgets/Tasks.vue
+msgctxt "CRM home page"
+msgid "Due"
+msgstr "Échues"
+
 #: frontend/src/utils/brief.js:221
 msgctxt "CRM home page"
 msgid "Due today"
@@ -14912,7 +14917,7 @@ msgstr "Plus anciens que 30 jours, depuis le point du jour"
 #: frontend/src/utils/brief.js:142
 #, python-brace-format
 msgid "Oldest was due {0}"
-msgstr "Le plus ancien était dû le {0}"
+msgstr "La plus ancienne était prévue pour le {0}"
 
 #: frontend/src/components/Home/Brief.vue:10
 msgctxt "CRM home page"
