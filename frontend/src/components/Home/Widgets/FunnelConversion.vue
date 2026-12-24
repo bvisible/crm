@@ -15,7 +15,12 @@
     </template>
     <template #default="{ rows }">
       <div class="mx-2 flex min-h-0 flex-1">
-        <FunnelChart :data="stages(rows)" category="stage" value="count" />
+        <!-- //// Neoffice — the chart names the measure by its column: the column is the word itself (upstream: « Count ») -->
+        <FunnelChart
+          :data="stages(rows)"
+          category="stage"
+          :value="__('Count')"
+        />
       </div>
     </template>
   </HomeWidget>
@@ -33,6 +38,11 @@ const emit = defineEmits(['update:config'])
 const resource = useHomeWidget('funnel_conversion', () => props.config || {})
 
 function stages(rows) {
-  return rows.map((row) => ({ ...row, stage: __(row.stage) }))
+  //// Neoffice — see the template: the measure under its name in the user's language
+  return rows.map((row) => ({
+    ...row,
+    stage: __(row.stage),
+    [__('Count')]: row.count,
+  }))
 }
 </script>
