@@ -23,6 +23,7 @@ from crm.fcrm.doctype.crm_dashboard.home_layout import (
 	manager_default,
 	validate_layout,
 )
+from crm.utils import get_base_currency  # //// Neoffice — see `month_deal`
 
 
 class TestLandingPage(IntegrationTestCase):
@@ -369,7 +370,8 @@ def make_lead(**kwargs) -> str:
 
 def make_deal(**kwargs) -> str:
 	# in the base currency, or ERPNext's global default currency (INR on CI) converts the values
-	currency = frappe.db.get_single_value("FCRM Settings", "currency") or "USD"
+	# //// Neoffice — was the CRM's setting `or "USD"`: the base is the site's currency now
+	currency = get_base_currency()
 	deal = frappe.get_doc({"doctype": "CRM Deal", "currency": currency, **kwargs})
 	deal.flags.ignore_mandatory = True
 	return deal.insert().name

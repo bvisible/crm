@@ -3,7 +3,11 @@
     <template #trigger>
       <div class="flex">
         <slot>
-          <Button :tooltip="__('Follow up')" icon="lucide-calendar-clock" />
+          <!-- //// Neoffice — a context: alone, another app says « Relancer par courriel » -->
+          <Button
+            :tooltip="__('Follow up', null, 'CRM home page')"
+            icon="lucide-calendar-clock"
+          />
         </slot>
       </div>
     </template>

@@ -129,8 +129,9 @@ const stat = (key, label, tooltip, width, format = String) => ({
 
 const columns = [
   { ...homeColumns.user('user', __('Member')), width: 'minmax(0,1fr)' },
-  stat('open', __('Open'), __('Open leads and deals'), '3rem'),
-  stat('replies_waiting', __('Replies'), __('Awaiting reply'), '3.75rem'),
+  //// Neoffice — wide enough for « Ouvert » and its sort arrow, and for « Réponses »; upstream: 3rem and 3.75rem
+  stat('open', __('Open'), __('Open leads and deals'), '4.25rem'),
+  stat('replies_waiting', __('Replies'), __('Awaiting reply'), '4.75rem'),
   stat(
     'overdue_follow_ups',
     __('Overdue'),

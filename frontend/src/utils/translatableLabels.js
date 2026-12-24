@@ -28,4 +28,19 @@ export const translatableLabels = () => [
   __('Partially Failed'),
   // Service level section
   __('Rolling Response'),
+  // Home page (Frappe 16): the titles of components/Home/widgets.js
+  __('My leads and deals'),
+  __('My leads'),
+  __('My deals'),
+  __('No next step'),
+  __('Sales funnel'),
+  __('Deals won'),
+  __('Expected revenue'),
+  __('Largest open deals'),
+  __('Team workload'),
+  __('Team replies waiting'),
+  __('Overdue and unassigned'),
+  // Command palette (Frappe 16): the state of an answer
+  __('Answering…'),
+  __('Needs approval'),
 ]

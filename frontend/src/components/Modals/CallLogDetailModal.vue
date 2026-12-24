@@ -51,9 +51,10 @@
               :title="followUpTitle"
               @created="linkTaskToCallLog"
             >
+              <!-- //// Neoffice — a context: alone, another app says « Relancer par courriel » -->
               <Button
                 variant="ghost"
-                :tooltip="__('Follow up')"
+                :tooltip="__('Follow up', null, 'CRM home page')"
                 icon="lucide-calendar-clock"
                 class="w-7"
               />

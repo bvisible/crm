@@ -18,10 +18,11 @@
               :title="__('Follow up with {0}', [recordTitle(row)])"
               @created="refreshHome"
             >
+              <!-- //// Neoffice — a context: alone, another app says « Relancer par courriel » -->
               <Button
                 variant="ghost"
                 icon="lucide-calendar-clock"
-                :tooltip="__('Follow up')"
+                :tooltip="__('Follow up', null, 'CRM home page')"
               />
             </FollowUpPopover>
           </div>

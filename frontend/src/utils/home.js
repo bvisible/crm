@@ -4,8 +4,9 @@ export function greetingFor(date, name) {
 }
 
 function greetingAt(hour) {
-  if (hour < 12) return __('Good morning')
-  if (hour < 17) return __('Good afternoon')
+  //// Neoffice — a context: a greeting (« Bonjour »), alone another app says « Bonne matinée »
+  if (hour < 12) return __('Good morning', null, 'CRM home page')
+  if (hour < 17) return __('Good afternoon', null, 'CRM home page')
   return __('Good evening')
 }
 

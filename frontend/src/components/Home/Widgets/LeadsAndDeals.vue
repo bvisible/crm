@@ -45,7 +45,8 @@ const filter = computed(() =>
 
 const tabs = [
   { label: __('Awaiting reply'), value: 'replies' },
-  { label: __('New'), value: 'new' },
+  //// Neoffice — a context: the name of a tab (« Nouveaux »), alone it is the button « Nouveau »
+  { label: __('New', null, 'CRM home page'), value: 'new' },
 ]
 
 const tabEmpty = {

@@ -5,6 +5,8 @@ import {
   recordTitle,
   taskRecordRoute,
 } from '@/utils/home'
+//// Neoffice — dates in the user's language
+import { dayInWords } from '@/utils/dayInWords'
 import { dueDay, isTaskOverdue } from '@/utils/task'
 
 const WEEKS_FROM_DAYS = 21
@@ -127,8 +129,11 @@ export function briefDetail(
         .filter(Boolean)
         .join(' · ')
     case 'no_next_step':
+      //// Neoffice — a context: a state here (« Affaire en cours »), an order in the note and task forms
       return __('{0} · no activity and no follow-up for {1}', [
-        item.doctype === 'CRM Deal' ? __('Open deal') : __('Open lead'),
+        item.doctype === 'CRM Deal'
+          ? __('Open deal', null, 'CRM home page')
+          : __('Open lead', null, 'CRM home page'),
         waitedFor(item.idle_since),
       ])
     case 'new':
@@ -214,7 +219,8 @@ export function briefAge(item, now) {
             ]),
             late: true,
           }
-        : { label: __('Due today') }
+        : //// Neoffice — a context: alone, another app says « À envoyer aujourd'hui »
+          { label: __('Due today', null, 'CRM home page') }
     default:
       return null
   }
@@ -251,7 +257,11 @@ export function replyRoute(item) {
 
 const ACTIONS = {
   waiting: { label: () => __('Reply'), icon: 'lucide-reply' },
-  new: { label: () => __('Review'), icon: 'lucide-eye' },
+  //// Neoffice — a context: an order here, alone another app says the noun
+  new: {
+    label: () => __('Review', null, 'CRM home page'),
+    icon: 'lucide-eye',
+  },
   ownerless: { label: () => __('Assign'), icon: 'lucide-user-plus' },
   overdue_person: {
     label: () => __('View tasks'),
@@ -443,7 +453,8 @@ export function askFlowChips({ team, repliesWaiting = 0, now = dayjs() }) {
   }
   const chips = [
     __('How did my pipeline do in {0}?', [
-      dayjs(now).subtract(1, 'month').format('MMMM'),
+      //// Neoffice — in the user's language, see utils/dayInWords.js; upstream formats it in English
+      dayInWords(dayjs(now).subtract(1, 'month'), 'MMMM'),
     ]),
     __('What should I work on first?'),
   ]

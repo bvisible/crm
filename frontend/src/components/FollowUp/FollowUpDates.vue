@@ -36,6 +36,8 @@
   </div>
 </template>
 <script setup>
+//// Neoffice — dates in the user's language
+import { dayInWords } from '@/utils/dayInWords'
 import { followUpPresets } from '@/utils/task'
 import { DatePicker, ItemListRow, dayjs } from 'frappe-ui'
 
@@ -55,6 +57,7 @@ function select(date) {
 }
 
 function formatDay(date) {
-  return dayjs(date).format('ddd, D MMM')
+  //// Neoffice — in the user's language, see utils/dayInWords.js; upstream formats it in English
+  return dayInWords(dayjs(date), 'ddd, D MMM')
 }
 </script>

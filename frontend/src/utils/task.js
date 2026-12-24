@@ -1,4 +1,6 @@
 import { dayjs, dayjsLocal, getConfig } from 'frappe-ui'
+//// Neoffice — dates in the user's language
+import { dayInWords } from '@/utils/dayInWords'
 
 // Mirrors crm/fcrm/doctype/crm_task/rules.py: an all-day due_date holds only its day,
 // unshifted by timezone; a timed due_date is an instant in system time.
@@ -20,8 +22,9 @@ export function isTaskOverdue(task) {
 export function formatTaskDue(task, length = 'short') {
   if (!task?.due_date) return ''
   const format = FORMATS[length]
-  if (task.all_day) return dayjs(dueDay(task)).format(format.allDay)
-  return dayjsLocal(task.due_date).format(format.timed)
+  //// Neoffice — in the user's language, see utils/dayInWords.js; upstream formats it in English
+  if (task.all_day) return dayInWords(dayjs(dueDay(task)), format.allDay)
+  return dayInWords(dayjsLocal(task.due_date), format.timed)
 }
 
 export function toAllDayDueDate(dueDate) {

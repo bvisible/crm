@@ -13,7 +13,11 @@
     :title="__('Follow up with {0}', [recordTitle(item)])"
     @created="refreshHome"
   >
-    <Button :label="__('Follow up')" iconLeft="lucide-calendar-clock" />
+    <!-- //// Neoffice — a context: alone, another app says « Relancer par courriel » -->
+    <Button
+      :label="__('Follow up', null, 'CRM home page')"
+      iconLeft="lucide-calendar-clock"
+    />
   </FollowUpPopover>
   <template v-else-if="item.kind === 'client'">
     <Button

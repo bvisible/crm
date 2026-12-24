@@ -46,7 +46,8 @@ const tabs = [
   { label: __('All'), value: 'all' },
   { label: __('Due'), value: 'due' },
   { label: __('Upcoming'), value: 'upcoming' },
-  { label: __('Unlinked'), value: 'unlinked' },
+  //// Neoffice — a context: tasks with no lead or deal, alone another app says « Délié »
+  { label: __('Unlinked', null, 'CRM home page'), value: 'unlinked' },
 ]
 
 const emptyText = {

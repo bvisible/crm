@@ -13815,3 +13815,1924 @@ msgstr "{0} éléments"
 #, python-brace-format
 msgid "{0} is not a field of {1}"
 msgstr "{0} n'est pas un champ de {1}"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:224
+msgid "1 earlier message"
+msgstr "1 message précédent"
+
+#: frontend/src/components/Activities/Activities.vue:47
+msgid "1 file"
+msgstr "1 fichier"
+
+#: crm/api/digest.py:117
+msgid "1 follow-up"
+msgstr "1 relance"
+
+#: frontend/src/utils/brief.js:305
+msgid "1 more deal"
+msgstr "1 autre affaire"
+
+#: frontend/src/utils/brief.js:300
+msgid "1 more lead"
+msgstr "1 autre prospect"
+
+#: frontend/src/utils/brief.js:310
+msgid "1 more task"
+msgstr "1 autre tâche"
+
+#: frontend/src/utils/brief.js:369
+msgid "1 older conversation"
+msgstr "1 ancienne conversation"
+
+#: frontend/src/utils/brief.js:362
+msgid "1 older deal conversation"
+msgstr "1 ancienne conversation d'affaire"
+
+#: frontend/src/utils/brief.js:355
+msgid "1 older lead conversation"
+msgstr "1 ancienne conversation de prospect"
+
+#: frontend/src/utils/brief.js:374
+msgid "1 older task"
+msgstr "1 ancienne tâche"
+
+#: crm/api/digest.py:121
+msgid "1 reply waiting"
+msgstr "1 réponse en attente"
+
+#: frontend/src/utils/brief.js:62
+msgid "1 thing needs you today"
+msgstr "1 élément attend votre action aujourd'hui"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:44
+msgid "A full web address, or a path in this site such as /crm/deals."
+msgstr "Une adresse web complète, ou un chemin de ce site, par exemple /crm/deals."
+
+#: crm/api/whatsapp_conversation.py:157
+msgid "a record you cannot open"
+msgstr "un enregistrement que vous ne pouvez pas ouvrir"
+
+#: crm/integrations/trial_feedback.py:95
+msgid "A valid email is required."
+msgstr "Une adresse e-mail valide est requise."
+
+#: crm/integrations/trial_feedback.py:93
+msgid "A valid submission ID is required."
+msgstr "Un identifiant de soumission valide est requis."
+
+#: frontend/src/components/Activities/Activities.vue:642
+msgid "Add a caption..."
+msgstr "Ajouter une légende..."
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:163
+msgid "Add a label."
+msgstr "Ajouter une étiquette."
+
+#: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:145
+msgid "Add a mobile number to send a template."
+msgstr "Ajoutez un numéro de téléphone mobile pour envoyer un modèle."
+
+#: frontend/src/components/Activities/Activities.vue:595
+msgid "Add a mobile number to send WhatsApp messages."
+msgstr "Ajoutez un numéro de téléphone mobile pour envoyer des messages WhatsApp."
+
+#: frontend/src/components/Activities/Activities.vue:1174
+msgid "Add a mobile number to start a WhatsApp conversation."
+msgstr "Ajoutez un numéro de téléphone mobile pour démarrer une conversation WhatsApp."
+
+#: frontend/src/components/Activities/Activities.vue:1176
+msgid "Add a primary contact to this deal to message them on WhatsApp."
+msgstr "Ajoutez un contact principal à cette affaire pour lui écrire sur WhatsApp."
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:101
+msgid "Add dashboard"
+msgstr "Ajouter un tableau de bord"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:108
+msgid "Add divider"
+msgstr "Ajouter un séparateur"
+
+#: frontend/src/components/Activities/Activities.vue:558
+#: frontend/src/components/Modals/AddMobileNumberModal.vue:2
+msgid "Add mobile number"
+msgstr "Ajouter un numéro mobile"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:131
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:103
+msgid "Add submenu"
+msgstr "Ajouter un sous-menu"
+
+#: frontend/src/pages/Home.vue:95
+msgid "Add widgets to see what needs you next."
+msgstr "Ajoutez des widgets pour voir ce qui attend votre action."
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:139
+msgid "Added a note"
+msgstr "A ajouté une remarque"
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:140
+msgid "Added a task"
+msgstr "A ajouté une tâche"
+
+#: frontend/src/components/Modals/AddMobileNumberModal.vue:11
+#, python-brace-format
+msgid "Added to the primary contact, {0}, as their mobile number."
+msgstr "Ajouté au contact principal, {0}, comme numéro mobile."
+
+#: frontend/src/pages/Home.vue:152
+msgid "Agent default"
+msgstr "Agent par défaut"
+
+#: frontend/src/components/Settings/InviteUserPage.vue:190
+#, python-brace-format
+msgid "Already a user: {0}"
+msgstr "Déjà un utilisateur : {0}"
+
+#. Description of the 'Minimum Call Duration for SLA Response (seconds)' (Int)
+#. field in DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:179
+msgid "An outgoing call counts as the SLA first response only if the answered call lasts at least this long. Ring time is excluded"
+msgstr "Un appel sortant ne compte comme première réponse SLA que si l'appel abouti dure au moins ce temps. Le temps de sonnerie n'est pas compté"
+
+#: frontend/src/utils/translatableLabels.js:44
+msgid "Answering…"
+msgstr "Réponse en cours…"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:61
+msgid "Anything else?"
+msgstr "Autre chose ?"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:7
+#: frontend/src/components/Settings/Settings.vue:230
+msgid "App menu"
+msgstr "Menu de l'application"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:10
+msgid "Approve all"
+msgstr "Tout approuver"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:148
+msgid "Ask a follow-up…"
+msgstr "Poser une question de suivi…"
+
+#: frontend/src/components/CommandPalette/CommandPalette.vue:76
+#: frontend/src/components/Home/AskFlow.vue:10
+#: frontend/src/components/Home/AskFlow.vue:14
+msgid "Ask Flow"
+msgstr "Demander à Flow"
+
+#: frontend/src/components/CommandPalette/askFlowCommands.js:23
+#, python-brace-format
+msgid "Ask Flow: {0}"
+msgstr "Demander à Flow : {0}"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:72
+msgid "Ask for changes"
+msgstr "Demander des modifications"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:67
+msgid "Ask Frappe to contact us about plans"
+msgstr "Demander à Frappe de nous contacter au sujet des offres"
+
+#: frontend/src/utils/brief.js:87
+msgid "Assign 1 lead with no owner"
+msgstr "Attribuer 1 prospect sans responsable"
+
+#: frontend/src/utils/brief.js:88
+#, python-brace-format
+msgid "Assign {0} leads with no owner"
+msgstr "Attribuer {0} prospects sans responsable"
+
+#: frontend/src/utils/brief.js:138
+#, python-brace-format
+msgid "Assigned in the last 7 days · {0}"
+msgstr "Attribué ces 7 derniers jours · {0}"
+
+#: frontend/src/components/Setup/SetupPassword.vue:33
+msgid "At least 8 characters. Mixing in numbers and symbols makes it stronger."
+msgstr "Au moins 8 caractères. Mélangez chiffres et symboles pour un mot de passe plus solide."
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:149
+msgid "Average first response time, in red when an SLA was missed"
+msgstr "Délai moyen de première réponse, en rouge quand un SLA a été manqué"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:47
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:133
+msgid "Awaiting reply"
+msgstr "En attente de réponse"
+
+#. Label of a Datetime field in DocType 'CRM Deal'
+#. Label of a Datetime field in DocType 'CRM Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:506
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:449
+msgid "Awaiting Reply Since"
+msgstr "En attente de réponse depuis"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:32
+msgid "Bad response"
+msgstr "Mauvaise réponse"
+
+#: frontend/src/components/Activities/Activities.vue:536
+#: frontend/src/components/Activities/Activities.vue:678
+msgid "Change mobile number"
+msgstr "Modifier le numéro mobile"
+
+#: crm/api/whatsapp_number_change.py:75
+#: frontend/src/utils/whatsappRecipient.js:24
+msgid "Change WhatsApp recipient?"
+msgstr "Modifier le destinataire WhatsApp ?"
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:156
+msgid "Changed owner"
+msgstr "A modifié le responsable"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:125
+msgid "Changes asked"
+msgstr "Modifications demandées"
+
+#: frontend/src/components/FlowChat/ChatHistory.vue:7
+#: frontend/src/components/FlowChat/ChatHistory.vue:8
+msgid "Chats"
+msgstr "Conversations"
+
+#: crm/api/__init__.py:66
+msgid "Check at most 200 email addresses at a time"
+msgstr "Vérifier au plus 200 adresses e-mail à la fois"
+
+#: frontend/src/components/Activities/Activities.vue:925
+msgid "Choose the number to send from. Replies come back to the same number."
+msgstr "Choisissez le numéro d'envoi. Les réponses reviennent sur ce même numéro."
+
+#: frontend/src/components/Settings/Profile/ProfileSettings.vue:119
+msgid "Choose the page CRM opens to."
+msgstr "Choisissez la page sur laquelle CRM s'ouvre."
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:17
+msgid "Choose what shows in the menu under the CRM logo. Drag rows to reorder."
+msgstr "Choisissez ce qui apparaît dans le menu sous le logo CRM. Glissez les lignes pour les réordonner."
+
+#: frontend/src/composables/sidebarNotices.js:133
+msgid "Clear it when you're ready to add your own leads and deals."
+msgstr "Supprimez-les quand vous serez prêt à ajouter vos propres prospects et affaires."
+
+#: frontend/src/composables/sidebarNotices.js:137
+msgid "Clear sample data"
+msgstr "Effacer les données d'exemple"
+
+#. Label of a Check field in DocType 'ERPNext CRM Settings'
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.json:132
+#: frontend/src/components/Settings/ERPNextSettings.vue:329
+#: frontend/src/components/Settings/ERPNextSettings.vue:343
+msgid "Close Deals from ERPNext"
+msgstr "Clôturer les affaires depuis ERPNext"
+
+#: frontend/src/components/Settings/ERPNextSettings.vue:333
+msgid "Close deals when a linked quotation is converted to a sales order, or is lost or cancelled with no open quotation left."
+msgstr "Clôturer les affaires lorsqu'un devis lié est transformé en commande client, ou est perdu ou annulé sans devis ouvert restant."
+
+#: crm/integrations/erpnext/deal_outcomes.py:143
+#, python-brace-format
+msgid "Closed as Lost after ERPNext Quotation {0} was marked Lost."
+msgstr "Clôturée comme perdue après le passage du devis ERPNext {0} en perdu."
+
+#: crm/integrations/erpnext/deal_outcomes.py:140
+#, python-brace-format
+msgid "Closed as Won after ERPNext Sales Order {0} was submitted."
+msgstr "Clôturée comme gagnée après la validation de la commande client ERPNext {0}."
+
+#: frontend/src/components/Layouts/SidebarEdge.vue:16
+msgid "Collapse sidebar"
+msgstr "Réduire la barre latérale"
+
+#: crm/integrations/erpnext/deal_outcomes.py:126
+#, python-brace-format
+msgid "Configure a valid {0} stage for ERPNext Deal closure."
+msgstr "Configurez une étape {0} valide pour la clôture d'affaire ERPNext."
+
+#: frontend/src/utils/brief.js:80
+#, python-brace-format
+msgid "Contact {0}"
+msgstr "Contacter {0}"
+
+#: frontend/src/utils/brief.js:79
+#, python-brace-format
+msgid "Contact {0} new leads"
+msgstr "Contacter {0} nouveaux prospects"
+
+#: frontend/src/components/Activities/Activities.vue:515
+msgid "Conversation continued on another record"
+msgstr "Conversation poursuivie sur un autre enregistrement"
+
+#: frontend/src/components/Activities/Activities.vue:514
+#, python-brace-format
+msgid "Conversation continued on another {0}"
+msgstr "La conversation s'est poursuivie sur une autre fiche ({0})"
+
+#: frontend/src/components/Activities/EmailArea.vue:169
+#: frontend/src/components/FollowUp/FollowUpPopover.vue:66
+msgid "Could not add the follow-up"
+msgstr "Impossible d'ajouter la relance"
+
+#: frontend/src/components/Setup/SetupLeads.vue:125
+msgid "Could not clear sample data"
+msgstr "Impossible d'effacer les données d'exemple"
+
+#: frontend/src/components/Dashboard/InsightsDashboard.vue:158
+msgid "Could not customize the dashboard"
+msgstr "Impossible de personnaliser le tableau de bord"
+
+#: frontend/src/composables/homeWidget.js:105
+msgid "Could not load the brief"
+msgstr "Impossible de charger le point du jour"
+
+#: frontend/src/components/Setup/SetupEmail.vue:155
+msgid "Could not make it the default account"
+msgstr "Impossible d'en faire le compte par défaut"
+
+#: frontend/src/composables/whatsappChatElsewhere.js:83
+msgid "Could not move the WhatsApp chat"
+msgstr "Impossible de déplacer la conversation WhatsApp"
+
+#: frontend/src/components/FlowChat/askFlow.js:148
+msgid "Could not reach Flow"
+msgstr "Impossible de joindre Flow"
+
+#: frontend/src/components/Dashboard/InsightsDashboard.vue:186
+msgid "Could not reset the dashboard"
+msgstr "Impossible de réinitialiser le tableau de bord"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:109
+msgid "Could not save feedback"
+msgstr "Impossible d'enregistrer le retour"
+
+#: frontend/src/composables/homeLayout.js:108
+msgid "Could not save Home layout"
+msgstr "Impossible d'enregistrer la disposition de l'accueil"
+
+#: frontend/src/pages/Setup.vue:39
+msgid "Could not save your choice. Please try again."
+msgstr "Impossible d'enregistrer votre choix. Veuillez réessayer."
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:135
+#: frontend/src/components/FlowChat/FlowChatCard.vue:310
+msgid "Could not send your answer to Flow"
+msgstr "Impossible d'envoyer votre réponse à Flow"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:238
+msgid "Could not send your feedback. Please try again."
+msgstr "Impossible d'envoyer votre retour. Veuillez réessayer."
+
+#: frontend/src/components/Setup/SetupPassword.vue:39
+msgid "Could not set your password"
+msgstr "Impossible de définir votre mot de passe"
+
+#: frontend/src/components/Settings/Profile/LandingPageSelect.vue:56
+msgid "Could not update landing page"
+msgstr "Impossible de mettre à jour la page d'accueil"
+
+#: frontend/src/components/Settings/Profile/MorningDigestSwitch.vue:24
+msgid "Could not update morning digest setting"
+msgstr "Impossible de mettre à jour le réglage du résumé du matin"
+
+#: frontend/src/components/FollowUp/FollowUpActions.vue:65
+#: frontend/src/components/Home/BriefAction.vue:76
+msgid "Could not update the follow-up"
+msgstr "Impossible de mettre à jour la relance"
+
+#: frontend/src/components/Settings/WhatsAppNewSenders.vue:36
+msgid "Create a deal"
+msgstr "Créer une affaire"
+
+#: frontend/src/components/Settings/WhatsAppNewSenders.vue:35
+msgid "Create a lead"
+msgstr "Créer un prospect"
+
+#: frontend/src/components/Settings/WhatsAppNewSenders.vue:10
+msgid "Create a lead or deal from a reply by a number not in CRM"
+msgstr "Créer un prospect ou une affaire à partir d'une réponse d'un numéro absent du CRM"
+
+#: frontend/src/components/Dashboard/InsightsDashboard.vue:165
+msgid "CRM will show the default dashboard again. Your customized copy stays in Insights."
+msgstr "CRM affichera de nouveau le tableau de bord par défaut. Votre copie personnalisée reste dans Insights."
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:74
+msgid "Customized"
+msgstr "Personnalisé"
+
+#. Label of a Data field in DocType 'CRM Insights Dashboard'
+#: crm/fcrm/doctype/crm_insights_dashboard/crm_insights_dashboard.json:36
+msgid "Customized From"
+msgstr "Personnalisé à partir de"
+
+#: frontend/src/components/Dashboard/InsightsDashboard.vue:156
+msgid "Dashboard copied. Use Edit to change it."
+msgstr "Tableau de bord copié. Utilisez Modifier pour le changer."
+
+#: crm/api/dashboard.py:135
+#, python-brace-format
+msgid "Dashboard {0} is not added to CRM"
+msgstr "Le tableau de bord {0} n'est pas ajouté au CRM"
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:9
+msgid "Dashboards people can switch between on the Dashboard page. The starred one opens first."
+msgstr "Tableaux de bord entre lesquels les utilisateurs peuvent passer sur la page Tableau de bord. Celui marqué d'une étoile s'ouvre en premier."
+
+#. Label of a Section Break field in DocType 'ERPNext CRM Settings'
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.json:126
+msgid "Deal Closure"
+msgstr "Clôture des affaires"
+
+#: crm/api/whatsapp_conversation.py:158 crm/api/whatsapp_conversation.py:167
+#: frontend/src/composables/whatsappChatElsewhere.js:38
+#, python-brace-format
+msgid "deal {0}"
+msgstr "affaire {0}"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:87
+msgid "Deals created in"
+msgstr "Affaires créées :"
+
+#: frontend/src/components/Home/Widgets/WonThisMonth.vue:3
+#: frontend/src/utils/translatableLabels.js:37
+msgid "Deals won"
+msgstr "Affaires gagnées"
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:24
+#: frontend/src/components/Settings/InsightsDashboardList.vue:31
+msgid "Default dashboard"
+msgstr "Tableau de bord par défaut"
+
+#. Label of a Link field in DocType 'ERPNext CRM Settings'
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.json:152
+#: frontend/src/components/Settings/ERPNextSettings.vue:368
+msgid "Default Loss Reason"
+msgstr "Motif de perte par défaut"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:89
+msgid "Delete keeps its link. It moves to the top level, where the submenu was."
+msgstr "La suppression garde son lien. Il passe au niveau supérieur, à la place du sous-menu."
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:92
+#, python-brace-format
+msgid "Delete keeps its {0} links. They move to the top level, where the submenu was."
+msgstr "La suppression garde ses {0} liens. Ils passent au niveau supérieur, à la place du sous-menu."
+
+#. Label of a Check field in DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:112
+msgid "Disable Onboarding"
+msgstr "Désactiver la prise en main"
+
+#: frontend/src/components/Activities/Activities.vue:645
+msgid "Dismiss reply"
+msgstr "Ignorer la réponse"
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:67
+msgid "Double-click to rename"
+msgstr "Double-cliquez pour renommer"
+
+#: frontend/src/utils/brief.js:459
+msgid "Draft a reply for the customer waiting on me"
+msgstr "Rédiger une réponse pour le client qui attend ma réponse"
+
+#: frontend/src/utils/brief.js:462
+#, python-brace-format
+msgid "Draft replies for the {0} customers waiting on me"
+msgstr "Rédiger des réponses pour les {0} clients qui attendent ma réponse"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:32
+msgid "Drag links under it in the list, or set Show in on a link to put it here."
+msgstr "Glissez des liens dessous dans la liste, ou réglez Afficher dans sur un lien pour le placer ici."
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:89
+msgid "Drop a link here"
+msgstr "Déposer un lien ici"
+
+#: crm/api/digest.py:226
+#, python-brace-format
+msgid "Due at {0}"
+msgstr "Échéance à {0}"
+
+#: frontend/src/utils/brief.js:221
+msgctxt "CRM home page"
+msgid "Due today"
+msgstr "Échéance aujourd'hui"
+
+#: frontend/src/pages/Home.vue:158
+msgid "Edit agent default"
+msgstr "Modifier l'accueil par défaut des commerciaux"
+
+#: frontend/src/pages/Home.vue:163
+msgid "Edit manager default"
+msgstr "Modifier l'accueil par défaut des responsables"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:131
+msgid "Edit submenu"
+msgstr "Modifier le sous-menu"
+
+#: frontend/src/components/Activities/EmailArea.vue:60
+msgid "Email actions"
+msgstr "Actions sur l'e-mail"
+
+#. Description of the 'Morning digest email' (Check) field in DocType 'FCRM
+#. Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:186
+msgid "Email each sales user a summary of their follow-ups, replies, new assignments and tasks at about 8 AM their time"
+msgstr "Envoyer à chaque utilisateur commercial un résumé de ses relances, réponses, nouvelles attributions et tâches vers 8 h, à son heure locale"
+
+#: frontend/src/components/Settings/GeneralSettings.vue:86
+msgid "Email each sales user their follow-ups, replies, new assignments and tasks at about 8 AM their time. Users can opt out in their profile"
+msgstr "Envoyer à chaque utilisateur commercial ses relances, réponses, nouvelles attributions et tâches vers 8 h, à son heure locale. Les utilisateurs peuvent se désinscrire dans leur profil"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuRow.vue:124
+msgid "Empty, so not shown"
+msgstr "Vide, donc non affiché"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:171
+msgid "Enter a web address or a path, such as /crm."
+msgstr "Saisissez une adresse web ou un chemin, par exemple /crm."
+
+#: crm/integrations/erpnext/deal_outcomes.py:154
+#, python-brace-format
+msgid "ERPNext Quotation {0} was marked Lost."
+msgstr "Le devis ERPNext {0} a été marqué perdu."
+
+#: frontend/src/components/Settings/AppMenu/AppMenuPreview.vue:40
+msgid "Every item is hidden."
+msgstr "Tous les éléments sont masqués."
+
+#: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:53
+msgid "Every new lead and deal has an assignee."
+msgstr "Chaque nouveau prospect et chaque nouvelle affaire a un responsable."
+
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:8
+msgid "Every open lead and deal has a next step."
+msgstr "Chaque prospect et chaque affaire ouverte a une prochaine étape."
+
+#: frontend/src/components/Layouts/SidebarEdge.vue:16
+msgid "Expand sidebar"
+msgstr "Développer la barre latérale"
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:34
+msgid "Expected deal value of open deals × the win probability of their stage."
+msgstr "Valeur attendue des affaires ouvertes × la probabilité de gain de leur étape."
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:21
+#: frontend/src/utils/translatableLabels.js:38
+msgid "Expected revenue"
+msgstr "Revenu attendu"
+
+#: frontend/src/components/ListBulkActions.vue:105
+#, python-brace-format
+msgid "Failed to convert {0}"
+msgstr "Échec de la conversion de {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/ask_flow.py:22
+msgid "Flow is not set up on this site"
+msgstr "Flow n'est pas configuré sur ce site"
+
+#: frontend/src/components/CommandPalette/CommandPalette.vue:295
+msgid "Flow is still answering"
+msgstr "Flow répond encore"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:238
+msgid "Flow is waiting for your approval"
+msgstr "Flow attend votre approbation"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:7
+#, python-brace-format
+msgid "Flow wants to make {0} changes"
+msgstr "Flow veut faire {0} modifications"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:36
+msgid "Flow wants to run code."
+msgstr "Flow veut exécuter du code."
+
+#: frontend/src/components/FollowUp/FollowUpPopover.vue:8
+#: frontend/src/components/Home/BriefAction.vue:18
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:25
+#: frontend/src/components/Modals/CallLogDetailModal.vue:57
+msgctxt "CRM home page"
+msgid "Follow up"
+msgstr "Relancer"
+
+#: frontend/src/components/Activities/EmailArea.vue:129
+msgid "Follow up in"
+msgstr "Relancer dans"
+
+#: frontend/src/components/Activities/EmailArea.vue:160
+#, python-brace-format
+msgid "Follow up on: {0}"
+msgstr "Relancer : {0}"
+
+#: frontend/src/components/Activities/EmailArea.vue:141
+msgid "Follow up with more options…"
+msgstr "Relancer avec d'autres options…"
+
+#: frontend/src/components/Home/BriefAction.vue:13
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:18
+#: frontend/src/components/Modals/CallLogDetailModal.vue:314
+#, python-brace-format
+msgid "Follow up with {0}"
+msgstr "Relancer {0}"
+
+#: frontend/src/composables/followUp.js:29
+msgid "Follow-up added"
+msgstr "Relance ajoutée"
+
+#: crm/fcrm/doctype/crm_task/reminders.py:59
+#, python-brace-format
+msgid "Follow-up {0} on {1} {2} is due at {3}"
+msgstr "La relance {0} ({1} {2}) est prévue à {3}"
+
+#: frontend/src/components/Home/Brief.vue:188
+msgid "For you"
+msgstr "Pour vous"
+
+#: frontend/src/components/Activities/Activities.vue:41
+msgid "Form submitted"
+msgstr "Formulaire envoyé"
+
+#: frontend/src/composables/briefFilter.js:47
+msgid "From today's brief"
+msgstr "Depuis le point du jour"
+
+#: frontend/src/components/Settings/Profile/ProfileSettings.vue:134
+msgid "Get your follow-ups, replies, new assignments and tasks by email at about 8 AM."
+msgstr "Recevez vos relances, réponses, nouvelles attributions et tâches par e-mail vers 8 h."
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:224
+msgid "Give a view name or a DocType"
+msgstr "Donnez un nom à la vue ou choisissez un DocType"
+
+#: frontend/src/utils/home.js:9
+msgctxt "CRM home page"
+msgid "Good afternoon"
+msgstr "Bonjour"
+
+#: frontend/src/utils/home.js:8
+msgctxt "CRM home page"
+msgid "Good morning"
+msgstr "Bonjour"
+
+#: crm/templates/emails/crm_morning_digest.html:3
+#, python-brace-format
+msgid "Good morning, {0}"
+msgstr "Bonjour {0}"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:19
+msgid "Good response"
+msgstr "Bonne réponse"
+
+#: frontend/src/components/Setup/SetupPassword.vue:44
+msgid "Great"
+msgstr "Très bien"
+
+#: frontend/src/pages/Setup.vue:38
+msgid "Help improve Frappe CRM by sharing anonymous usage data"
+msgstr "Aidez à améliorer Frappe CRM en partageant des données d'utilisation anonymes"
+
+#: frontend/src/components/Activities/Activities.vue:43
+msgid "Hidden: the form marks this answer as sensitive"
+msgstr "Masquée : le formulaire marque cette réponse comme sensible"
+
+#. Description of the 'Disable Onboarding' (Check) field in DocType 'FCRM
+#. Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:109
+msgid "Hide the Getting Started checklist and Help panel for all users."
+msgstr "Masquer la liste de démarrage et le panneau d'aide pour tous les utilisateurs."
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:176
+msgid "Home layout is not valid JSON"
+msgstr "La mise en page de l'accueil n'est pas un JSON valide"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:136
+msgid "Home layout must be a list of widgets"
+msgstr "La mise en page de l'accueil doit être une liste de widgets"
+
+#: crm/api/home.py:171 crm/api/home.py:194
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:193
+#, python-brace-format
+msgid "Home widget {0} can only be set to Lead, Deal or Both"
+msgstr "Le widget d'accueil {0} ne peut être réglé que sur Prospect, Affaire ou les deux"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:197
+#, python-brace-format
+msgid "Home widget {0} can only compare last week, month or 3 months"
+msgstr "Le widget d'accueil {0} ne peut comparer que la dernière semaine, le dernier mois ou les 3 derniers mois"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:216
+#, python-brace-format
+msgid "Home widget {0} has an invalid position"
+msgstr "Le widget d'accueil {0} a une position non valide"
+
+#: crm/api/home.py:169
+#, python-brace-format
+msgid "Home widget {0} has no data"
+msgstr "Le widget d'accueil {0} n'a aucune donnée"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:188
+#, python-brace-format
+msgid "Home widget {0} has no such setting"
+msgstr "Le widget d'accueil {0} n'a pas ce paramètre"
+
+#: crm/api/home.py:192
+#, python-brace-format
+msgid "Home widget {0} has no tabs"
+msgstr "Le widget d'accueil {0} n'a pas d'onglets"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:145
+#, python-brace-format
+msgid "Home widget {0} is added twice"
+msgstr "Le widget d'accueil {0} est ajouté deux fois"
+
+#: crm/api/home.py:179 crm/api/home.py:199
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:147
+#, python-brace-format
+msgid "Home widget {0} is only available to managers"
+msgstr "Le widget d'accueil {0} n'est accessible qu'aux responsables"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:219
+#, python-brace-format
+msgid "Home widget {0} is smaller than its minimum size"
+msgstr "Le widget d'accueil {0} est plus petit que sa taille minimale"
+
+#: frontend/src/utils/brief.js:454
+#, python-brace-format
+msgid "How did my pipeline do in {0}?"
+msgstr "Comment s'est passé mon pipeline en {0} ?"
+
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:51
+msgid "Idle since"
+msgstr "Inactif depuis"
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:73
+msgid "in the last 3 months"
+msgstr "au cours des 3 derniers mois"
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:72
+msgid "in the last month"
+msgstr "au cours du dernier mois"
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:71
+msgid "in the last week"
+msgstr "au cours de la dernière semaine"
+
+#. Label of a Table field in DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:74
+#: frontend/src/components/Settings/InsightsDashboardList.vue:5
+msgid "Insights Dashboards"
+msgstr "Tableaux de bord Insights"
+
+#: frontend/src/components/Dashboard/InstallInsightsButton.vue:7
+msgid "Install Insights"
+msgstr "Installer Insights"
+
+#: frontend/src/components/Dashboard/InstallInsightsButton.vue:4
+msgid "Install Insights to build custom dashboards"
+msgstr "Installez Insights pour créer des tableaux de bord personnalisés"
+
+#: crm/api/exchange_rate.py:14
+#, python-brace-format
+msgid "Invalid currency code: {0}"
+msgstr "Code de devise non valide : {0}"
+
+#: crm/api/exchange_rate.py:23
+#, python-brace-format
+msgid "Invalid date: {0}. Use YYYY-MM-DD."
+msgstr "Date non valide : {0}. Utilisez AAAA-MM-JJ."
+
+#: crm/integrations/trial_feedback.py:45 crm/integrations/trial_feedback.py:48
+msgid "Invalid team identity token."
+msgstr "Jeton d'identité d'équipe non valide."
+
+#: frontend/src/components/Setup/SetupInvite.vue:29
+msgid "Invites go out by email, and no email account is set up."
+msgstr "Les invitations partent par e-mail, et aucun compte de messagerie n'est configuré."
+
+#: frontend/src/components/Home/Widgets/TopOpenDeals.vue:3
+#: frontend/src/utils/translatableLabels.js:39
+msgid "Largest open deals"
+msgstr "Plus grandes affaires en cours"
+
+#: frontend/src/utils/brief.js:160
+#, python-brace-format
+msgid "Last email from {0} on {1}"
+msgstr "Dernier e-mail de {0} le {1}"
+
+#. Label of a Datetime field in DocType 'CRM Deal'
+#. Label of a Datetime field in DocType 'CRM Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:488
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:431
+msgid "Last Inbound At"
+msgstr "Dernière réception le"
+
+#: frontend/src/utils/brief.js:163
+msgid "Last message on WhatsApp"
+msgstr "Dernier message sur WhatsApp"
+
+#. Label of a Datetime field in DocType 'CRM Deal'
+#. Label of a Datetime field in DocType 'CRM Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:495
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:438
+msgid "Last Outbound At"
+msgstr "Dernier envoi le"
+
+#: frontend/src/components/Setup/SetupPreviewLeads.vue:62
+msgid "Lead owner"
+msgstr "Responsable du prospect"
+
+#: crm/api/whatsapp_conversation.py:158 crm/api/whatsapp_conversation.py:167
+#: frontend/src/composables/whatsappChatElsewhere.js:39
+#, python-brace-format
+msgid "lead {0}"
+msgstr "prospect {0}"
+
+#: frontend/src/utils/home.js:27
+msgid "Leads & Deals"
+msgstr "Prospects et affaires"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:86
+msgid "Leads and deals created in"
+msgstr "Prospects et affaires créés :"
+
+#: frontend/src/components/Home/Widgets/FunnelConversion.vue:4
+msgid "Leads and deals created in the period, by how far they got"
+msgstr "Prospects et affaires créés sur la période, selon leur avancement"
+
+#: frontend/src/components/Home/Widgets/RecentlyOpened.vue:7
+msgid "Leads and deals you work on will show up here."
+msgstr "Les prospects et affaires sur lesquels vous travaillez apparaîtront ici."
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:88
+msgid "Leads created in"
+msgstr "Prospects créés :"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:95
+msgid "Leave this record out of follow-ups"
+msgstr "Exclure cette fiche des relances"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:67
+#, python-brace-format
+msgid "Links in {0}"
+msgstr "Liens dans {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:141
+msgid "Logged a call"
+msgstr "A enregistré un appel"
+
+#. Label of a Link field in DocType 'ERPNext CRM Settings'
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.json:145
+#: frontend/src/components/Settings/ERPNextSettings.vue:360
+msgid "Lost Stage"
+msgstr "Étape perdue"
+
+#: frontend/src/composables/sidebarNotices.js:115
+msgid "Loved the demo?"
+msgstr "Démo appréciée ?"
+
+#: frontend/src/components/Settings/WhatsAppSettings.vue:21
+msgid "Manage WhatsApp templates, Flows and accounts for your CRM."
+msgstr "Gérez les modèles, les Flows et les comptes WhatsApp de votre CRM."
+
+#: frontend/src/pages/Home.vue:153
+msgid "Manager default"
+msgstr "Accueil par défaut pour les responsables"
+
+#: frontend/src/components/Home/BriefAction.vue:4
+msgid "Mark done"
+msgstr "Marquer comme fait"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuSettings.vue:43
+msgid "Menu items"
+msgstr "Éléments du menu"
+
+#: frontend/src/components/Activities/Activities.vue:924
+#, python-brace-format
+msgid "Message {0} on WhatsApp"
+msgstr "Message {0} sur WhatsApp"
+
+#. Label of a Int field in DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:182
+msgid "Minimum Call Duration for SLA Response (seconds)"
+msgstr "Durée minimale d'appel pour la réponse SLA (secondes)"
+
+#. Label of a Check field in DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:189
+#: frontend/src/components/Settings/GeneralSettings.vue:82
+#: frontend/src/components/Settings/Profile/ProfileSettings.vue:130
+msgid "Morning digest email"
+msgstr "E-mail du résumé du matin"
+
+#: frontend/src/utils/whatsappRecipient.js:50
+msgid "Move chat"
+msgstr "Déplacer la conversation"
+
+#: frontend/src/components/Activities/Activities.vue:541
+#: frontend/src/components/Activities/Activities.vue:623
+#, python-brace-format
+msgid "Move chat to this {0}"
+msgstr "Déplacer la conversation vers cette fiche ({0})"
+
+#: crm/api/whatsapp_number_change.py:75
+#: frontend/src/utils/whatsappRecipient.js:23
+#: frontend/src/utils/whatsappRecipient.js:34
+msgid "Move WhatsApp chat?"
+msgstr "Déplacer la conversation WhatsApp ?"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:39
+#: frontend/src/utils/translatableLabels.js:34
+msgid "My deals"
+msgstr "Mes affaires"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:38
+#: frontend/src/utils/translatableLabels.js:33
+msgid "My leads"
+msgstr "Mes prospects"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:37
+#: frontend/src/utils/translatableLabels.js:32
+msgid "My leads and deals"
+msgstr "Mes prospects et affaires"
+
+#: frontend/src/utils/translatableLabels.js:45
+msgid "Needs approval"
+msgstr "À approuver"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:121
+msgid "Needs your approval"
+msgstr "Attend votre approbation"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:49
+msgctxt "CRM home page"
+msgid "New"
+msgstr "Nouveaux"
+
+#: crm/api/whatsapp_number_change.py:102
+#, python-brace-format
+msgid "New messages will go to {0}."
+msgstr "Les nouveaux messages iront à {0}."
+
+#: frontend/src/components/Settings/WhatsAppNewSenders.vue:7
+#: frontend/src/components/Settings/WhatsAppNewSenders.vue:16
+msgid "New replies"
+msgstr "Nouvelles réponses"
+
+#: frontend/src/utils/brief.js:328
+msgid "New replies and follow-ups will show up here."
+msgstr "Les nouvelles réponses et relances apparaîtront ici."
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:59
+#, python-brace-format
+msgid "New {0}, newest first"
+msgstr "{0}, les plus récents d'abord"
+
+#: crm/api/digest.py:185
+msgid "Newly assigned to you"
+msgstr "Nouvellement attribués à vous"
+
+#: frontend/src/components/FlowChat/ChatHistory.vue:43
+msgid "No chats match"
+msgstr "Aucune conversation ne correspond"
+
+#: frontend/src/components/FlowChat/ChatHistory.vue:43
+msgid "No chats yet"
+msgstr "Aucune conversation pour l'instant"
+
+#: frontend/src/components/Dashboard/InsightsDashboard.vue:34
+msgid "No dashboards to show. Ask an admin to add one."
+msgstr "Aucun tableau de bord à afficher. Demandez à un administrateur d'en ajouter un."
+
+#: frontend/src/components/Settings/GeneralSettings.vue:96
+msgid "No default outgoing email account. Digests won't be sent."
+msgstr "Aucun compte e-mail sortant par défaut. Les résumés ne seront pas envoyés."
+
+#: frontend/src/components/Setup/SetupPreviewLead.vue:93
+msgid "No Email Communications"
+msgstr "Aucune communication par e-mail"
+
+#: frontend/src/components/Home/Widgets/FunnelConversion.vue:6
+msgid "No leads or deals in this period."
+msgstr "Aucun prospect ni aucune affaire sur cette période."
+
+#: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:66
+msgid "No matching templates"
+msgstr "Aucun modèle correspondant"
+
+#: frontend/src/components/Activities/Activities.vue:1137
+msgid "No mobile number"
+msgstr "Aucun numéro de mobile"
+
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:3
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:142
+#: frontend/src/utils/translatableLabels.js:35
+msgid "No next step"
+msgstr "Pas de prochaine étape"
+
+#: frontend/src/components/Notifications.vue:56
+msgid "No notifications match these filters"
+msgstr "Aucune notification ne correspond à ces filtres"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:55
+msgid "No one is waiting on a reply from you."
+msgstr "Personne n'attend de réponse de votre part."
+
+#: frontend/src/components/Home/Widgets/TeamRepliesWaiting.vue:8
+msgid "No one is waiting on a reply from your team."
+msgstr "Personne n'attend de réponse de votre équipe."
+
+#: frontend/src/components/Home/Widgets/TopOpenDeals.vue:7
+msgid "No open deals with a value yet."
+msgstr "Aucune affaire en cours avec un montant pour l'instant."
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:54
+msgid "No open tasks. You are all caught up."
+msgstr "Aucune tâche en cours. Vous êtes à jour."
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:162
+msgid "No SLA due in this period"
+msgstr "Aucun SLA échu sur cette période"
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:57
+msgid "No tasks outside your leads and deals."
+msgstr "Aucune tâche hors de vos prospects et affaires."
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:5
+msgid "No team activity in this period."
+msgstr "Aucune activité d'équipe sur cette période."
+
+#: frontend/src/components/Activities/Activities.vue:1136
+msgid "No WhatsApp messages yet"
+msgstr "Aucun message WhatsApp pour l'instant"
+
+#: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:76
+msgid "No WhatsApp templates yet"
+msgstr "Aucun modèle WhatsApp pour l'instant"
+
+#. Description of the 'Is Default' (Check) field in DocType 'CRM View Settings'
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json:192
+msgid "Not used. A user's default view is the user default crm_default_view:<DocType>."
+msgstr "Non utilisé. La vue par défaut d'un utilisateur est le réglage utilisateur crm_default_view:<DocType>."
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:56
+msgid "Nothing due in the next 7 days."
+msgstr "Rien d'échu dans les 7 prochains jours."
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:55
+msgid "Nothing due today. You are all caught up."
+msgstr "Rien d'échu aujourd'hui. Vous êtes à jour."
+
+#: frontend/src/components/Notifications.vue:51
+msgid "Nothing Here"
+msgstr "Rien ici"
+
+#: frontend/src/utils/brief.js:56
+msgid "Nothing needs you today"
+msgstr "Rien ne demande votre attention aujourd'hui"
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:60
+msgid "Nothing new for you right now."
+msgstr "Rien de nouveau pour vous pour l'instant."
+
+#: frontend/src/pages/Home.vue:92
+msgid "Nothing on Home yet"
+msgstr "Rien sur l'accueil pour l'instant"
+
+#: frontend/src/components/Layouts/SidebarNoticeStack.vue:13
+msgid "Notices"
+msgstr "Avis"
+
+#: frontend/src/utils/brief.js:327
+msgid "Older items are waiting below if you have time."
+msgstr "Des éléments plus anciens vous attendent ci-dessous, si vous avez le temps."
+
+#: frontend/src/composables/briefFilter.js:46
+msgid "Older than 30 days, from today's brief"
+msgstr "Plus anciens que 30 jours, depuis le point du jour"
+
+#: frontend/src/utils/brief.js:142
+#, python-brace-format
+msgid "Oldest was due {0}"
+msgstr "Le plus ancien était dû le {0}"
+
+#: frontend/src/components/Home/Brief.vue:10
+msgctxt "CRM home page"
+msgid "on"
+msgstr "sur"
+
+#: crm/api/dashboard.py:40
+msgid "Only a dashboard shipped with an app can be customized"
+msgstr "Seul un tableau de bord livré avec une application peut être personnalisé"
+
+#: crm/api/whatsapp_conversation.py:195
+msgid "Only a lead or deal holds a WhatsApp chat."
+msgstr "Seul un prospect ou une affaire peut avoir une conversation WhatsApp."
+
+#: crm/templates/emails/crm_morning_digest.html:38
+msgid "Open CRM Home"
+msgstr "Ouvrir l'accueil du CRM"
+
+#: frontend/src/utils/brief.js:133
+msgctxt "CRM home page"
+msgid "Open deal"
+msgstr "Affaire en cours"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:38
+msgid "Open in Flow"
+msgstr "Ouvrir dans Flow"
+
+#: frontend/src/utils/brief.js:134
+msgctxt "CRM home page"
+msgid "Open lead"
+msgstr "Prospect en cours"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:132
+msgid "Open leads and deals"
+msgstr "Prospects et affaires en cours"
+
+#: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:52
+msgid "Open leads and deals nobody is assigned to"
+msgstr "Prospects et affaires en cours sans personne attribuée"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:143
+msgid "Open leads and deals with no follow-up and no activity in 7 days"
+msgstr "Prospects et affaires en cours sans relance ni activité depuis 7 jours"
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:4
+msgid "Open tasks assigned to you, soonest first"
+msgstr "Tâches en cours qui vous sont attribuées, les plus proches d'abord"
+
+#: frontend/src/components/Home/Widgets/NoNextStep.vue:4
+#, python-brace-format
+msgid "Open {0} with no follow-up and no activity in 7 days"
+msgstr "{0} en cours sans relance ni activité depuis 7 jours"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:78
+msgid "Opening chat…"
+msgstr "Ouverture de la conversation…"
+
+#: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:3
+#: frontend/src/utils/translatableLabels.js:42
+msgid "Overdue and unassigned"
+msgstr "En retard et non attribués"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:137
+msgid "Overdue follow-ups"
+msgstr "Relances en retard"
+
+#: frontend/src/utils/brief.js:187
+msgid "Past SLA"
+msgstr "SLA dépassé"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:15
+msgid "Pick all that apply."
+msgstr "Cochez toutes les réponses qui conviennent."
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:43
+msgid "Pick answers"
+msgstr "Choisir des réponses"
+
+#: frontend/src/components/FollowUp/FollowUpDates.vue:32
+msgid "Pick date…"
+msgstr "Choisir une date…"
+
+#: frontend/src/utils/brief.js:76
+#, python-brace-format
+msgid "Plan a follow-up for {0}"
+msgstr "Planifier une relance pour {0}"
+
+#: frontend/src/components/Setup/SetupPassword.vue:44
+msgid "Poor"
+msgstr "Faible"
+
+#: frontend/src/components/Setup/setupPreviewData.js:10
+msgid "Re: Pricing for 40 seats"
+msgstr "Re : Tarifs pour 40 sièges"
+
+#: frontend/src/components/Activities/Activities.vue:37
+msgid "React"
+msgstr "Réagir"
+
+#: frontend/src/components/Activities/Activities.vue:34
+msgid "Reacted by"
+msgstr "Réaction de"
+
+#: crm/integrations/trial_feedback.py:97
+msgid "Reasons must be a list."
+msgstr "Les raisons doivent être une liste."
+
+#: frontend/src/components/Home/BriefAction.vue:24
+msgid "Reassign"
+msgstr "Réattribuer"
+
+#. Label of a Datetime field in DocType 'CRM Task'
+#: crm/fcrm/doctype/crm_task/crm_task.json:82
+msgid "Reminded For"
+msgstr "Dernière échéance rappelée"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuRow.vue:74
+msgid "Remove divider"
+msgstr "Supprimer le séparateur"
+
+#: frontend/src/components/Setup/SetupInvite.vue:73
+#, python-brace-format
+msgid "Remove teammate {0}"
+msgstr "Retirer le collègue {0}"
+
+#: crm/api/whatsapp_number_change.py:96
+#, python-brace-format
+msgid "Replies from {0} will stop coming to this {1}. Its {2} stay here."
+msgstr "Les réponses de {0} n'arriveront plus sur cette fiche ({1}). Ses {2} restent ici."
+
+#: frontend/src/components/Activities/Activities.vue:520
+msgid "Replies to this number arrive on a record you cannot open."
+msgstr "Les réponses à ce numéro arrivent sur une fiche que vous ne pouvez pas ouvrir."
+
+#: frontend/src/composables/whatsappChatElsewhere.js:65
+#, python-brace-format
+msgid "Replies to this number arrive on {0} ({1}). Move the chat here to message them from this {2}."
+msgstr "Les réponses à ce numéro arrivent sur {0} ({1}). Déplacez la conversation ici pour leur écrire depuis cette fiche ({2})."
+
+#: crm/api/digest.py:167
+msgid "Replies waiting"
+msgstr "Réponses en attente"
+
+#: frontend/src/components/Activities/Activities.vue:36
+#: frontend/src/components/Activities/Activities.vue:644
+msgid "Replying to"
+msgstr "Répond à"
+
+#: frontend/src/pages/Home.vue:170
+msgid "Reset to built-in"
+msgstr "Rétablir la configuration d'origine"
+
+#: frontend/src/utils/brief.js:260
+msgctxt "CRM home page"
+msgid "Review"
+msgstr "Examiner"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:83
+msgid "Review code in Flow before it runs"
+msgstr "Vérifier le code dans Flow avant son exécution"
+
+#: frontend/src/components/FlowChat/ApprovalCards.vue:86
+msgid "Review in Flow"
+msgstr "Vérifier dans Flow"
+
+#: frontend/src/pages/Home.vue:44
+msgid "Role defaults"
+msgstr "Réglages par rôle"
+
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.py:97
+#, python-brace-format
+msgid "Row {0}: {1} can't go in {2}."
+msgstr "Ligne {0} : {1} ne peut pas aller dans {2}."
+
+#: frontend/src/components/Home/Widgets/FunnelConversion.vue:3
+#: frontend/src/utils/translatableLabels.js:36
+msgid "Sales funnel"
+msgstr "Entonnoir de vente"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:24
+msgid "Sales playbook"
+msgstr "Guide de vente"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:107
+msgid "Saved to memory: Flow uses it in your chats."
+msgstr "Enregistré en mémoire : Flow l'utilise dans vos conversations."
+
+#: frontend/src/components/FlowChat/ChatHistory.vue:15
+msgid "Search chats"
+msgstr "Rechercher des conversations"
+
+#: crm/api/__init__.py:63
+msgid "Select a CRM lead or deal"
+msgstr "Sélectionnez un prospect ou une affaire du CRM."
+
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py:85
+msgid "Select a default loss reason for automatic Deal closure."
+msgstr "Sélectionnez une raison de perte par défaut pour la clôture automatique des affaires."
+
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py:81
+msgid "Select a Won stage and a Lost stage for automatic Deal closure."
+msgstr "Sélectionnez une étape Gagnée et une étape Perdue pour la clôture automatique des affaires."
+
+#: frontend/src/components/Activities/Activities.vue:1172
+msgid "Send a template to start the conversation."
+msgstr "Envoyez un modèle pour démarrer la conversation."
+
+#: frontend/src/components/Home/AskFlow.vue:39
+msgid "Send to Flow"
+msgstr "Envoyer à Flow"
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:142
+msgid "Sent a WhatsApp message"
+msgstr "A envoyé un message WhatsApp"
+
+#: crm/fcrm/doctype/crm_dashboard/recent_activity.py:137
+msgid "Sent an email"
+msgstr "A envoyé un e-mail"
+
+#: frontend/src/components/Settings/GeneralSettings.vue:103
+msgid "Set one up"
+msgstr "En créer un"
+
+#: frontend/src/components/Setup/SetupPassword.vue:4
+msgid "Set your password"
+msgstr "Définissez votre mot de passe"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:57
+#, python-brace-format
+msgid "Show all {0}"
+msgstr "Tout afficher ({0})"
+
+#. Label of a Data field in DocType 'CRM Dropdown Item'
+#: crm/fcrm/doctype/crm_dropdown_item/crm_dropdown_item.json:40
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:53
+msgid "Show in"
+msgstr "Afficher dans"
+
+#: frontend/src/composables/sidebarNotices.js:119
+msgid "Sign up now"
+msgstr "Inscrivez-vous maintenant"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:164
+#, python-brace-format
+msgid "SLA met on {0} of {1} ({2}%)"
+msgstr "SLA respecté pour {0} sur {1} ({2} %)"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:127
+msgid "Someone from Frappe will reach out about plans."
+msgstr "Quelqu'un de Frappe vous contactera au sujet des formules."
+
+#: frontend/src/components/Setup/SetupPassword.vue:43
+msgid "Strength:"
+msgstr "Force :"
+
+#. Option for the 'Type' (Select) field in DocType 'CRM Dropdown Item'
+#: crm/fcrm/doctype/crm_dropdown_item/crm_dropdown_item.json:32
+msgid "Submenu"
+msgstr "Sous-menu"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:43
+msgid "Suggested replies"
+msgstr "Réponses suggérées"
+
+#: frontend/src/utils/brief.js:448
+msgid "Summarise this week's pipeline"
+msgstr "Résumer le pipeline de cette semaine"
+
+#: frontend/src/pages/Setup.vue:90
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+#: frontend/src/pages/Setup.vue:91
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+#: frontend/src/utils/brief.js:124
+#, python-brace-format
+msgid "Task due {0}"
+msgstr "Tâche prévue le {0}"
+
+#: crm/api/digest.py:206
+msgid "Tasks due today"
+msgstr "Tâches à échéance aujourd'hui"
+
+#: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:40
+msgid "Team follow-ups past due in the last 30 days"
+msgstr "Relances de l'équipe en retard sur les 30 derniers jours"
+
+#: frontend/src/components/Home/Widgets/TeamRepliesWaiting.vue:3
+#: frontend/src/utils/translatableLabels.js:41
+msgid "Team replies waiting"
+msgstr "Réponses de l'équipe en attente"
+
+#: frontend/src/components/Settings/AppMenu/AppMenuItemDialog.vue:24
+msgid "Team resources"
+msgstr "Ressources de l'équipe"
+
+#: frontend/src/components/Home/Widgets/TeamOverview.vue:3
+#: frontend/src/utils/translatableLabels.js:40
+msgid "Team workload"
+msgstr "Charge de travail de l'équipe"
+
+#: crm/fcrm/doctype/crm_dashboard/home_widgets.py:34
+#, python-brace-format
+msgid "Team workload cannot filter {0} on {1}"
+msgstr "La charge de travail de l'équipe ne peut pas filtrer {0} sur {1}"
+
+#: crm/fcrm/doctype/crm_dashboard/home_widgets.py:29
+msgid "Team workload filters must name a field and a value"
+msgstr "Les filtres de charge de travail de l'équipe doivent nommer un champ et une valeur"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:148
+msgid "Tell Flow what to change…"
+msgstr "Dites à Flow ce qu'il faut modifier…"
+
+#: crm/fcrm/doctype/crm_dashboard/ask_flow.py:24
+msgid "Tell Flow what you want to get done"
+msgstr "Dites à Flow ce que vous voulez accomplir"
+
+#: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:78
+msgid "Templates are pre-approved messages you can send to start a conversation on WhatsApp."
+msgstr "Les modèles sont des messages préapprouvés que vous pouvez envoyer pour démarrer une conversation sur WhatsApp."
+
+#: frontend/src/components/Setup/setupPreviewData.js:16
+msgid "Thanks, Daniel"
+msgstr "Merci, Daniel"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:122
+msgid "Thanks, that helps"
+msgstr "Merci, cela aide"
+
+#: crm/fcrm/doctype/crm_dashboard/brief.py:571
+msgid "The brief can only show Lead, Deal or Both"
+msgstr "Le point ne peut afficher que Prospect, Affaire ou Les deux"
+
+#: crm/fcrm/doctype/crm_dashboard/brief.py:298
+#, python-brace-format
+msgid "The brief does not show {0}"
+msgstr "Le point ne montre pas {0}"
+
+#: crm/api/whatsapp_number_change.py:108
+#: frontend/src/composables/whatsappChatElsewhere.js:75
+#, python-brace-format
+msgid "The chat with this number is on {0} ({1}). It will move to this {2}, and new replies will come here."
+msgstr "La conversation avec ce numéro est sur {0} ({1}). Elle passera sur cette fiche ({2}), et les nouvelles réponses arriveront ici."
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:128
+msgid "The CRM team reads every note."
+msgstr "L'équipe du CRM lit chaque remarque."
+
+#. Description of the 'Reminded For' (Datetime) field in DocType 'CRM Task'
+#: crm/fcrm/doctype/crm_task/crm_task.json:78
+msgid "The due date the assignee was last reminded of"
+msgstr "La date d'échéance pour laquelle la personne attribuée a été relancée en dernier"
+
+#. Description of the 'Show in' (Data) field in DocType 'CRM Dropdown Item'
+#: crm/fcrm/doctype/crm_dropdown_item/crm_dropdown_item.json:37
+msgid "The Name of a Submenu row, or help. Empty shows the link at the top level."
+msgstr "Le nom d'une ligne de sous-menu, ou aide. Vide affiche le lien au niveau supérieur."
+
+#: crm/fcrm/doctype/crm_dashboard/brief.py:596
+msgid "The team brief is only available to managers"
+msgstr "Le point de l'équipe n'est accessible qu'aux responsables"
+
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.py:98
+msgid "the top level"
+msgstr "le niveau supérieur"
+
+#: crm/api/connector.py:16
+msgid "This app cannot connect to your CRM."
+msgstr "Cette application ne peut pas se connecter à votre CRM."
+
+#: frontend/src/components/Settings/InsightsDashboardList.vue:138
+msgid "This dashboard is already added"
+msgstr "Ce tableau de bord est déjà ajouté"
+
+#: crm/api/dashboard.py:60
+msgid "This dashboard is not customized"
+msgstr "Ce tableau de bord n'est pas personnalisé"
+
+#: frontend/src/components/Setup/SetupInvite.vue:78
+msgid "This email is already in the list"
+msgstr "Cet e-mail est déjà dans la liste"
+
+#: frontend/src/components/Activities/Activities.vue:615
+msgid "This number is already in a chat on a record you cannot open, so its replies arrive there."
+msgstr "Ce numéro est déjà dans une conversation sur une fiche que vous ne pouvez pas ouvrir, donc ses réponses arrivent là-bas."
+
+#: frontend/src/composables/whatsappChatElsewhere.js:60
+#, python-brace-format
+msgid "This number is already in a chat on {0}, so its replies arrive there. Move the chat to this {1}?"
+msgstr "Ce numéro est déjà dans une conversation sur {0}, donc ses réponses arrivent là-bas. Déplacer la conversation sur cette fiche ({1}) ?"
+
+#: crm/api/whatsapp_number_change.py:85
+msgid "This number's WhatsApp chat is on a record you cannot open, so it stays there."
+msgstr "La conversation WhatsApp de ce numéro est sur une fiche que vous ne pouvez pas ouvrir, elle y reste."
+
+#: crm/api/whatsapp_conversation.py:47
+msgid "This number's WhatsApp chat is on a record you cannot open."
+msgstr "La conversation WhatsApp de ce numéro est sur une fiche que vous ne pouvez pas ouvrir."
+
+#: crm/api/whatsapp_conversation.py:144
+#, python-brace-format
+msgid "This number's WhatsApp chat is on {0}. Move it to this record from its WhatsApp tab first."
+msgstr "La conversation WhatsApp de ce numéro est sur {0}. Déplacez-la d'abord sur cette fiche depuis son onglet WhatsApp."
+
+#: crm/api/trial_feedback.py:40
+msgid "This site does not take trial feedback."
+msgstr "Ce site ne reçoit pas les retours d'essai."
+
+#: frontend/src/components/Home/Brief.vue:6
+msgid "Today's brief"
+msgstr "Le point du jour"
+
+#: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:67
+msgid "Try a different name or language."
+msgstr "Essayez un autre nom ou une autre langue."
+
+#: frontend/src/composables/sidebarNotices.js:116
+msgid "Try Frappe CRM for free with a 14-day trial."
+msgstr "Essayez Frappe CRM gratuitement pendant 14 jours."
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:14
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:16
+msgid "Turn on forecasting"
+msgstr "Activer les prévisions"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:19
+#: frontend/src/components/FlowChat/AnswerActions.vue:32
+msgid "Undo rating"
+msgstr "Annuler l'évaluation"
+
+#: crm/fcrm/doctype/crm_dashboard/brief.py:293
+#, python-brace-format
+msgid "Unknown brief list {0}"
+msgstr "Liste de point inconnue {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/brief.py:594
+#, python-brace-format
+msgid "Unknown brief tab {0}"
+msgstr "Onglet de point inconnu {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:143
+#, python-brace-format
+msgid "Unknown Home widget {0}"
+msgstr "Widget d'accueil inconnu {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:51
+#, python-brace-format
+msgid "Unknown period {0}"
+msgstr "Période inconnue {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/home_layout.py:102
+#, python-brace-format
+msgid "Unknown role {0}"
+msgstr "Rôle inconnu {0}"
+
+#: crm/fcrm/doctype/crm_dashboard/home_widgets.py:274
+#, python-brace-format
+msgid "Unknown tab {0}"
+msgstr "Onglet inconnu {0}"
+
+#: frontend/src/components/Home/Widgets/Tasks.vue:50
+msgctxt "CRM home page"
+msgid "Unlinked"
+msgstr "Tâches non liées"
+
+#: frontend/src/components/FlowChat/ChatHistory.vue:33
+msgid "Untitled chat"
+msgstr "Conversation sans titre"
+
+#. Description of the 'Update timestamp on new communication' (Check) field in
+#. DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:158
+#: frontend/src/components/Settings/GeneralSettings.vue:20
+msgid "Update the modified timestamp on new emails, messages & comments for leads & deals"
+msgstr "Mettre à jour la date de modification à la réception de nouveaux e-mails, messages et commentaires pour les prospects et les affaires"
+
+#: frontend/src/composables/sidebarNotices.js:90
+msgid "Upgrade to a paid plan for uninterrupted services."
+msgstr "Passez à une formule payante pour des services sans interruption."
+
+#: frontend/src/components/Activities/Activities.vue:931
+msgid "Use this number by default"
+msgstr "Utiliser ce numéro par défaut"
+
+#: frontend/src/utils/brief.js:276
+msgid "View 1 deal"
+msgstr "Voir 1 affaire"
+
+#: frontend/src/utils/brief.js:276
+msgid "View 1 lead"
+msgstr "Voir 1 prospect"
+
+#: frontend/src/utils/brief.js:275
+msgid "View deals"
+msgstr "Voir les affaires"
+
+#: frontend/src/utils/brief.js:275
+msgid "View leads"
+msgstr "Voir les prospects"
+
+#: frontend/src/utils/brief.js:265
+msgid "View tasks"
+msgstr "Voir les tâches"
+
+#: frontend/src/components/Home/Brief.vue:65
+msgid "View team"
+msgstr "Voir l'équipe"
+
+#: frontend/src/utils/brief.js:278
+#, python-brace-format
+msgid "View {0} deals"
+msgstr "Voir {0} affaires"
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:254
+#, python-brace-format
+msgid "View {0} has no DocType"
+msgstr "La vue {0} n'a pas de DocType"
+
+#: frontend/src/utils/brief.js:279
+#, python-brace-format
+msgid "View {0} leads"
+msgstr "Voir {0} prospects"
+
+#: frontend/src/utils/brief.js:140
+msgid "Waiting for someone to take them"
+msgstr "En attente que quelqu'un les prenne"
+
+#: frontend/src/components/Setup/setupPreviewData.js:13
+msgid "We are rolling out to our sales team next month. Could you share pricing for 40 seats and whether onboarding is included?"
+msgstr "Nous déployons dans notre équipe commerciale le mois prochain. Pourriez-vous nous indiquer le prix pour 40 postes et si l'accompagnement à la mise en route est inclus ?"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:72
+msgid "We'll email your Frappe Cloud account address."
+msgstr "Nous enverrons un e-mail à l'adresse de votre compte Frappe Cloud."
+
+#: frontend/src/components/Setup/SetupPreviewLogin.vue:28
+msgid "Welcome! Please sign in to continue."
+msgstr "Bienvenue ! Veuillez vous connecter pour continuer."
+
+#: frontend/src/components/Home/AskFlow.vue:69
+msgid "What do you want to get done? For example: draft replies for everyone waiting on me"
+msgstr "Que voulez-vous accomplir ? Par exemple : rédiger des réponses pour tous ceux qui attendent ma réponse"
+
+#: frontend/src/components/Home/AskFlow.vue:66
+msgid "What do you want to get done? For example: who on my team needs help this week"
+msgstr "Que voulez-vous accomplir ? Par exemple : qui dans mon équipe a besoin d'aide cette semaine"
+
+#: frontend/src/utils/brief.js:456
+msgid "What should I work on first?"
+msgstr "Par quoi dois-je commencer ?"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:87
+msgid "What went wrong?"
+msgstr "Qu'est-ce qui n'a pas marché ?"
+
+#: frontend/src/components/FlowChat/AnswerActions.vue:93
+msgid "What went wrong? How should it respond instead?"
+msgstr "Qu'est-ce qui n'a pas marché ? Comment devrait-il répondre à la place ?"
+
+#: frontend/src/components/Modals/TrialFeedbackForm.vue:12
+msgid "What would help you decide?"
+msgstr "Qu'est-ce qui vous aiderait à décider ?"
+
+#: frontend/src/composables/whatsappChatElsewhere.js:86
+msgid "WhatsApp chat moved here"
+msgstr "La conversation WhatsApp a été déplacée ici"
+
+#: frontend/src/utils/brief.js:449
+msgid "Which deals have stalled?"
+msgstr "Quelles affaires sont au point mort ?"
+
+#: frontend/src/utils/brief.js:447
+msgid "Who on my team is behind on replies?"
+msgstr "Qui dans mon équipe accuse du retard dans les réponses ?"
+
+#: frontend/src/pages/Home.vue:96
+msgid "Widgets will appear here once they are available."
+msgstr "Les widgets apparaîtront ici dès qu'ils seront disponibles."
+
+#: frontend/src/components/Home/Widgets/WonThisMonth.vue:3
+msgid "Won by your team"
+msgstr "Gagnées par votre équipe"
+
+#. Label of a Link field in DocType 'ERPNext CRM Settings'
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.json:138
+#: frontend/src/components/Settings/ERPNextSettings.vue:354
+msgid "Won Stage"
+msgstr "Étape gagnée"
+
+#: frontend/src/components/Setup/SetupPassword.vue:8
+msgid "You are signed in, but have no password yet. Set one so you can sign in again from any device."
+msgstr "Vous êtes connecté, mais vous n'avez pas encore de mot de passe. Définissez-en un pour pouvoir vous reconnecter depuis n'importe quel appareil."
+
+#: crm/api/dashboard.py:151
+msgid "You can only see the figures of your own team."
+msgstr "Vous ne pouvez voir que les chiffres de votre propre équipe."
+
+#: crm/templates/emails/crm_morning_digest.html:42
+msgid "You can turn off this email in CRM under Settings, Profile."
+msgstr "Vous pouvez désactiver cet e-mail dans le CRM, sous Paramètres, Profil."
+
+#: crm/fcrm/doctype/crm_notification/crm_notification.py:50
+#, python-brace-format
+msgid "You cannot change {0} of a notification"
+msgstr "Vous ne pouvez pas modifier {0} d'une notification"
+
+#: crm/permissions/reference_records.py:192
+#, python-brace-format
+msgid "You cannot link to {0} {1}, which you cannot open."
+msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
+
+#: crm/fcrm/doctype/crm_call_log/crm_call_log.py:68
+#, python-brace-format
+msgid "You cannot link {0} {1}, which you cannot open."
+msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:252
+#, python-brace-format
+msgid "You cannot see view {0}"
+msgstr "Vous ne pouvez pas voir la vue {0}"
+
+#: crm/api/whatsapp_number_change.py:100
+#, python-brace-format
+msgid "You won't be able to message them from this {0}."
+msgstr "Vous ne pourrez pas leur écrire depuis cette fiche ({0})."
+
+#: frontend/src/components/Home/Widgets/TopOpenDeals.vue:4
+msgid "Your biggest open deals by value"
+msgstr "Vos plus grosses affaires ouvertes par valeur"
+
+#: frontend/src/composables/sidebarNotices.js:132
+msgid "Your CRM has sample data"
+msgstr "Votre CRM contient des données d'exemple"
+
+#: crm/api/digest.py:124
+msgid "Your CRM morning"
+msgstr "Votre point du matin CRM"
+
+#: crm/api/digest.py:125
+#, python-brace-format
+msgid "Your CRM morning: {0}"
+msgstr "Votre point du matin CRM : {0}"
+
+#: frontend/src/utils/brief.js:59
+msgid "Your team has 1 thing that needs you today"
+msgstr "1 élément de votre équipe attend votre action aujourd'hui"
+
+#: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:41
+msgid "Your team has no follow-ups overdue in the last 30 days."
+msgstr "Votre équipe n'a aucune relance en retard sur les 30 derniers jours."
+
+#: frontend/src/utils/brief.js:60
+#, python-brace-format
+msgid "Your team has {0} things that need you today"
+msgstr "{0} éléments de votre équipe attendent votre action aujourd'hui"
+
+#: frontend/src/utils/brief.js:319
+#, python-brace-format
+msgid "Your team has {0} things to look at."
+msgstr "Votre équipe a {0} éléments à traiter."
+
+#: crm/api/dashboard.py:104
+#, python-brace-format
+msgid "{0} (Customized)"
+msgstr "{0} (personnalisé)"
+
+#: frontend/src/components/FlowChat/FlowChatCard.vue:225
+#, python-brace-format
+msgid "{0} earlier messages"
+msgstr "{0} messages antérieurs"
+
+#: crm/api/digest.py:117
+#, python-brace-format
+msgid "{0} follow-ups"
+msgstr "{0} relances"
+
+#: frontend/src/utils/brief.js:106
+#, python-brace-format
+msgid "{0} has 1 customer waiting over 2 days"
+msgstr "{0} a 1 client en attente depuis plus de 2 jours"
+
+#: frontend/src/utils/brief.js:91
+#, python-brace-format
+msgid "{0} has 1 overdue follow-up"
+msgstr "{0} a 1 relance en retard"
+
+#: frontend/src/utils/brief.js:102
+#, python-brace-format
+msgid "{0} has 1 record past response time"
+msgstr "{0} a 1 fiche au-delà du délai de réponse"
+
+#: frontend/src/utils/brief.js:146
+#, python-brace-format
+msgid "{0} has none and {1} open"
+msgstr "{0} n'en a aucune en retard, et {1} en cours"
+
+#: frontend/src/utils/brief.js:107
+#, python-brace-format
+msgid "{0} has {1} customers waiting over 2 days"
+msgstr "{0} a {1} clients en attente depuis plus de 2 jours"
+
+#: frontend/src/utils/brief.js:92
+#, python-brace-format
+msgid "{0} has {1} overdue follow-ups"
+msgstr "{0} a {1} relances en retard"
+
+#: frontend/src/utils/brief.js:103
+#, python-brace-format
+msgid "{0} has {1} records past response time"
+msgstr "{0} a {1} fiches au-delà du délai de réponse"
+
+#: frontend/src/utils/brief.js:84
+#, python-brace-format
+msgid "{0} is waiting on a reply"
+msgstr "{0} attend une réponse"
+
+#: frontend/src/utils/brief.js:83
+#, python-brace-format
+msgid "{0} is waiting on {1}"
+msgstr "{0} attend {1}"
+
+#: frontend/src/components/Setup/SetupPreviewLeads.vue:204
+#, python-brace-format
+msgid "{0} leads imported"
+msgstr "{0} prospects importés"
+
+#: frontend/src/utils/brief.js:305
+#, python-brace-format
+msgid "{0} more deals"
+msgstr "{0} autres affaires"
+
+#: frontend/src/utils/brief.js:300
+#, python-brace-format
+msgid "{0} more leads"
+msgstr "{0} autres prospects"
+
+#: frontend/src/utils/brief.js:310
+#, python-brace-format
+msgid "{0} more tasks"
+msgstr "{0} autres tâches"
+
+#: frontend/src/utils/brief.js:370
+#, python-brace-format
+msgid "{0} older conversations"
+msgstr "{0} conversations plus anciennes"
+
+#: frontend/src/utils/brief.js:363
+#, python-brace-format
+msgid "{0} older deal conversations"
+msgstr "{0} conversations plus anciennes sur des affaires"
+
+#: frontend/src/utils/brief.js:356
+#, python-brace-format
+msgid "{0} older lead conversations"
+msgstr "{0} conversations plus anciennes sur des prospects"
+
+#: frontend/src/utils/brief.js:374
+#, python-brace-format
+msgid "{0} older tasks"
+msgstr "{0} tâches plus anciennes"
+
+#: crm/api/digest.py:121
+#, python-brace-format
+msgid "{0} replies waiting"
+msgstr "{0} réponses en attente"
+
+#: crm/api/reply_alerts.py:66
+#, python-brace-format
+msgid "{0} sent a WhatsApp message on {1} {2}"
+msgstr "{0} a envoyé un message WhatsApp ({1} {2})"
+
+#: crm/api/reply_alerts.py:65
+#, python-brace-format
+msgid "{0} sent an email on {1} {2}"
+msgstr "{0} a envoyé un e-mail ({1} {2})"
+
+#: frontend/src/utils/brief.js:63
+#, python-brace-format
+msgid "{0} things need you today"
+msgstr "{0} éléments attendent votre action aujourd'hui"
+
+#: frontend/src/components/Home/Widgets/ExpectedRevenue.vue:86
+#, python-brace-format
+msgid "{0} to see expected revenue."
+msgstr "{0} pour voir le revenu attendu."
+
+#: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:54
+#, python-brace-format
+msgid "{0} waiting on a reply from you"
+msgstr "{0} en attente de votre réponse"
+
+#: frontend/src/components/Home/Widgets/TeamRepliesWaiting.vue:4
+#, python-brace-format
+msgid "{0} whose last message has no reply from your team"
+msgstr "{0} dont le dernier message n'a pas de réponse de votre équipe"
+
+#: frontend/src/utils/brief.js:45
+#, python-brace-format
+msgid "{0} wk"
+msgstr "{0} sem."
+
+#: frontend/src/components/Home/Widgets/RecentlyOpened.vue:4
+#, python-brace-format
+msgid "{0} you worked on or opened in the last 7 days"
+msgstr "{0} sur lesquels vous avez travaillé ou que vous avez ouverts ces 7 derniers jours"
+
+#: frontend/src/utils/brief.js:135
+#, python-brace-format
+msgid "{0} · no activity and no follow-up for {1}"
+msgstr "{0} · aucune activité ni relance depuis {1}"
+
+#: crm/fcrm/doctype/crm_task/reminders.py:70
+#, python-brace-format
+msgid "{0}, due {1}"
+msgstr "{0}, échéance {1}"
+
+#: frontend/src/utils/brief.js:65
+#, python-brace-format
+msgid "{0}. Or ask Flow to get something done."
+msgstr "{0}. Ou demandez à Flow d'accomplir quelque chose."

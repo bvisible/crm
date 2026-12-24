@@ -12,7 +12,8 @@ from frappe.query_builder import Case, DocType, Order
 from frappe.query_builder.functions import Coalesce, IfNull, Sum
 from frappe.utils import getdate, now_datetime
 
-from crm.api.dashboard import get_base_currency_symbol, get_funnel_conversion, owned_by
+# //// Neoffice — the prefix, not the bare symbol: the widgets write it in front of the amount, « CHF 12 »
+from crm.api.dashboard import get_base_currency_prefix, get_funnel_conversion, owned_by
 from crm.fcrm.doctype.crm_dashboard.home_layout import DEFAULT_PERIOD, period_days, role_for
 from crm.fcrm.doctype.crm_dashboard.home_scope import Team
 from crm.fcrm.doctype.crm_dashboard.home_widgets import ROW_LIMIT, Widget
@@ -67,7 +68,7 @@ class Won(SalesWidget):
 		return {
 			"value": value,
 			"delta": percent_change(value, before),
-			"currency": get_base_currency_symbol(),
+			"currency": get_base_currency_prefix(),  # //// Neoffice — see the import
 			"sparkline": running,
 		}
 
@@ -96,7 +97,7 @@ class ExpectedRevenue(SalesWidget):
 			"forecasting": True,
 			"value": points[-1],
 			"delta": percent_change(points[-1], points[0]),
-			"currency": get_base_currency_symbol(),
+			"currency": get_base_currency_prefix(),  # //// Neoffice — see the import
 			"sparkline": points,
 		}
 
@@ -150,7 +151,7 @@ class TopOpenDeals(SalesWidget):
 		)
 		return {
 			"rows": [{**row, "doctype": "CRM Deal"} for row in rows],
-			"currency": get_base_currency_symbol(),
+			"currency": get_base_currency_prefix(),  # //// Neoffice — see the import
 		}
 
 

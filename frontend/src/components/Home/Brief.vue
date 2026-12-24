@@ -6,7 +6,8 @@
           {{ __("Today's brief") }}
         </h2>
         <span class="flex items-baseline gap-1 text-base text-ink-gray-5">
-          {{ __('on') }}
+          <!-- //// Neoffice — a context: « on [leads & deals] », alone another app says « le » -->
+          {{ __('on', null, 'CRM home page') }}
           <PeriodPicker
             :period="doctype"
             :labels="RECORD_LABELS"
