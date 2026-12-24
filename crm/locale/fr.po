@@ -1857,7 +1857,7 @@ msgstr "Impossible de mettre à jour le rapport à"
 #: crm/api/dashboard.py:647 crm/api/dashboard.py:795 crm/api/dashboard.py:852
 #: crm/api/dashboard.py:945
 msgid "Count"
-msgstr "Compter"
+msgstr "Nombre"
 
 #: frontend/src/components/Modals/ContactModal.vue:41
 #: frontend/src/components/Modals/CreateDocumentModal.vue:88
@@ -13815,3 +13815,7 @@ msgstr "{0} éléments"
 #, python-brace-format
 msgid "{0} is not a field of {1}"
 msgstr "{0} n'est pas un champ de {1}"
+
+#: frontend/src/components/Dashboard/DashboardItem.vue
+msgid "No data to show"
+msgstr "Aucune donnée à afficher"

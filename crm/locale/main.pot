@@ -12531,3 +12531,6 @@ msgstr ""
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr ""
 
+#: frontend/src/components/Dashboard/DashboardItem.vue
+msgid "No data to show"
+msgstr ""
