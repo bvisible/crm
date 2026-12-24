@@ -256,7 +256,7 @@ def get_average_ongoing_deal_value(
 		"tooltip": _("Average deal value of non won/lost deals"),
 		"value": current_month_avg_value,
 		"delta": avg_value_delta,
-		"prefix": get_base_currency_symbol(),
+		"prefix": get_base_currency_prefix(),  # //// Neoffice — was the bare symbol: « CHF12 »
 	}
 
 
@@ -369,7 +369,7 @@ def get_average_won_deal_value(
 		"tooltip": _("Average deal value of won deals"),
 		"value": current_month_avg_value,
 		"delta": avg_value_delta,
-		"prefix": get_base_currency_symbol(),
+		"prefix": get_base_currency_prefix(),  # //// Neoffice — was the bare symbol: « CHF12 »
 	}
 
 
@@ -422,7 +422,7 @@ def get_average_deal_value(from_date: str | None = None, to_date: str | None = N
 		"title": _("Avg. deal value"),
 		"tooltip": _("Average deal value of ongoing & won deals"),
 		"value": current_month_avg,
-		"prefix": get_base_currency_symbol(),
+		"prefix": get_base_currency_prefix(),  # //// Neoffice — was the bare symbol: « CHF12 »
 		"delta": delta,
 	}
 
@@ -805,7 +805,7 @@ def get_funnel_conversion(from_date: str | None = None, to_date: str | None = No
 		"swapXY": True,
 		"series": [
 			{
-			# //// Neoffice — `label` is the legend's text (upstream left the key: « Leads », « Won Deals », « Count » in English)
+				# //// Neoffice — `label` is the legend's text (upstream left the key: « Leads », « Won Deals », « Count » in English)
 				"name": "count",
 				"label": _("Count"),
 				"type": "bar",
@@ -1161,11 +1161,21 @@ def get_deals_by_salesperson(
 	}
 
 
+# //// Neoffice — added: upstream glues the symbol to the amount, which suits « $12 » and not « CHF12 »
+def get_base_currency_prefix() -> str:
+	"""The symbol as it goes in front of an amount: a currency written in letters keeps its distance."""
+	symbol = get_base_currency_symbol()
+	return f"{symbol}\u00a0" if symbol[-1:].isalpha() else symbol
+
+
 def get_base_currency_symbol():
 	"""
 	Get the base currency symbol from the system settings.
 	"""
-	base_currency = frappe.db.get_single_value("FCRM Settings", "currency") or "USD"
+	# //// Neoffice — was the CRM's setting `or "USD"`. Imported here: the import line above differs on version-16.
+	from crm.utils import get_base_currency
+
+	base_currency = get_base_currency()
 	return frappe.db.get_value("Currency", base_currency, "symbol") or ""
 
 

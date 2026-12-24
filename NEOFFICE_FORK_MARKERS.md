@@ -30,6 +30,15 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `crm/api/todo.py` | present | `def assignment_changed\(doc\)` | 2026-12-11: editing an existing ToDo to another lead, deal or assignee is checked like a new assignment |
 | `frontend/src/components/UserDropdown.vue` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` |
 | `frontend/src/components/UserDropdown.vue` | present | `safeRoute\(_item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s) (no `javascript:`) |
+| `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
+| `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
+| `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
+
+### The site's currency, 2026-12-24
+
+| | |
+|---|---|
+| **Base currency** | upstream counts in dollars as long as « FCRM Settings → Currency » is empty: a deal in the site's own currency was stored with a rate towards USD, and the dashboard wrote « $ ». `crm.utils.get_base_currency` (added) answers the CRM's currency, else the site's, else USD. `crm.patches.v1_0.neoffice_rates_towards_the_sites_currency` (added) puts back the rates already stored on the sites that never set it. |
 
 ### French pass on the representatives' screens, 2026-11-18
 

@@ -131,6 +131,18 @@ def crm_roles(user: str | None = None) -> set:
 	return roles
 
 
+# //// Neoffice — upstream reads the CRM's own setting and falls back on "USD", in three places. Nobody opens that setting, and a
+# //// new deal takes the site's currency: a Swiss site stored its deals with their rate towards the dollar, and showed converted
+# //// totals behind a « $ ». The site's currency comes before the dollar. Drop when upstream falls back on the site's currency.
+def get_base_currency() -> str:
+	"""The currency the CRM adds its amounts up in."""
+	return (
+		frappe.db.get_single_value("FCRM Settings", "currency")
+		or frappe.defaults.get_global_default("currency")
+		or "USD"
+	)
+
+
 def is_sales_user(user: str | None = None) -> bool:
 	"""
 	Check whether `user` is an agent
