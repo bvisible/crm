@@ -1,0 +1,27 @@
+# //// Neoffice — added file (no upstream equivalent): the nightly French translation of the CRM's new strings, on version-16.
+# The home page and the rest of what upstream wrote for Frappe 16 exist on that branch only: translate.yml never sees them. Runs after the
+# carry of version-15 (01:40 UTC), so that only what is left is asked. It stays until the fleet has moved to Frappe 16; then translate.yml
+# reads that branch.
+name: Translate on version-16
+on:
+  schedule:
+    - cron: "25 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: translate-16
+  cancel-in-progress: false
+jobs:
+  i18n:
+    uses: bvisible/neoffice-ci/.github/workflows/translate-po.yml@main
+    with:
+      app: crm
+      # erpnext's own words stay erpnext's: a bare word it already translates is left empty; crm/locale/keep_empty.txt names the rest
+      install_apps: erpnext
+      skip_build: true
+      app_ref: version-16
+      frappe_major: "fleet-16"
+      python-version: "3.14"
+      node_version: "24"
+    secrets: inherit

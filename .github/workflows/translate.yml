@@ -1,0 +1,23 @@
+# //// Neoffice — added file (no upstream equivalent): the nightly French translation of the CRM's new strings.
+# Each upstream merge brings screens in English: 46 texts here and 476 on version-16 when they were counted on 2026-12-24. Mechanics in
+# bvisible/neoffice-ci (translate-po.yml): only an empty msgstr is filled (Haiku), a translation already there is never touched, the
+# placeholders are verified, PO only. It runs before the carry to version-16 (01:40 UTC), which takes what it wrote.
+name: Translate
+on:
+  schedule:
+    - cron: "4 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: translate
+  cancel-in-progress: false
+jobs:
+  i18n:
+    uses: bvisible/neoffice-ci/.github/workflows/translate-po.yml@main
+    with:
+      app: crm
+      # erpnext's own words stay erpnext's: a bare word it already translates is left empty; crm/locale/keep_empty.txt names the rest
+      install_apps: erpnext
+      skip_build: true
+    secrets: inherit

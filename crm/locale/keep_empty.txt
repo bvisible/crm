@@ -1,0 +1,153 @@
+# //// Neoffice — added file (no upstream equivalent): what the nightly translation (.github/workflows/translate.yml and
+# //// translate-16.yml) leaves EMPTY in fr.po. One msgid per line, `#` starts a comment. The first list of 2026-12-24.
+#
+# Another app of every Neoffice instance already says these in French. Frappe merges the catalogues of all the apps into one:
+# a second translation here would replace theirs on every screen.
+1 day
+1 link
+A customer
+A rule for {0} already exists
+About {0}
+Add another
+Add link
+All categories
+Already invited: {0}
+and {0} more
+Approve
+Assign
+Assign by workload
+Assigned to
+At least one keyword is required
+Auto-rotate
+Built-in
+Change number
+Commented
+Confirm password
+contact
+Copy email
+Could not add industry rule
+Could not add social rule
+Could not delete industry rule
+Could not delete social rule
+Could not save industry rule
+Could not save social rule
+Could not update your status
+CRM Availability Status
+days
+Do nothing
+Drag to reorder
+Due date
+Edit link
+Emails won't show on leads and deals, you can't reply from the CRM, and incoming mail won't create leads. Connect it later from Settings.
+Enrichment undone. Kept your edits to: {0}
+Failed to send message
+Failed to update {0} record(s): {1}
+First response
+Follow-ups due
+Forgot password?
+Good
+Good evening
+Hide password
+I'll add leads later
+Importing
+In 3 days
+Industry is required
+Invalid Twilio request signature
+Landing page
+Last 3 months
+Last modified
+Last month
+Last week
+Like
+Low-Medium
+Mark as done
+Medium-High
+Member
+More options
+My settings
+My tasks
+New chat
+Next step
+Next week
+Opens in a new tab
+Overdue since {0}
+Pattern is required
+Pinned by {0} · {1}
+Platform is required
+Please enter a valid email address
+Please enter a valid phone number
+received {0}
+Recent activity
+Reminders
+Replies
+Reply to {0}
+Required fields not mapped: {0}. Rows without them may fail.
+Reschedule
+Save and continue
+Search by keyword
+Set
+Set as default
+Set status to {0}
+Show less
+Show password
+Sign In
+Skip this step
+status
+Status set to {0}
+to send
+Top level
+Try again
+Type something...
+Unassigned
+Upcoming
+View all
+Viewed
+Waiting since
+When
+You're all caught up
+You're all set
+Your status was changed to {0}
+{0} days
+{0} files
+{0} late
+{0} leads are ready to import. Here are the first few rows.
+{0} leads imported, {1} rows failed.
+{0} links
+{0}. Save to try deleting it again.
+
+# Written the same way in French, or no word at all: a sign, an example, a name, a piece of code.
+%100%
+01/01/2022
+1 message
+100, 200, 300
+1000
+<
+<=
+<step key>
+>
+>=
+Action
+CRM
+CRM Insights Dashboard
+description
+doc.status == 'Open'
+doc.status == 'Qualified'
+Document
+DoesNotExistError
+e.g. mastodon\.social/@\w+
+Exact
+Expression
+Flow · {0} s
+GitHub
+HTML
+iframe
+Instagram
+Interactions
+LinkedIn
+logo
+Mentions
+URL
+Widget
+X (Twitter)
+youtube
+{0} messages
