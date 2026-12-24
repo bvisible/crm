@@ -292,6 +292,8 @@ function convertFilters(data, allFilters) {
   return new Set(f)
 }
 
+//// Neoffice — « Like » and « Set » take a context: alone, another app of the site translates them
+//// as a social « like » and as the verb « to set »
 function getOperators(field) {
   const { fieldtype, fieldname } = field
   let options = []
@@ -300,7 +302,8 @@ function getOperators(field) {
       ...[
         { label: __('Equals'), value: 'equals' },
         { label: __('Not equals'), value: 'not equals' },
-        { label: __('Like'), value: 'like' },
+        //// Neoffice — with a context, see above
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
         { label: __('Not like'), value: 'not like' },
         { label: __('In'), value: 'in' },
         { label: __('Not in'), value: 'not in' },
@@ -311,7 +314,8 @@ function getOperators(field) {
   if (fieldname === '_assign') {
     // TODO: make equals and not equals work
     options = [
-      { label: __('Like'), value: 'like' },
+      //// Neoffice — with a context, see above
+      { label: __('Like', null, 'Filter operator'), value: 'like' },
       { label: __('Not like'), value: 'not like' },
       { label: __('Is'), value: 'is' },
     ]
@@ -321,7 +325,8 @@ function getOperators(field) {
       ...[
         { label: __('Equals'), value: 'equals' },
         { label: __('Not equals'), value: 'not equals' },
-        { label: __('Like'), value: 'like' },
+        //// Neoffice — with a context, see above
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
         { label: __('Not like'), value: 'not like' },
         { label: __('In'), value: 'in' },
         { label: __('Not in'), value: 'not in' },
@@ -349,7 +354,8 @@ function getOperators(field) {
       ...[
         { label: __('Equals'), value: 'equals' },
         { label: __('Not equals'), value: 'not equals' },
-        { label: __('Like'), value: 'like' },
+        //// Neoffice — with a context, see above
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
         { label: __('Not like'), value: 'not like' },
         { label: __('In'), value: 'in' },
         { label: __('Not in'), value: 'not in' },
@@ -369,7 +375,8 @@ function getOperators(field) {
   if (typeDuration.includes(fieldtype)) {
     options.push(
       ...[
-        { label: __('Like'), value: 'like' },
+        //// Neoffice — with a context, see above
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
         { label: __('Not like'), value: 'not like' },
         { label: __('In'), value: 'in' },
         { label: __('Not in'), value: 'not in' },
@@ -416,7 +423,8 @@ function getValueControl(f) {
       trigger: 'button',
       options: [
         {
-          label: __('Set'),
+          //// Neoffice — with a context, see `getOperators`
+          label: __('Set', null, 'A filter value'),
           value: 'set',
         },
         {
@@ -634,7 +642,8 @@ function placeholder(f) {
     }
     return __('%John%')
   } else if (f.operator === 'is' || f.operator === 'is not') {
-    return __('Set')
+    //// Neoffice — with a context, see `getOperators`
+    return __('Set', null, 'A filter value')
   } else if (f.operator === 'timespan') {
     return __('Last Week')
   } else if (typeNumber.includes(f.field.fieldtype)) {

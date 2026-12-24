@@ -39,7 +39,8 @@
                 :debounce="300"
               />
             </div>
-            <Button @click="setRandom">Random</Button>
+            <!-- //// Neoffice — was plain English -->
+            <Button @click="setRandom">{{ __('Random') }}</Button>
           </div>
           <div class="w-96"></div>
           <div v-for="(emojis, group) in emojiGroups" :key="group" class="px-3">

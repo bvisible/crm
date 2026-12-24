@@ -30,6 +30,10 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `crm/api/todo.py` | present | `def assignment_changed\(doc\)` | 2026-12-11: editing an existing ToDo to another lead, deal or assignee is checked like a new assignment |
 | `frontend/src/composables/appMenu.js` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` (upstream's own code on version-16) |
 | `frontend/src/composables/appMenu.js` | present | `safeRoute\(item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s), no `javascript:` (upstream's own code on version-16) |
+| `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
+| `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
+| `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
+| `frontend/src/utils/index.js` | present | `dayInWords\(dayjsLocal\(date\), format\)` | 2026-12-24: a date is written in the user's language, not in English |
 
 ### Only on `version-16`: no guided setup, no example data (2026-12-23)
 
@@ -40,6 +44,18 @@ System Manager opens `/crm` on a site whose `FCRM Settings.setup_completed` is 0
 | Contract | Rule | Pattern | Why |
 | --- | --- | --- | --- |
 | `crm/www/crm.py` | absent | `get_single_value\("FCRM Settings", "setup_completed"\)` | 2026-12-23: the page asked the setting, and opening it once filled a site that does not use the CRM with example data |
+
+### The site's currency, and the last English labels, 2026-12-24
+
+| | |
+|---|---|
+| **Base currency** | upstream counts in dollars as long as « FCRM Settings → Currency » is empty: a deal in the site's own currency was stored with a rate towards USD, and the dashboard wrote « $ ». `crm.utils.get_base_currency` (added) answers the CRM's currency, else the site's, else USD. `crm.patches.v1_0.neoffice_rates_towards_the_sites_currency` (added) puts back the rates already stored on the sites that never set it. |
+| **Plain English in the settings** | labels written without `__()`: the filter operators of the assignment and SLA rules, the weekdays, the priorities, « Lead » / « Deal », « Beta », « Random »… each marked where it is. |
+| **`translatableLabels.js`** (added) | labels upstream keeps as plain strings and translates at display time (`__(command.title)`): the extractor never sees them, this list puts them in the template. Nothing imports it. |
+| **`crm/locale/main.pot`** | also holds the calls Frappe's extractor cannot read in a source file (a string with an apostrophe between double quotes in a template attribute, an argument list that holds a call). `bench generate-pot-file` drops them: compare with the committed file before replacing it. |
+| **Dates in the user's language** | upstream formats every date in English. `frontend/src/utils/dayInWords.js` (added) writes the months, the days and the hour of `window.user_language`, which `crm/www/crm.py` gives; a new `.format('… MMM …')` upstream goes through it. |
+| **« Like » and « Set » in a filter** | they carry a context: alone, another app of the site says them « J'aime » and « Définir ». |
+| **Words of the home page** (`version-16` only) | « Review », « Due today », « Follow up », « New », « Unlinked », « Open deal », « Open lead », « on » and the greetings carry the context `CRM home page`: alone, another app of the site says them for something else. |
 
 ### French pass on the representatives' screens, 2026-11-18
 

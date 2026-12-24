@@ -3,6 +3,7 @@
 
 import frappe
 from frappe import _
+
 # //// Neoffice — upstream imports `_add` from frappe.desk.form.assign_to: on
 # //// frappe/frappe version-15 `add` is a thin whitelisted wrapper and `_add`
 # //// carries the body. Our fork is still at the v15.89.0 base, where `add` IS
@@ -19,6 +20,7 @@ from crm.fcrm.doctype.crm_products.crm_products import set_product_totals
 from crm.fcrm.doctype.crm_service_level_agreement.utils import get_sla
 from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import add_status_change_log
 from crm.fcrm.doctype.utils import add_or_remove_lost_reason_section_in_sidepanel
+from crm.utils import get_base_currency  # //// Neoffice — see `update_exchange_rate`
 
 
 class CRMDeal(Document):
@@ -331,7 +333,8 @@ class CRMDeal(Document):
 
 	def update_exchange_rate(self):
 		if self.has_value_changed("currency") or not self.exchange_rate:
-			system_currency = frappe.db.get_single_value("FCRM Settings", "currency") or "USD"
+			# //// Neoffice — was the CRM's setting `or "USD"`, see `crm.utils.get_base_currency`
+			system_currency = get_base_currency()
 			exchange_rate = 1
 			if self.currency and self.currency != system_currency:
 				exchange_rate = get_exchange_rate(self.currency, system_currency)

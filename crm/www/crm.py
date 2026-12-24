@@ -124,6 +124,8 @@ def get_boot():
 			"cloud_settings": get_cloud_settings(),
 			"translated_doctypes": get_translated_doctypes(),
 			"translated_messages": get_messages_for_boot(),
+			# //// Neoffice — the page writes its dates in this language (frontend/src/utils/dayInWords.js).
+			"user_language": frappe.local.lang,
 			"timezone": {
 				"system": get_system_timezone(),
 				"user": frappe.db.get_value("User", frappe.session.user, "time_zone")

@@ -166,7 +166,12 @@ function patch(values) {
   emit('update', values)
 }
 
-const runAsOptions = ['Triggering User', 'Document Owner', 'Automation User']
+//// Neoffice — upstream passes the values alone, shown in English
+const runAsOptions = [
+  { label: __('Triggering User'), value: 'Triggering User' },
+  { label: __('Document Owner'), value: 'Document Owner' },
+  { label: __('Automation User'), value: 'Automation User' },
+]
 const capabilities = computed(() => capabilitiesFor(props.doc.document_type))
 const fields = computed(() => capabilities.value?.fields || [])
 const events = computed(() => capabilities.value?.custom_events || [])

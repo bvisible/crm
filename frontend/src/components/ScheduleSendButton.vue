@@ -47,6 +47,8 @@ import {
   getConfig,
 } from 'frappe-ui'
 import type { Dayjs } from 'frappe-ui'
+//// Neoffice — dates in the user's language
+import { dayInWords } from '@/utils/dayInWords'
 import { computed, h, ref, watch } from 'vue'
 
 defineProps<{ disabled?: boolean }>()
@@ -125,7 +127,8 @@ function schedule(time: Dayjs, confirmed = false) {
   emit(
     'schedule',
     system.format('YYYY-MM-DD HH:mm:ss'),
-    time.format('ddd, D MMM, h:mm A'),
+    //// Neoffice — in the user's language; upstream formats it in English
+    dayInWords(time, 'ddd, D MMM, h:mm A'),
     confirmed,
   )
 }
