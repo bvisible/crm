@@ -57,6 +57,7 @@ System Manager opens `/crm` on a site whose `FCRM Settings.setup_completed` is 0
 | **Dates in the user's language** | upstream formats every date in English. `frontend/src/utils/dayInWords.js` (added) writes the months, the days and the hour of `window.user_language`, which `crm/www/crm.py` gives; a new `.format('… MMM …')` upstream goes through it. |
 | **« Like » and « Set » in a filter** | they carry a context: alone, another app of the site says them « J'aime » and « Définir ». |
 | **Words of the home page** (`version-16` only) | « Review », « Due today », « Follow up », « New », « Unlinked », « Open deal », « Open lead », « on » and the greetings carry the context `CRM home page`: alone, another app of the site says them for something else. |
+| **`.github/workflows/translate.yml`, `translate-16.yml`, `crm/locale/keep_empty.txt`** (added) | each night the empty entries of `fr.po` are translated, on version-15 and then on version-16 (the home page is only there). The first run lays `fr.po` out again in the template's order and drops the entries the code no longer holds: no translation in use moves. `keep_empty.txt` names what must stay empty; a word left empty on purpose goes there. |
 
 ### French pass on the representatives' screens, 2026-11-18
 
