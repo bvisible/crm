@@ -1,0 +1,1 @@
+import{I as e,Q as t,S as n}from"./vue.runtime.esm-bundler-DNNHColj.js";import r from"./LeadsAndDeals-ButjV1SX.js";e();var i={__name:`Deals`,props:{config:{type:Object,default:null}},setup(e){return(e,i)=>(t(),n(r,{doctype:`Deal`}))}};export{i as default};
