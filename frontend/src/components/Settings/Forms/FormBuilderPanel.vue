@@ -700,9 +700,10 @@ const BREAK_TYPES = ['Section Break', 'Column Break']
 const props = defineProps({ name: { type: String, required: true } })
 const emit = defineEmits(['back', 'saved'])
 
+//// Neoffice — upstream shows these labels as written, in English: `__()`
 const targetOptions = [
-  { label: 'Lead', value: 'CRM Lead' },
-  { label: 'Deal', value: 'CRM Deal' },
+  { label: __('Lead'), value: 'CRM Lead' },
+  { label: __('Deal'), value: 'CRM Deal' },
 ]
 const docLabel = (dt) => targetOptions.find((o) => o.value === dt)?.label || dt
 

@@ -13610,3 +13610,208 @@ msgstr "Vous n'êtes pas autorisé(e) à inviter un utilisateur ayant le rôle {
 #: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:89
 msgid "CRM tasks"
 msgstr "Tâches du CRM"
+
+#: frontend/src/components/Settings/LeadSyncing/LeadSyncSources.vue:46
+msgid "Add and manage your lead sources here."
+msgstr "Ajoutez et gérez ici vos sources de prospects."
+
+#: frontend/src/components/DealContactDetails.vue:88
+msgid "Add email..."
+msgstr "Ajouter un e-mail..."
+
+#: frontend/src/components/DealContactDetails.vue:94
+msgid "Add mobile no..."
+msgstr "Ajouter un numéro de mobile..."
+
+#: frontend/src/components/Settings/Sla/SlaPolicyView.vue:146
+msgid "Conditions for this SLA were created from"
+msgstr "Les conditions de ce SLA ont été créées à partir de"
+
+#: frontend/src/utils/translatableLabels.js:20
+msgid "Convert to deal"
+msgstr "Convertir en affaire"
+
+#: frontend/src/components/DealContactDetails.vue:95
+msgid "Copy mobile no"
+msgstr "Copier le numéro de mobile"
+
+#: frontend/src/utils/translatableLabels.js:15
+msgid "Create Organization"
+msgstr "Créer une organisation"
+
+#: frontend/src/components/Settings/Profile/EmailSubjectSettings.vue:84
+msgid "Deal ID"
+msgstr "ID de l'affaire"
+
+#: frontend/src/components/Settings/Profile/EmailSubjectSettings.vue:9
+msgid "Default subject for new emails. You can still change it before sending."
+msgstr "Objet par défaut des nouveaux e-mails. Vous pouvez encore le modifier avant l'envoi."
+
+#: frontend/src/utils/translatableLabels.js:22
+msgid "Delete deal"
+msgstr "Supprimer l'affaire"
+
+#: frontend/src/utils/translatableLabels.js:21
+msgid "Delete lead"
+msgstr "Supprimer le prospect"
+
+#: frontend/src/components/Filter.vue:359
+msgid "Descendants of (inclusive)"
+msgstr "Descendants de (inclus)"
+
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationInspector.vue:172
+msgid "Document Owner"
+msgstr "Propriétaire du document"
+
+#: frontend/src/utils/translatableLabels.js:24
+msgid "Failed Logs"
+msgstr "Journaux en échec"
+
+#. Description of the 'Group By Settings' (Code) field in DocType 'CRM View
+#. Settings'
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json:56
+msgid "Fields to group the list by, with the counts and totals shown for each group"
+msgstr "Champs de regroupement de la liste, avec les effectifs et les totaux affichés pour chaque groupe"
+
+#: frontend/src/utils/translatableLabels.js:16
+msgid "Filter list"
+msgstr "Filtrer la liste"
+
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowStepSummary.vue:85
+#, python-brace-format
+msgid "gives up after {0} {1}"
+msgstr "abandonne après {0} {1}"
+
+#: frontend/src/utils/translatableLabels.js:10
+msgid "Go to tab"
+msgstr "Aller à l'onglet"
+
+#. Label of a Code field in DocType 'CRM View Settings'
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json:59
+msgid "Group By Settings"
+msgstr "Paramètres de regroupement"
+
+#: frontend/src/utils/translatableLabels.js:12
+msgid "In activity"
+msgstr "Dans le fil d'activité"
+
+#: frontend/src/utils/translatableLabels.js:9
+msgid "Insert email template"
+msgstr "Insérer un modèle d'e-mail"
+
+#: frontend/src/components/Settings/LeadSyncing/LeadSyncSourceForm.vue:127
+msgid "Lead Form"
+msgstr "Formulaire de prospect"
+
+#: frontend/src/components/Settings/Profile/EmailSubjectSettings.vue:83
+msgid "Lead ID"
+msgstr "ID du prospect"
+
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:340
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:350
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:360
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:388
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:402
+#: frontend/src/components/Filter.vue:301
+#: frontend/src/components/Filter.vue:312
+#: frontend/src/components/Filter.vue:322
+#: frontend/src/components/Filter.vue:350
+#: frontend/src/components/Filter.vue:370
+msgctxt "Filter operator"
+msgid "Like"
+msgstr "Contient"
+
+#: frontend/src/utils/translatableLabels.js:11
+msgid "Log a call"
+msgstr "Enregistrer un appel"
+
+#: frontend/src/components/Settings/AssignmentRules/AssignmentRulesList.vue:10
+msgid "No Assignment Rules Found"
+msgstr "Aucune règle d'attribution trouvée"
+
+#: frontend/src/utils/translatableLabels.js:26
+msgid "No CRM Products"
+msgstr "Aucun produit CRM"
+
+#: frontend/src/utils/translatableLabels.js:25
+msgid "No failed syncs"
+msgstr "Aucune synchro en échec"
+
+#: frontend/src/components/Settings/Sla/SlaPolicyList.vue:69
+msgid "No SLA Policies Found"
+msgstr "Aucune politique SLA trouvée"
+
+#: frontend/src/utils/translatableLabels.js:27
+msgid "No synced ERPNext Items"
+msgstr "Aucun article ERPNext synchronisé"
+
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationInspector.vue:77
+msgid "Only start when the record's fields match these filters."
+msgstr "Ne démarrer que lorsque les champs de l'enregistrement correspondent à ces filtres."
+
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py:507
+msgid "Organization does not match the CRM Deal"
+msgstr "L'organisation ne correspond pas à l'affaire CRM"
+
+#: frontend/src/utils/translatableLabels.js:28
+msgid "Partially Failed"
+msgstr "Partiellement en échec"
+
+#: crm/fcrm/doctype/crm_exotel_settings/crm_exotel_settings.py:41
+#, python-brace-format
+msgid "Please enter valid exotel Account SID, API key & API token: {0}"
+msgstr "Veuillez saisir un Account SID, une clé API et un jeton API exotel valides : {0}"
+
+#: frontend/src/utils/translatableLabels.js:18
+msgid "Quick filters"
+msgstr "Filtres rapides"
+
+#: frontend/src/utils/translatableLabels.js:13
+msgid "Record search is unavailable"
+msgstr "La recherche d'enregistrements n'est pas disponible"
+
+#: frontend/src/utils/translatableLabels.js:17
+msgid "Refresh list"
+msgstr "Actualiser la liste"
+
+#: frontend/src/utils/translatableLabels.js:30
+msgid "Rolling Response"
+msgstr "Réponse glissante"
+
+#: frontend/src/components/ConditionsFilter/CFCondition.vue:249
+#: frontend/src/components/Filter.vue:417
+#: frontend/src/components/Filter.vue:635
+msgctxt "A filter value"
+msgid "Set"
+msgstr "Renseigné"
+
+#: frontend/src/utils/translatableLabels.js:19
+msgid "Set primary contact"
+msgstr "Définir le contact principal"
+
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationInspector.vue:171
+msgid "Triggering User"
+msgstr "Utilisateur déclencheur"
+
+#: frontend/src/utils/translatableLabels.js:14
+msgid "Try again shortly"
+msgstr "Réessayez dans quelques instants"
+
+#: frontend/src/components/Notifications.vue:79
+msgid "You have no new notifications"
+msgstr "Vous n'avez aucune nouvelle notification"
+
+#: frontend/src/components/Controls/GeolocationControl.vue:121
+#, python-brace-format
+msgid "{0} feature"
+msgstr "{0} élément"
+
+#: frontend/src/components/Controls/GeolocationControl.vue:122
+#, python-brace-format
+msgid "{0} features"
+msgstr "{0} éléments"
+
+#: crm/api/doc.py:239
+#, python-brace-format
+msgid "{0} is not a field of {1}"
+msgstr "{0} n'est pas un champ de {1}"

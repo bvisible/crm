@@ -33,12 +33,18 @@ row turns red, upstream put the old code back (or moved it): read the merge, kee
 | `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
 | `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
 | `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
+| `frontend/src/utils/index.js` | present | `dayInWords\(dayjsLocal\(date\), format\)` | 2026-12-24: a date is written in the user's language, not in English |
 
-### The site's currency, 2026-12-24
+### The site's currency, and the last English labels, 2026-12-24
 
 | | |
 |---|---|
 | **Base currency** | upstream counts in dollars as long as « FCRM Settings → Currency » is empty: a deal in the site's own currency was stored with a rate towards USD, and the dashboard wrote « $ ». `crm.utils.get_base_currency` (added) answers the CRM's currency, else the site's, else USD. `crm.patches.v1_0.neoffice_rates_towards_the_sites_currency` (added) puts back the rates already stored on the sites that never set it. |
+| **Plain English in the settings** | labels written without `__()`: the filter operators of the assignment and SLA rules, the weekdays, the priorities, « Lead » / « Deal », « Beta », « Random »… each marked where it is. |
+| **`translatableLabels.js`** (added) | labels upstream keeps as plain strings and translates at display time (`__(command.title)`): the extractor never sees them, this list puts them in the template. Nothing imports it. |
+| **`crm/locale/main.pot`** | also holds the calls Frappe's extractor cannot read in a source file (a string with an apostrophe between double quotes in a template attribute, an argument list that holds a call). `bench generate-pot-file` drops them: compare with the committed file before replacing it. |
+| **Dates in the user's language** | upstream formats every date in English. `frontend/src/utils/dayInWords.js` (added) writes the months, the days and the hour of `window.user_language`, which `crm/www/crm.py` gives; a new `.format('… MMM …')` upstream goes through it. |
+| **« Like » and « Set » in a filter** | they carry a context: alone, another app of the site says them « J'aime » and « Définir ». |
 
 ### French pass on the representatives' screens, 2026-11-18
 

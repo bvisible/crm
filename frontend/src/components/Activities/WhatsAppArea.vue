@@ -114,7 +114,8 @@
               class="size-10 cursor-pointer rounded-5 text-ink-gray-4"
               @click="() => openFileInAnotherTab(whatsapp.attach)"
             />
-            <div class="text-ink-gray-5">Document</div>
+            <!-- //// Neoffice — was plain English -->
+            <div class="text-ink-gray-5">{{ __('Document') }}</div>
           </div>
           <div
             v-else-if="whatsapp.content_type == 'audio'"
@@ -256,7 +257,8 @@ const replyMode = ref(false)
 function messageOptions(message) {
   return [
     {
-      label: 'Reply',
+      //// Neoffice — « Reply » was plain English
+      label: __('Reply'),
       onClick: () => {
         replyMode.value = true
         reply.value = {

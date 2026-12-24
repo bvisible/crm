@@ -36,17 +36,18 @@
                 )
               }}
             </span>
+            <!-- //// Neoffice — « Document » and « Master » were plain English -->
             <LinkedDocsListView
               class="mt-4"
               :rows="linkedDocs"
               :columns="[
                 {
-                  label: 'Document',
+                  label: __('Document'),
                   key: 'title',
                   width: '19rem',
                 },
                 {
-                  label: 'Master',
+                  label: __('Master'),
                   key: 'reference_doctype',
                   width: '12rem',
                 },

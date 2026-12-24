@@ -122,15 +122,16 @@
         </div>
         <div class="flex flex-col gap-1.5">
           <FormLabel :label="__('Apply On')" />
+          <!-- //// Neoffice — « Lead » and « Deal » were plain English -->
           <Select
             v-model="assignmentRuleData.documentType"
             :options="[
               {
-                label: 'Lead',
+                label: __('Lead'),
                 value: 'CRM Lead',
               },
               {
-                label: 'Deal',
+                label: __('Deal'),
                 value: 'CRM Deal',
               },
             ]"
@@ -685,12 +686,13 @@ const createAssignmentRule = () => {
   })
 }
 
+//// Neoffice — upstream shows these labels as written, in English: `__()`
 const priorityOptions = [
-  { label: 'Low', value: '0' },
-  { label: 'Low-Medium', value: '1' },
-  { label: 'Medium', value: '2' },
-  { label: 'Medium-High', value: '3' },
-  { label: 'High', value: '4' },
+  { label: __('Low'), value: '0' },
+  { label: __('Low-Medium'), value: '1' },
+  { label: __('Medium'), value: '2' },
+  { label: __('Medium-High'), value: '3' },
+  { label: __('High'), value: '4' },
 ]
 
 const updateAssignmentRule = async () => {

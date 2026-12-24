@@ -5,6 +5,8 @@ import { getMeta } from '@/stores/meta'
 import { gemoji } from 'gemoji'
 import DOMPurify from 'dompurify'
 import { createToast, scriptToast } from '@/utils/scriptToast'
+//// Neoffice — dates in the user's language, see utils/dayInWords.js
+import { dayInWords } from '@/utils/dayInWords'
 import { toast, dayjsLocal, dayjs, getConfig } from 'frappe-ui'
 import { h } from 'vue'
 
@@ -36,7 +38,8 @@ export function formatTime(seconds) {
 export function formatDate(date, format, onlyDate = false, onlyTime = false) {
   if (!date) return ''
   format = getFormat(date, format, onlyDate, onlyTime, false)
-  return dayjsLocal(date).format(format)
+  //// Neoffice — in the user's language; upstream: dayjsLocal(date).format(format), always English
+  return dayInWords(dayjsLocal(date), format)
 }
 
 export function formatDuration(totalSeconds, longForm = false) {
@@ -91,7 +94,8 @@ export function getFormat(
   if (onlyTime && onlyDate) format = `${dateFormat} ${timeFormat}`
 
   if (withDate) {
-    return dayjs(date).format(format)
+    //// Neoffice — same, upstream: dayjs(date).format(format)
+    return dayInWords(dayjs(date), format)
   }
   return format
 }

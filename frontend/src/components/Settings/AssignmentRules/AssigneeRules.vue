@@ -134,13 +134,15 @@ const documentType = computed(() =>
     : __('deals'),
 )
 
+//// Neoffice — upstream shows these labels as written, in English: `__()`
 const documentRoutingOptions = [
   {
-    label: 'Auto-rotate',
+    label: __('Auto-rotate'),
     value: 'Round Robin',
   },
   {
-    label: 'Assign by workload',
+    //// Neoffice — was plain English
+    label: __('Assign by workload'),
     value: 'Load Balancing',
   },
 ]

@@ -69,15 +69,16 @@
           </div>
           <div class="space-y-1.5">
             <FormLabel :label="__('Apply On')" required />
+            <!-- //// Neoffice — « Lead » and « Deal » were plain English -->
             <Select
               v-model="slaData.apply_on"
               :options="[
                 {
-                  label: 'Lead',
+                  label: __('Lead'),
                   value: 'CRM Lead',
                 },
                 {
-                  label: 'Deal',
+                  label: __('Deal'),
                   value: 'CRM Deal',
                 },
               ]"
@@ -141,11 +142,16 @@
                 class="flex flex-col gap-3 items-center text-center text-ink-gray-7 text-sm mb-2 border border-outline-gray-3 rounded-5 p-3 py-4"
               >
                 <span class="text-p-sm">
-                  Conditions for this SLA were created from
-                  <a :href="deskUrl" target="_blank" class="underline">desk</a>
-                  which are not compatible with this UI, you will need to
-                  recreate the conditions here if you want to manage and add new
-                  conditions from this UI.
+                  <!-- //// Neoffice — was plain English; the words of AssignmentRuleView.vue -->
+                  {{ __('Conditions for this SLA were created from') }}
+                  <a :href="deskUrl" target="_blank" class="underline">{{
+                    __('desk')
+                  }}</a>
+                  {{
+                    __(
+                      'which are not compatible with this UI, you will need to recreate the conditions here if you want to manage and add new conditions from this UI.',
+                    )
+                  }}
                 </span>
                 <Button
                   :label="__('I understand, add conditions')"

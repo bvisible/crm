@@ -462,7 +462,8 @@ function confirmSelectedRemoval() {
     title: deletingTrigger ? __('Delete trigger') : __('Delete step'),
     size: 'sm',
     message: deleteMessage(deletingTrigger),
-    actions: [{ label: 'Cancel' }, deleteAction(deletingTrigger)],
+    //// Neoffice — « Cancel » was plain English
+    actions: [{ label: __('Cancel') }, deleteAction(deletingTrigger)],
   })
 }
 

@@ -243,13 +243,15 @@ function getValueControl() {
     return h(FormControl, {
       type: 'select',
       variant: props.variant,
+      //// Neoffice — « Set » and « Not Set » were plain English
       options: [
         {
-          label: 'Set',
+          label: __('Set', null, 'A filter value'),
           value: 'set',
         },
         {
-          label: 'Not Set',
+          //// Neoffice — was plain English
+          label: __('Not Set'),
           value: 'not set',
         },
       ],
@@ -263,7 +265,7 @@ function getValueControl() {
       type: 'select',
       variant: props.variant,
       options: _options.map((o) => ({
-        label: o,
+        label: __(o), // //// Neoffice — was plain English
         value: o,
       })),
     })
@@ -323,6 +325,7 @@ function updateOperator() {
   resetConditionValue()
 }
 
+//// Neoffice — upstream shows the operators, and Yes / No above, as written, in English: `__()`
 function getOperators() {
   let options = []
   const field = condition[0]
@@ -333,33 +336,36 @@ function getOperators() {
   if (typeString.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'Like', value: 'like' },
-        { label: 'Not Like', value: 'not like' },
-        { label: 'In', value: 'in' },
-        { label: 'Not In', value: 'not in' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
+        { label: __('Not Like'), value: 'not like' },
+        { label: __('In'), value: 'in' },
+        { label: __('Not In'), value: 'not in' },
+        { label: __('Is'), value: 'is' },
       ],
     )
   }
   if (fieldname === '_assign') {
     options = [
-      { label: 'Like', value: 'like' },
-      { label: 'Not Like', value: 'not like' },
-      { label: 'Is', value: 'is' },
+      //// Neoffice — `__()`, see above
+      { label: __('Like', null, 'Filter operator'), value: 'like' },
+      { label: __('Not Like'), value: 'not like' },
+      { label: __('Is'), value: 'is' },
     ]
   }
   if (typeNumber.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'Like', value: 'like' },
-        { label: 'Not Like', value: 'not like' },
-        { label: 'In', value: 'in' },
-        { label: 'Not In', value: 'not in' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
+        { label: __('Not Like'), value: 'not like' },
+        { label: __('In'), value: 'in' },
+        { label: __('Not In'), value: 'not in' },
+        { label: __('Is'), value: 'is' },
         { label: '<', value: '<' },
         { label: '>', value: '>' },
         { label: '<=', value: '<=' },
@@ -370,61 +376,68 @@ function getOperators() {
   if (typeSelect.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'In', value: 'in' },
-        { label: 'Not In', value: 'not in' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('In'), value: 'in' },
+        { label: __('Not In'), value: 'not in' },
+        { label: __('Is'), value: 'is' },
       ],
     )
   }
   if (typeLink.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'Like', value: 'like' },
-        { label: 'Not Like', value: 'not like' },
-        { label: 'In', value: 'in' },
-        { label: 'Not In', value: 'not in' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
+        { label: __('Not Like'), value: 'not like' },
+        { label: __('In'), value: 'in' },
+        { label: __('Not In'), value: 'not in' },
+        { label: __('Is'), value: 'is' },
       ],
     )
   }
   if (typeCheck.includes(fieldtype)) {
-    options.push(...[{ label: 'Equals', value: '==' }])
+    //// Neoffice — `__()`, see above
+    options.push(...[{ label: __('Equals'), value: '==' }])
   }
   if (['Duration'].includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Like', value: 'like' },
-        { label: 'Not Like', value: 'not like' },
-        { label: 'In', value: 'in' },
-        { label: 'Not In', value: 'not in' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Like', null, 'Filter operator'), value: 'like' },
+        { label: __('Not Like'), value: 'not like' },
+        { label: __('In'), value: 'in' },
+        { label: __('Not In'), value: 'not in' },
+        { label: __('Is'), value: 'is' },
       ],
     )
   }
   if (typeDate.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('Is'), value: 'is' },
         { label: '>', value: '>' },
         { label: '<', value: '<' },
         { label: '>=', value: '>=' },
         { label: '<=', value: '<=' },
-        { label: 'Between', value: 'between' },
+        //// Neoffice — `__()`, see above
+        { label: __('Between'), value: 'between' },
       ],
     )
   }
   if (typeRating.includes(fieldtype)) {
     options.push(
       ...[
-        { label: 'Equals', value: '==' },
-        { label: 'Not Equals', value: '!=' },
-        { label: 'Is', value: 'is' },
+        //// Neoffice — `__()`, see above
+        { label: __('Equals'), value: '==' },
+        { label: __('Not Equals'), value: '!=' },
+        { label: __('Is'), value: 'is' },
         { label: '>', value: '>' },
         { label: '<', value: '<' },
         { label: '>=', value: '>=' },

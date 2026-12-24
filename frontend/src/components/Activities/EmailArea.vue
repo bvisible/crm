@@ -88,6 +88,8 @@
 import ReplyIcon from '@/components/Icons/ReplyIcon.vue'
 import ReplyAllIcon from '@/components/Icons/ReplyAllIcon.vue'
 import AttachmentItem from '@/components/AttachmentItem.vue'
+//// Neoffice — dates in the user's language
+import { dayInWords } from '@/utils/dayInWords'
 import EmailContent from '@/components/Activities/EmailContent.vue'
 import TimelineTimestamp from '@/components/Activities/TimelineTimestamp.vue'
 import { createDialog } from '@/utils/dialogs'
@@ -154,7 +156,9 @@ async function run(method, success, error) {
 }
 
 function sendNow() {
-  const at = dayjsLocal(props.activity.data.send_after).format(
+  //// Neoffice — in the user's language; upstream formats it in English
+  const at = dayInWords(
+    dayjsLocal(props.activity.data.send_after),
     'ddd, D MMM, h:mm A',
   )
   confirm(
