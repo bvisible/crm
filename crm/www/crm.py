@@ -111,10 +111,13 @@ def get_boot():
 
 
 # //// Neoffice — added: upstream shows these pages to every « Sales Manager », who may read none of them on a site where
-# //// only Administrator is System Manager: a blank page for the first, « none » for the two others.
+# //// only Administrator is System Manager: a blank page for the first, « none » for the others. The automations are a
+# //// document of Frappe 16's engine: asked for where that engine is, its DocType exists nowhere else.
 def get_unreadable_settings() -> list[str]:
 	"""The documents behind a page of the settings window that the person in session may not read."""
-	documents = ("System Settings", "Email Account", "Assignment Rule")
+	documents = ["System Settings", "Email Account", "Assignment Rule"]
+	if HAS_AUTOMATION_ENGINE:
+		documents.append("Automation Flow")
 	return [doctype for doctype in documents if not frappe.has_permission(doctype, "read")]
 
 

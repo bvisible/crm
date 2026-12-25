@@ -31,15 +31,16 @@ export const disableSettingModalOutsideClick = ref(false)
 
 export const activeSettingsPage = ref('')
 
-//// Neoffice — three pages of the settings show a document of Frappe that a manager of the CRM may not read (upstream
-//// shows them to every « Sales Manager »): « Defaults » crashed into a blank page, « Accounts » and « Assignment Rules »
-//// said there was none. Where only Administrator is System Manager, everybody met it. The boot (`crm/www/crm.py`) names
-//// the documents the person cannot read; their pages leave the window and the command palette. To drop when upstream
-//// asks for the right itself.
+//// Neoffice — four pages of the settings show a document of Frappe that a manager of the CRM may not read (upstream
+//// shows them to every « Sales Manager »): « Defaults » crashed into a blank page; « Accounts », « Assignment Rules »
+//// and, on Frappe 16, « Workflow Automations » said there was none. Where only Administrator is System Manager,
+//// everybody met it. The boot (`crm/www/crm.py`) names the documents the person cannot read; their pages leave the
+//// window and the command palette. To drop when upstream asks for the right itself.
 const DOCUMENT_OF_PAGE = {
   Defaults: 'System Settings',
   Accounts: 'Email Account',
   'Assignment Rules': 'Assignment Rule',
+  'Workflow Automations': 'Automation Flow', //// Neoffice — the engine of Frappe 16
 }
 
 export function canOpenSettingsPage(page) {
