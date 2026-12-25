@@ -200,7 +200,9 @@ const allTabs = computed(() => {
           label: __('Workflow Automations'),
           icon: LucideWorkflow,
           component: markRaw(WorkflowAutomationPage),
-          condition: () => window.has_automation_engine,
+          condition: () =>
+            window.has_automation_engine &&
+            canOpenSettingsPage('Workflow Automations'), //// Neoffice — see composables/settings.js
         },
         {
           label: __('Assignment Rules'),
