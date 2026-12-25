@@ -57,14 +57,34 @@ class CRMInvitation(Document):
 		title = f"{app_name} CRM"
 		template = "crm_invitation"
 
+		# //// Neoffice — upstream writes this mail in English only, whatever the site speaks. It is said in the language of the
+		# //// person invited when they have an account, in the site's otherwise (25.12.2026).
+		language = self.get_language_of_invitee()
+		heading = _("You have been invited to join {0}", language).format(title)
+
 		frappe.sendmail(
 			recipients=self.email,
-			subject=f"You have been invited to join {title}",
+			# //// Neoffice — translated, like the two lines the template receives (upstream: English, hard-coded)
+			subject=heading,
 			template=template,
-			args={"title": title, "invite_link": invite_link},
+			args={
+				"title": title,
+				"invite_link": invite_link,
+				"heading": heading,
+				"button": _("Accept Invitation", language),
+			},
 			now=True,
 		)
 		self.db_set("email_sent_at", frappe.utils.now())
+
+	# //// Neoffice — added (no upstream equivalent), see invite_via_email
+	def get_language_of_invitee(self) -> str:
+		"""The language of the invited person's account; the site's own for someone who has none yet."""
+		return (
+			frappe.db.get_value("User", self.email, "language")
+			or frappe.db.get_default("lang")
+			or frappe.local.lang
+		)
 
 	@frappe.whitelist()
 	def accept_invitation(self):

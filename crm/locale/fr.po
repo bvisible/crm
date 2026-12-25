@@ -1878,6 +1878,10 @@ msgstr "Paramètres Twilio CRM"
 msgid "CRM View Settings"
 msgstr "Paramètres d'affichage CRM"
 
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue
+msgid "CRM settings"
+msgstr "Réglages du CRM"
+
 #: crm/public/frontend/assets/DesktopLayout-Bf9PdTiD.js:1
 #: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:89
 msgid "CRM tasks"
@@ -1960,6 +1964,18 @@ msgstr "Les appels passés via Twilio ou Exotel sont journalisés ici, ainsi que
 #: frontend/src/components/FilesUploader/FilesUploaderArea.vue:55
 msgid "Camera"
 msgstr "Caméra"
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage all aspects of the CRM, including user management, customizations and settings."
+msgstr "Peut gérer tous les aspects du CRM, y compris la gestion des utilisateurs, les personnalisations et les réglages."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage and invite new users, and create public & private views (reports)."
+msgstr "Peut gérer et inviter de nouveaux utilisateurs, et créer des vues (rapports) publiques et privées."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can work with leads and deals and create private views (reports)."
+msgstr "Peut travailler avec les prospects et les affaires, et créer des vues (rapports) privées."
 
 #: crm/lead_syncing/doctype/failed_lead_sync_log/failed_lead_sync_log.py:28
 msgid "Can't retry sync for this without source!"
@@ -13105,6 +13121,10 @@ msgstr "Vous n'avez pas la permission d'accéder à ce document"
 #: crm/api/__init__.py:188
 msgid "You don't have permission to delete this attachment"
 msgstr "Vous n'avez pas la permission de supprimer cette pièce jointe"
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py
+msgid "You have been invited to join {0}"
+msgstr "Une invitation à rejoindre {0} vous a été adressée"
 
 #: crm/public/frontend/assets/GlobalModals-DFTMIrsZ.js:1
 #: frontend/src/components/Notifications.vue:79

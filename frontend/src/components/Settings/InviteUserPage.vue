@@ -147,16 +147,21 @@ const inviteeExistMessage = computed(() => {
   ])
 })
 
-const description = computed(() => {
-  return {
-    'System Manager':
-      'Can manage all aspects of the CRM, including user management, customizations and settings.',
-    'Sales Manager':
-      'Can manage and invite new users, and create public & private views (reports).',
-    'Sales User':
-      'Can work with leads and deals and create private views (reports).',
-  }[role.value]
-})
+//// Neoffice — the three sentences are translated: upstream shows them in English on every site
+const roleDescriptions = {
+  'System Manager': __(
+    'Can manage all aspects of the CRM, including user management, customizations and settings.',
+  ),
+  'Sales Manager': __(
+    'Can manage and invite new users, and create public & private views (reports).',
+  ),
+  'Sales User': __(
+    'Can work with leads and deals and create private views (reports).',
+  ),
+}
+
+//// Neoffice — read from the table above (upstream writes the English sentences here)
+const description = computed(() => roleDescriptions[role.value])
 
 const roleOptions = computed(() => {
   return [

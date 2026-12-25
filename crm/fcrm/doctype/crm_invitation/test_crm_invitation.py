@@ -1,7 +1,9 @@
 # Copyright (c) 2024, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
-from contextlib import contextmanager  # //// Neoffice — for the faked site name of the invitation tests (16.10)
+from contextlib import (
+	contextmanager,  # //// Neoffice — for the faked site name of the invitation tests (16.10)
+)
 from unittest.mock import patch
 
 import frappe
@@ -37,10 +39,20 @@ class TestCRMInvitation(FrappeTestCase):
 		with patch("frappe.get_system_settings", side_effect=get_system_settings):
 			yield
 
-	def _sent_invitation(self, app_name):
-		# //// Neoffice — the name is faked through `_site_named`, which leaves every other setting alone (16.10).
-		with patch.object(frappe, "sendmail") as sendmail, self._site_named(app_name):
-			frappe.get_doc(doctype="CRM Invitation", email="brand@example.com", role="Sales User").insert(
+	def _sent_invitation(self, app_name="Neoffice", email="brand@example.com", site_language="en"):
+		# //// Neoffice — the name is faked through `_site_named`, which leaves every other setting alone (16.10). The site's
+		# //// language is chosen too: the mail is written in it (25.12), and a test site may speak French.
+		real_get_default = frappe.db.get_default
+
+		def get_default(key, *args, **kwargs):
+			return site_language if key == "lang" else real_get_default(key, *args, **kwargs)
+
+		with (
+			patch.object(frappe, "sendmail") as sendmail,
+			patch.object(frappe.db, "get_default", side_effect=get_default),
+			self._site_named(app_name),
+		):
+			frappe.get_doc(doctype="CRM Invitation", email=email, role="Sales User").insert(
 				ignore_permissions=True
 			)
 		return sendmail.call_args.kwargs
@@ -64,11 +76,48 @@ class TestCRMInvitation(FrappeTestCase):
 		self.assertEqual(sent["subject"], "You have been invited to join Atelier CRM")
 
 	def test_invitation_body_says_the_title_and_never_frappe(self):
-		html = frappe.get_template("templates/emails/crm_invitation.html").render(
-			{"title": "Neoffice CRM", "invite_link": "https://example.com/accept"}
-		)
+		# //// Neoffice — rendered with what is really sent: the two texts come from crm_invitation.py (25.12)
+		args = self._sent_invitation()["args"]
+		html = frappe.get_template("templates/emails/crm_invitation.html").render(args)
 		self.assertIn("You have been invited to join Neoffice CRM", html)
+		# //// Neoffice — the button too, and the link it opens
+		self.assertIn("Accept Invitation", html)
+		self.assertIn(args["invite_link"], html)
 		self.assertNotIn("Frappe", html)
+
+	# //// Neoffice — the invitation was in English on a French site (25.12). `_` is replaced by one that says the language it was
+	# //// asked for: a test must not depend on the catalogues compiled on the site it runs on.
+	def _languages_of(self, sent):
+		html = frappe.get_template("templates/emails/crm_invitation.html").render(sent["args"])
+		return {
+			text: [language for language in ("de", "en", "fr") if f"[{language}] {text}" in where]
+			for text, where in {
+				"You have been invited to join Neoffice CRM": sent["subject"] + "|" + html,
+				"Accept Invitation": html,
+			}.items()
+		}
+
+	def _saying_the_language(self):
+		return patch(
+			"crm.fcrm.doctype.crm_invitation.crm_invitation._",
+			side_effect=lambda text, lang=None, context=None: f"[{lang}] {text}",
+		)
+
+	def test_invitation_of_someone_new_speaks_the_language_of_the_site(self):
+		for site_language in ("fr", "de"):
+			with self.subTest(site_language=site_language), self._saying_the_language():
+				sent = self._sent_invitation(
+					email=f"new.{site_language}@example.com", site_language=site_language
+				)
+				self.assertTrue(sent["subject"].startswith(f"[{site_language}] "), sent["subject"])
+				self.assertEqual(set(map(tuple, self._languages_of(sent).values())), {(site_language,)})
+
+	def test_invitation_of_an_existing_account_speaks_its_own_language(self):
+		email = make_user("german.invitee@example.com", roles=["Employee"]).name
+		frappe.db.set_value("User", email, "language", "de")
+		with self._saying_the_language():
+			sent = self._sent_invitation(email=email, site_language="fr")
+		self.assertEqual(set(map(tuple, self._languages_of(sent).values())), {("de",)})
 
 	# //// Neoffice — upstream's own tests from here on
 	def test_new_invitation_is_pending_with_key(self):

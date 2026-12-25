@@ -1696,6 +1696,10 @@ msgstr ""
 msgid "CRM View Settings"
 msgstr ""
 
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue
+msgid "CRM settings"
+msgstr ""
+
 #: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:89
 msgid "CRM tasks"
 msgstr ""
@@ -1760,6 +1764,18 @@ msgstr ""
 
 #: frontend/src/components/FilesUploader/FilesUploaderArea.vue:55
 msgid "Camera"
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage all aspects of the CRM, including user management, customizations and settings."
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage and invite new users, and create public & private views (reports)."
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can work with leads and deals and create private views (reports)."
 msgstr ""
 
 #: crm/lead_syncing/doctype/failed_lead_sync_log/failed_lead_sync_log.py:28
@@ -11540,6 +11556,10 @@ msgstr ""
 
 #: crm/api/__init__.py:188
 msgid "You don't have permission to delete this attachment"
+msgstr ""
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py
+msgid "You have been invited to join {0}"
 msgstr ""
 
 #: frontend/src/components/Notifications.vue:79

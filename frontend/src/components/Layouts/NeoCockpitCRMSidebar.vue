@@ -12,6 +12,11 @@
     :navigate="navigate"
     @failed="failed = true"
   />
+  <!-- //// Neoffice — upstream mounts the settings window (invite a user, e-mail accounts, telephony…) in its own
+  //// AppSidebar, which the cockpit replaces: with the cockpit loaded, the palette's settings entries and every link to
+  //// a page of the settings set showSettings and nothing opened (25.12.2026). The fallback AppSidebar mounts its own,
+  //// hence the v-if. -->
+  <Settings v-if="!failed" />
 </template>
 
 <script setup>
@@ -24,6 +29,9 @@
  */
 import AppSidebar from '@/components/Layouts/AppSidebar.vue'
 import NeoCockpitBridge from '@/components/NeoCockpitBridge.vue'
+// //// Neoffice — the settings window and what opens it (see the template)
+import Settings from '@/components/Settings/Settings.vue'
+import { showSettings } from '@/composables/settings'
 // //// Neoffice — the entries a sales representative does not have (see `utils/navigation.js`)
 import { HIDDEN_FOR_REPRESENTATIVES } from '@/utils/navigation'
 import { usersStore } from '@/stores/users'
@@ -133,6 +141,18 @@ const contextNav = computed(() => {
     },
     //// Neoffice — a group of their own, only when an app adds a page
     ...(pages.length ? [{ items: pages }] : []),
+    //// Neoffice — the way to the settings window, which upstream keeps in the user menu of its own sidebar. Named after
+    //// the CRM, like the tasks above: « Settings » alone is Neoffice's own, one row of the same menu away.
+    {
+      items: [
+        {
+          label: __('CRM settings'),
+          icon: 'lucide-settings',
+          active: showSettings.value,
+          onClick: () => (showSettings.value = true),
+        },
+      ],
+    },
   ]
 })
 </script>

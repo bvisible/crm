@@ -155,6 +155,8 @@ has_permission = {
 	"CRM Task": "crm.permissions.reference_records.has_task_permission",
 	"CRM Notification": "crm.fcrm.doctype.crm_notification.crm_notification.has_permission",
 	"CRM Enrichment Run": "crm.domain_enrichment.doctype.crm_enrichment_run.crm_enrichment_run.has_permission",
+	# //// Neoffice — security port of upstream version-16 (c494f64a1), absent from version-15: see crm/permissions/view_settings.py
+	"CRM View Settings": "crm.permissions.view_settings.has_permission",
 }
 
 # Automation Engine
