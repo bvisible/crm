@@ -996,7 +996,7 @@ msgstr "Déjà un utilisateur : {0}"
 #: frontend/src/components/Settings/InviteUserPage.vue:194
 #, python-brace-format
 msgid "Already invited: {0}"
-msgstr ""
+msgstr "Déjà invité : {0}"
 
 #. Option for the 'Write Policy' (Select) field in DocType 'CRM Enrichment
 #. Field Mapping'
@@ -6484,7 +6484,7 @@ msgstr "Dépôt GitHub"
 
 #: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:224
 msgid "Give a view name or a DocType"
-msgstr "Donnez un nom à la vue ou choisissez un DocType"
+msgstr "Indiquez soit le nom d'une vue existante, soit un DocType"
 
 #: crm/public/frontend/assets/GlobalModals-DKIfERq5.js:21
 #: frontend/src/components/Settings/AssignmentRules/AssignmentRuleView.vue:565
@@ -7159,7 +7159,7 @@ msgstr "Application Twilio invalide"
 
 #: crm/integrations/twilio/api.py:43
 msgid "Invalid Twilio request signature"
-msgstr ""
+msgstr "Signature de requête Twilio invalide"
 
 #: crm/public/frontend/assets/Icon-ClR_L_Ov.js:2
 #: frontend/src/utils/index.js:310
