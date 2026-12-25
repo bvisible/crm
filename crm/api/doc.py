@@ -5,25 +5,7 @@ from frappe import _
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 from frappe.desk.form.assign_to import set_status
 from frappe.model import no_value_fields
-# //// Neoffice — upstream imports get_linked_docs / get_dynamic_linked_docs from
-# //// frappe.model.delete_doc. Both exist in frappe/frappe version-15, but NOT in
-# //// our fork, which is still at the v15.89.0 base: upstream extracted them from
-# //// check_if_doc_is_linked after that point. A bare import therefore raised
-# //// ImportError at module load and took the WHOLE crm API down with it, not just
-# //// the one endpoint below (get_linked_docs_of_document). The fallback returns no
-# //// links, so the "linked documents" panel comes back empty instead of the app
-# //// being dead. Delete this shim — do not reimplement the two functions here —
-# //// the day our frappe fork is brought up to current version-15.
-try:
-	from frappe.model.delete_doc import get_dynamic_linked_docs, get_linked_docs
-except ImportError:
-
-	def get_linked_docs(doc, method="Delete") -> list[dict]:
-		return []
-
-	def get_dynamic_linked_docs(doc, method="Delete") -> list[dict]:
-		return []
-
+from frappe.model.delete_doc import get_dynamic_linked_docs, get_linked_docs
 from frappe.model.document import get_controller
 from frappe.utils import make_filter_tuple
 from pypika import Criterion
@@ -765,11 +747,26 @@ def get_linked_docs_of_document(doctype: str, docname: str):
 		return []
 
 	doc.check_permission("read")
-	return [
-		d
-		for d in get_linked_docs_data(doc)
-		if frappe.has_permission(d["reference_doctype"], "read", d["reference_docname"])
-	]
+	linked = get_linked_docs_data(doc)
+	readable = get_readable_links(linked)
+	return [d for d in linked if (d["reference_doctype"], str(d["reference_docname"])) in readable]
+
+
+def get_readable_links(linked: list[dict]) -> set[tuple[str, str]]:
+	"""The (doctype, name) of the linked records the user can read, with one query per doctype."""
+	names_by_doctype = {}
+	for d in linked:
+		names_by_doctype.setdefault(d["reference_doctype"], []).append(d["reference_docname"])
+
+	readable = set()
+	for doctype, names in names_by_doctype.items():
+		if not frappe.has_permission(doctype, "read"):
+			continue
+		permitted = frappe.get_list(
+			doctype, filters={"name": ["in", names]}, pluck="name", limit_page_length=0
+		)
+		readable.update((doctype, str(name)) for name in permitted)
+	return readable
 
 
 def get_linked_docs_data(doc):

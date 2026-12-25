@@ -38,11 +38,12 @@ def cancel_scheduled_email(name: str):
 		"recipients": communication.recipients,
 		"cc": communication.cc,
 		"bcc": communication.bcc,
+		"in_reply_to": communication.in_reply_to,
 		"attachments": attachments,
 	}
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def send_scheduled_email_now(name: str):
 	"""Send a scheduled email right away instead of at its scheduled time."""
 	communication, queues = get_scheduled_email(name)

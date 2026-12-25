@@ -5,20 +5,12 @@ import json
 
 import frappe
 from frappe import _
-# //// Neoffice — upstream imports `_add` from frappe.desk.form.assign_to: on
-# //// frappe/frappe version-15 `add` is a thin whitelisted wrapper and `_add`
-# //// carries the body. Our fork is still at the v15.89.0 base, where `add` IS
-# //// the body — same signature, same kwargs — so the bare import raised
-# //// ImportError and this DocType controller would not load at all. Drop this
-# //// shim the day our frappe fork is brought up to current version-15.
-try:
-	from frappe.desk.form.assign_to import _add as assign
-except ImportError:
-	from frappe.desk.form.assign_to import add as assign
+from frappe.desk.form.assign_to import _add as assign
 from frappe.model.document import Document
 from frappe.utils import validate_email_address
 
 from crm.automation.events import emit_lead_converted
+from crm.fcrm.doctype.crm_products.crm_products import set_product_totals
 from crm.fcrm.doctype.crm_service_level_agreement.utils import get_sla
 from crm.fcrm.doctype.crm_status_change_log.crm_status_change_log import (
 	add_status_change_log,
@@ -104,6 +96,7 @@ class CRMLead(Document):
 		self.validate_email()
 		self.validate_unique_fields()
 		self.validate_lost_reason()
+		set_product_totals(self)
 		if not self.is_new() and self.has_value_changed("lead_owner") and self.lead_owner:
 			self.share_with_agent(self.lead_owner)
 			self.assign_agent(self.lead_owner)

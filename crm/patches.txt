@@ -39,5 +39,9 @@ crm.patches.v1_0.add_availability_statuses
 crm.patches.v1_0.set_setup_completed_for_existing_sites
 crm.patches.v1_0.add_data_import_quick_filters
 crm.patches.v1_0.add_user_email_subject_fields
+crm.patches.v1_0.stop_appending_email_to_lead
+crm.patches.v1_0.encrypt_facebook_page_tokens
+crm.patches.v1_0.encrypt_twilio_api_secret
+crm.patches.v1_0.move_default_views_to_user_defaults
 # //// Neoffice — the rates of the deals lead to the currency the CRM now counts in, see the file
 crm.patches.v1_0.neoffice_rates_towards_the_sites_currency

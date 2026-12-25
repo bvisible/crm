@@ -28,47 +28,30 @@ def update_deals_email_mobile_no(doc):
 
 @frappe.whitelist()
 def get_linked_deals(contact: str):
-	"""Get linked deals for a contact"""
+	"""The deals that list the contact and that the user can read, the last changed first."""
 
 	if not frappe.has_permission("Contact", "read", contact):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
-	# //// Neoffice — security port from upstream `develop` (not in upstream version-15 at v15.1.1): the deals were
-	# //// read one by one with `get_cached_doc`, which checks no permission, so anyone who may read a contact saw
-	# //// the amount, status and owner of EVERY deal linked to it, including those a representative's own rules hide
-	# //// from them. `get_list` applies the deal's permissions: only the deals the user may read are loaded below.
-	# //// Drop when upstream version-15 carries it (contract `get_linked_deals` in the fork manifest).
-	deal_names = frappe.get_list(
+	return frappe.get_list(
 		"CRM Deal",
 		filters=[["CRM Contacts", "contact", "=", contact]],
-		fields=["name"],
-		# //// Neoffice — the child table has a `modified` column too: unqualified, MariaDB answers "ambiguous" (1052)
-		order_by="`tabCRM Deal`.modified desc",
+		fields=[
+			"name",
+			"organization",
+			"organization.organization_logo as organization_logo",
+			"currency",
+			"deal_value",
+			"status",
+			"email",
+			"mobile_no",
+			"deal_owner",
+			"deal_owner.full_name as deal_owner_name",
+			"modified",
+		],
+		order_by="modified desc",
 		distinct=True,
 	)
-
-	# get deals data
-	deals = []
-	for d in deal_names:
-		deal = frappe.get_cached_doc(
-			"CRM Deal",
-			# //// Neoffice — the deal's own name, as `get_list` returns it (it was the `parent` of a CRM Contacts row)
-			d.name,
-			fields=[
-				"name",
-				"organization",
-				"currency",
-				"deal_value",
-				"status",
-				"email",
-				"mobile_no",
-				"deal_owner",
-				"modified",
-			],
-		)
-		deals.append(deal.as_dict())
-
-	return deals
 
 
 @frappe.whitelist()

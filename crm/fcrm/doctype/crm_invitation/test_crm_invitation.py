@@ -1,9 +1,7 @@
 # Copyright (c) 2024, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
-from contextlib import (
-	contextmanager,  # //// Neoffice — for the faked site name of the invitation tests (16.10)
-)
+from contextlib import contextmanager  # //// Neoffice — for the faked site name of the invitation tests (16.10)
 from unittest.mock import patch
 
 import frappe
@@ -23,6 +21,56 @@ class TestCRMInvitation(FrappeTestCase):
 				role=role,
 			).insert(ignore_permissions=True)
 
+	# //// Neoffice — the invitation e-mail names the product the site calls itself, not "Frappe CRM" (15.10).
+	@contextmanager
+	def _site_named(self, app_name):
+		"""System Settings.app_name reads `app_name`, and ONLY that key does.
+
+		The framework asks the same function for the time zone and for more: a constant answer for every key made the
+		frappe v16 job of the Server workflow fail on a time zone called "Atelier" (`No module named 'tzdata'`, 16.10).
+		"""
+		real_get_system_settings = frappe.get_system_settings
+
+		def get_system_settings(key):
+			return app_name if key == "app_name" else real_get_system_settings(key)
+
+		with patch("frappe.get_system_settings", side_effect=get_system_settings):
+			yield
+
+	def _sent_invitation(self, app_name):
+		# //// Neoffice — the name is faked through `_site_named`, which leaves every other setting alone (16.10).
+		with patch.object(frappe, "sendmail") as sendmail, self._site_named(app_name):
+			frappe.get_doc(doctype="CRM Invitation", email="brand@example.com", role="Sales User").insert(
+				ignore_permissions=True
+			)
+		return sendmail.call_args.kwargs
+
+	# //// Neoffice — pins the fake: while the name is faked, the time zone stays the real one (16.10).
+	def test_a_faked_site_name_does_not_leak_into_the_other_system_settings(self):
+		with self._site_named("Atelier"):
+			self.assertEqual(frappe.get_system_settings("app_name"), "Atelier")
+			self.assertNotEqual(frappe.get_system_settings("time_zone"), "Atelier")
+
+	def test_invitation_names_neoffice_when_the_site_still_has_a_framework_name(self):
+		for framework_name in ("Frappe", "ERPNext", "", None):
+			with self.subTest(app_name=framework_name):
+				sent = self._sent_invitation(framework_name)
+				self.assertEqual(sent["subject"], "You have been invited to join Neoffice CRM")
+				self.assertEqual(sent["args"]["title"], "Neoffice CRM")
+				# //// Neoffice — no row to delete between the rounds: the class is rolled back at its end (16.10).
+
+	def test_invitation_names_the_name_the_site_chose(self):
+		sent = self._sent_invitation("Atelier")
+		self.assertEqual(sent["subject"], "You have been invited to join Atelier CRM")
+
+	def test_invitation_body_says_the_title_and_never_frappe(self):
+		html = frappe.get_template("templates/emails/crm_invitation.html").render(
+			{"title": "Neoffice CRM", "invite_link": "https://example.com/accept"}
+		)
+		self.assertIn("You have been invited to join Neoffice CRM", html)
+		self.assertNotIn("Frappe", html)
+
+	# //// Neoffice — upstream's own tests from here on
 	def test_new_invitation_is_pending_with_key(self):
 		invitation = self.make_invitation()
 		self.assertEqual(invitation.status, "Pending")
@@ -93,32 +141,54 @@ class TestCRMInvitation(FrappeTestCase):
 		self.assertEqual(frappe.local.response["type"], "redirect")
 		self.assertIn("/update-password?key=", frappe.local.response["location"])
 
-	def test_accept_invitation_logs_in_existing_user(self):
-		"""An existing user already has a password, so no password is set: they land in the CRM."""
-		from crm.api import accept_invitation
-
-		frappe.get_doc(
+	def make_user(self, email, *roles):
+		user = frappe.get_doc(
 			doctype="User",
 			user_type="System User",
-			email="existing-invitee@example.com",
+			email=email,
 			send_welcome_email=0,
-			first_name="Existing Invitee",
+			first_name=email.split("@")[0],
 		).insert(ignore_permissions=True)
+		if roles:
+			user.add_roles(*roles)
+		return user
+
+	def test_accept_invitation_sends_existing_user_to_login(self):
+		"""An existing user must sign in first, the key alone does not accept or log in."""
+		from crm.api import accept_invitation
+
+		self.make_user("existing-invitee@example.com")
 		invitation = self.make_invitation(email="existing-invitee@example.com")
 
-		# //// Neoffice — upstream version-15 signs the invitee in with the key alone, so the link signs ANYONE
-		# //// in as that existing account (and as a System User). The key now only goes through for the
-		# //// invitee's own session: here the invitee is signed in, `login_as` is never called and a
-		# //// signed-out visitor is sent to the login page (test_neoffice_security_ports.py).
-		# //// Contract `accept_invitation` in the fork manifest: drop when upstream version-15 carries the same.
-		frappe.set_user("existing-invitee@example.com")
-		self.addCleanup(frappe.set_user, "Administrator")
 		with patch.object(frappe.local, "login_manager", create=True) as login_manager:
 			accept_invitation(key=invitation.key)
 
-		# //// Neoffice — the key no longer signs anyone in
 		login_manager.login_as.assert_not_called()
+		self.assertTrue(frappe.local.response["location"].startswith("/login?redirect-to="))
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "status"), "Pending")
+
+	def test_accept_invitation_sends_signed_in_existing_user_to_crm(self):
+		from crm.api import accept_invitation
+
+		self.make_user("self-invitee@example.com")
+		invitation = self.make_invitation(email="self-invitee@example.com")
+		frappe.set_user("self-invitee@example.com")
+		self.addCleanup(frappe.set_user, "Administrator")
+
+		accept_invitation(key=invitation.key)
+
 		self.assertEqual(frappe.local.response["location"], "/crm")
+		self.assertEqual(frappe.db.get_value("CRM Invitation", invitation.name, "status"), "Accepted")
+
+	def test_sales_manager_cannot_desk_accept_for_existing_user(self):
+		self.make_user("desk-target@example.com")
+		invitation = self.make_invitation(email="desk-target@example.com")
+		self.make_user("desk-sales-manager@example.com", "Sales Manager", "Sales User")
+		frappe.set_user("desk-sales-manager@example.com")
+		self.addCleanup(frappe.set_user, "Administrator")
+
+		with patch.dict(frappe.local.flags, in_test=False), self.assertRaises(frappe.PermissionError):
+			invitation.accept_invitation()
 
 	def test_desk_accept_mails_new_user_a_set_password_link(self):
 		invitation = self.make_invitation(email="desk-invitee@example.com")
@@ -165,56 +235,6 @@ class TestCRMInvitation(FrappeTestCase):
 		self.assertIn("Sales Manager", user_roles)
 		self.assertIn("Sales User", user_roles)
 
-	# //// Neoffice — the invitation e-mail names the product the site calls itself, not "Frappe CRM" (15.10).
-	@contextmanager
-	def _site_named(self, app_name):
-		"""System Settings.app_name reads `app_name`, and ONLY that key does.
-
-		The framework asks the same function for the time zone and for more: a constant answer for every key made the
-		frappe v16 job of the Server workflow fail on a time zone called "Atelier" (`No module named 'tzdata'`, 16.10).
-		"""
-		real_get_system_settings = frappe.get_system_settings
-
-		def get_system_settings(key):
-			return app_name if key == "app_name" else real_get_system_settings(key)
-
-		with patch("frappe.get_system_settings", side_effect=get_system_settings):
-			yield
-
-	def _sent_invitation(self, app_name):
-		# //// Neoffice — the name is faked through `_site_named`, which leaves every other setting alone (16.10).
-		with patch.object(frappe, "sendmail") as sendmail, self._site_named(app_name):
-			frappe.get_doc(doctype="CRM Invitation", email="brand@example.com", role="Sales User").insert(
-				ignore_permissions=True
-			)
-		return sendmail.call_args.kwargs
-
-	# //// Neoffice — pins the fake: while the name is faked, the time zone stays the real one (16.10).
-	def test_a_faked_site_name_does_not_leak_into_the_other_system_settings(self):
-		with self._site_named("Atelier"):
-			self.assertEqual(frappe.get_system_settings("app_name"), "Atelier")
-			self.assertNotEqual(frappe.get_system_settings("time_zone"), "Atelier")
-
-	def test_invitation_names_neoffice_when_the_site_still_has_a_framework_name(self):
-		for framework_name in ("Frappe", "ERPNext", "", None):
-			with self.subTest(app_name=framework_name):
-				sent = self._sent_invitation(framework_name)
-				self.assertEqual(sent["subject"], "You have been invited to join Neoffice CRM")
-				self.assertEqual(sent["args"]["title"], "Neoffice CRM")
-				# //// Neoffice — no row to delete between the rounds: the class is rolled back at its end (16.10).
-
-	def test_invitation_names_the_name_the_site_chose(self):
-		sent = self._sent_invitation("Atelier")
-		self.assertEqual(sent["subject"], "You have been invited to join Atelier CRM")
-
-	def test_invitation_body_says_the_title_and_never_frappe(self):
-		html = frappe.get_template("templates/emails/crm_invitation.html").render(
-			{"title": "Neoffice CRM", "invite_link": "https://example.com/accept"}
-		)
-		self.assertIn("You have been invited to join Neoffice CRM", html)
-		self.assertNotIn("Frappe", html)
-
-	# //// Neoffice — upstream's tests of the invitation controller (merge of 2026-12-11), appended after our tests above
 	def set_sales_manager(self):
 		frappe.set_user(make_user("invitation.manager@example.com", ["Sales Manager"]).name)
 		self.addCleanup(frappe.set_user, "Administrator")
@@ -279,3 +299,34 @@ class TestCRMInvitation(FrappeTestCase):
 	def insert_as_session_user(self, email, role):
 		with patch.object(frappe, "sendmail"):
 			return frappe.get_doc(doctype="CRM Invitation", email=email, role=role).insert()
+
+	def test_invite_by_email_reinvites_after_expiry(self):
+		from crm.api import invite_by_email
+
+		expired = self.make_invitation(email="expired.invitee@example.com")
+		frappe.db.set_value("CRM Invitation", expired.name, "status", "Expired")
+		self.make_invitation(email="pending.invitee@example.com")
+
+		with patch.object(frappe, "sendmail"):
+			result = invite_by_email("expired.invitee@example.com, pending.invitee@example.com", "Sales User")
+
+		self.assertEqual(result["to_invite"], ["expired.invitee@example.com"])
+		self.assertEqual(result["existing_invites"], ["pending.invitee@example.com"])
+		self.assertTrue(
+			frappe.db.exists("CRM Invitation", {"email": "expired.invitee@example.com", "status": "Pending"})
+		)
+
+	def test_invite_by_email_reinvites_when_pending_invitation_is_past_expiry(self):
+		"""The daily expiry job may not have run yet, so a stale Pending invite must not block a new one."""
+		from crm.api import invite_by_email
+
+		stale = self.make_invitation(email="stale.invitee@example.com")
+		frappe.db.set_value(
+			"CRM Invitation", stale.name, "creation", add_days(now(), -4), update_modified=False
+		)
+
+		with patch.object(frappe, "sendmail"):
+			result = invite_by_email("stale.invitee@example.com", "Sales User")
+
+		self.assertEqual(result["to_invite"], ["stale.invitee@example.com"])
+		self.assertEqual(frappe.db.get_value("CRM Invitation", stale.name, "status"), "Expired")
