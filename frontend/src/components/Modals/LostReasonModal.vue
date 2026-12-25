@@ -51,6 +51,8 @@
 <script setup>
 import Link from '@/components/Controls/Link.vue'
 import { createDocument } from '@/composables/document'
+// //// Neoffice — see cancel()
+import { undoStatusChange } from '@/utils/statusChange'
 import { Dialog } from 'frappe-ui'
 import { ref } from 'vue'
 
@@ -75,7 +77,9 @@ function cancel() {
   lostReason.value = ''
   lostNotes.value = ''
   if (doc) {
-    doc.status = props.document.originalDoc.status
+    // //// Neoffice — upstream puts the stage back and leaves what choosing it had already written on the form: the
+    // //// Data tab kept a probability of 0 % and « Not Saved » after « Cancel » (neoffice-maintenance#1354).
+    undoStatusChange(doc, props.document.originalDoc)
   }
   emit('cancel')
 }
