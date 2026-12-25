@@ -986,15 +986,11 @@ msgstr "Domaines autorisés"
 msgid "Allowlist (subdomain-aware). If you add any domains here, the crawler may ONLY visit those domains and their subdomains — everything else is rejected by the SSRF guard. Leave empty (the normal case) to allow any public site; this is for locked-down deployments that should reach only specific domains."
 msgstr "Liste d'autorisation (tient compte des sous-domaines). Si vous ajoutez des domaines ici, le robot d'exploration ne peut visiter que ces domaines et leurs sous-domaines ; tout le reste est rejeté par le garde-fou SSRF. Laissez ce champ vide (cas normal) pour autoriser tout site public ; ce réglage sert aux déploiements verrouillés, qui ne doivent atteindre que des domaines précis."
 
-#: crm/public/frontend/assets/GlobalModals-DKIfERq5.js:1
-#: frontend/src/components/Settings/InviteUserPage.vue:190
-#, python-brace-format
+#: frontend/src/components/Settings/InviteUserPage.vue
 msgid "Already a user: {0}"
 msgstr "Déjà un utilisateur : {0}"
 
-#: crm/public/frontend/assets/GlobalModals-DKIfERq5.js:1
-#: frontend/src/components/Settings/InviteUserPage.vue:194
-#, python-brace-format
+#: frontend/src/components/Settings/InviteUserPage.vue
 msgid "Already invited: {0}"
 msgstr "Déjà invité : {0}"
 
@@ -2503,7 +2499,7 @@ msgstr "Type de graphique"
 msgid "Chats"
 msgstr "Conversations"
 
-#: crm/api/__init__.py:66
+#: crm/api/__init__.py
 msgid "Check at most 200 email addresses at a time"
 msgstr "Vérifier au plus 200 adresses e-mail à la fois"
 
@@ -6482,7 +6478,7 @@ msgstr ""
 msgid "GitHub Repository"
 msgstr "Dépôt GitHub"
 
-#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:224
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
 msgid "Give a view name or a DocType"
 msgstr "Indiquez soit le nom d'une vue existante, soit un DocType"
 
@@ -7157,7 +7153,7 @@ msgstr "Compte Twilio invalide"
 msgid "Invalid Twilio application"
 msgstr "Application Twilio invalide"
 
-#: crm/integrations/twilio/api.py:43
+#: crm/integrations/twilio/api.py
 msgid "Invalid Twilio request signature"
 msgstr "Signature de requête Twilio invalide"
 
@@ -7178,13 +7174,11 @@ msgstr "Nom de graphique invalide"
 msgid "Invalid credentials"
 msgstr "Identifiants invalides"
 
-#: crm/api/exchange_rate.py:14
-#, python-brace-format
+#: crm/api/exchange_rate.py
 msgid "Invalid currency code: {0}"
 msgstr "Code de devise non valide : {0}"
 
-#: crm/api/exchange_rate.py:23
-#, python-brace-format
+#: crm/api/exchange_rate.py
 msgid "Invalid date: {0}. Use YYYY-MM-DD."
 msgstr "Date non valide : {0}. Utilisez AAAA-MM-JJ."
 
@@ -9645,8 +9639,7 @@ msgstr "Modification de la mise en page des champs non autorisée"
 msgid "Not something filters can express. Edit it below."
 msgstr "Ce cas ne peut pas être exprimé avec des filtres. Modifiez-le ci-dessous."
 
-#. Description of the 'Is Default' (Check) field in DocType 'CRM View Settings'
-#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json:192
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json
 msgid "Not used. A user's default view is the user default crm_default_view:<DocType>."
 msgstr "Non utilisé. La vue par défaut d'un utilisateur est le réglage utilisateur crm_default_view:<DocType>."
 
@@ -12225,7 +12218,7 @@ msgstr "Sélectionner le type de source"
 msgid "Select Workday"
 msgstr "Sélectionner le jour ouvré"
 
-#: crm/api/__init__.py:63
+#: crm/api/__init__.py
 msgid "Select a CRM lead or deal"
 msgstr "Sélectionnez un prospect ou une affaire du CRM."
 
@@ -14893,8 +14886,7 @@ msgstr "Voir l'équipe"
 msgid "View {0} deals"
 msgstr "Voir {0} affaires"
 
-#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:254
-#, python-brace-format
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
 msgid "View {0} has no DocType"
 msgstr "La vue {0} n'a pas de DocType"
 
@@ -15300,7 +15292,7 @@ msgstr "Vous pouvez inviter plusieurs utilisateurs en séparant leurs adresses e
 msgid "You can only change emails you scheduled"
 msgstr "Vous ne pouvez modifier que les e-mails que vous avez programmés"
 
-#: crm/api/dashboard.py:151
+#: crm/api/dashboard.py
 msgid "You can only see the figures of your own team."
 msgstr "Vous ne pouvez voir que les chiffres de votre propre équipe."
 
@@ -15313,13 +15305,11 @@ msgstr "Vous pouvez désactiver cet e-mail dans le CRM, sous Paramètres, Profil
 msgid "You cannot change {0} of a notification"
 msgstr "Vous ne pouvez pas modifier {0} d'une notification"
 
-#: crm/permissions/reference_records.py:192
-#, python-brace-format
+#: crm/permissions/reference_records.py
 msgid "You cannot link to {0} {1}, which you cannot open."
 msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
 
-#: crm/fcrm/doctype/crm_call_log/crm_call_log.py:68
-#, python-brace-format
+#: crm/fcrm/doctype/crm_call_log/crm_call_log.py
 msgid "You cannot link {0} {1}, which you cannot open."
 msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
 
@@ -15327,8 +15317,7 @@ msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
 msgid "You cannot remove yourself."
 msgstr "Vous ne pouvez pas vous supprimer vous-même."
 
-#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py:252
-#, python-brace-format
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
 msgid "You cannot see view {0}"
 msgstr "Vous ne pouvez pas voir la vue {0}"
 
@@ -16784,7 +16773,6 @@ msgstr "⚠️ Aucune donnée trouvée pour le champ parent : {0}"
 #, python-brace-format
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr "⚠️ Aucune ligne trouvée pour idx : {0} dans le champ parent : {1}"
-
 
 #: frontend/src/components/Settings/EmailTemplate/EmailTemplates.vue:11
 msgid "Add, edit, and manage email templates for various CRM communications"
