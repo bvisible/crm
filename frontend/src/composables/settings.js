@@ -30,3 +30,18 @@ export const showSettings = ref(false)
 export const disableSettingModalOutsideClick = ref(false)
 
 export const activeSettingsPage = ref('')
+
+//// Neoffice — three pages of the settings show a document of Frappe that a manager of the CRM may not read (upstream
+//// shows them to every « Sales Manager »): « Defaults » crashed into a blank page, « Accounts » and « Assignment Rules »
+//// said there was none. Where only Administrator is System Manager, everybody met it. The boot (`crm/www/crm.py`) names
+//// the documents the person cannot read; their pages leave the window and the command palette. To drop when upstream
+//// asks for the right itself.
+const DOCUMENT_OF_PAGE = {
+  Defaults: 'System Settings',
+  Accounts: 'Email Account',
+  'Assignment Rules': 'Assignment Rule',
+}
+
+export function canOpenSettingsPage(page) {
+  return !window.unreadable_settings?.includes(DOCUMENT_OF_PAGE[page])
+}

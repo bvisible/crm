@@ -29,6 +29,7 @@ deals of a contact and of the menu's icons and links left this table on 2026-12-
 | `crm/hooks.py` | present | `"CRM View Settings": "crm\.permissions\.view_settings\.has_permission"` | 2026-12-25: any sales user could rewrite by the API the views everybody opens, or another person's |
 | `crm/templates/emails/crm_invitation.html` | absent | `You have been invited\|Accept Invitation` | 2026-12-25: the invitation is written in the language of the person invited; upstream hard-codes it in English |
 | `frontend/src/components/Settings/Settings.vue` | present | `setActiveTab\(activePage && __\(activePage\)\)` | 2026-12-25: a settings page asked by its English name opened « Profil » on a French site |
+| `frontend/src/components/Settings/Settings.vue` | present | `canOpenSettingsPage\('Defaults'\)` | 2026-12-25: a manager who is not System Manager opened a blank page; the boot (`unreadable_settings`) names the pages to leave out |
 | `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
 | `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
 | `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |

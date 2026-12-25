@@ -3,7 +3,11 @@ import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTelemetry } from '@framework/ui/telemetry'
 import router from '@/router'
-import { activeSettingsPage, showSettings } from '@/composables/settings'
+import {
+  activeSettingsPage,
+  canOpenSettingsPage, //// Neoffice — see composables/settings.js
+  showSettings,
+} from '@/composables/settings'
 import { useBroadcast } from '@/composables/useBroadcast'
 import { useDoctypeModal } from '@/composables/doctypeModal'
 import { isWhatsappInstalled } from '@/composables/whatsapp'
@@ -364,7 +368,10 @@ function settingsChildren(tracked, isManager, whatsappInstalled) {
   if (isManager && whatsappInstalled) {
     commands.push(settingsChild('WhatsApp', 'message-circle', 'Integrations'))
   }
-  return commands.map((command) => tracked(command, 'settings'))
+  //// Neoffice — a page the person cannot read is not offered (composables/settings.js); upstream offers them all.
+  return commands
+    .filter((command) => canOpenSettingsPage(command.title))
+    .map((command) => tracked(command, 'settings'))
 }
 
 function settingsChild(page, icon, group) {
