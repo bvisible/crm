@@ -15,7 +15,10 @@ import frappe
 from frappe.utils import add_to_date, get_datetime, now
 
 try:
-	from frappe.automation_engine import emit, is_enabled
+	# //// Neoffice — `runner` added. On Frappe 15 Commera puts an empty stand-in under this name (commera/frappe15.py), and
+	# //// the settings window then offered « Workflow Automations », a page whose DocType does not exist. The stand-in has no
+	# //// runner, the real engine does. To remove with Frappe 15.
+	from frappe.automation_engine import emit, is_enabled, runner
 
 	HAS_AUTOMATION_ENGINE = True
 except ImportError:  # automation engine ships with frappe v16+
