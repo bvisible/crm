@@ -177,7 +177,13 @@ def get_state_options() -> dict[str, list[str]]:
 def is_insights_installed() -> bool:
 	"""Runs inside ``get_boot``, so it must never raise; see ``get_state_options``."""
 	try:
-		return "insights" in get_installed_apps()
+		# //// Neoffice — upstream asks whether Insights is installed, and hands it the whole dashboard page. Insights draws it
+		# //// with an island, a file of its own build that our sites do not have: a manager read « Island "insights.dashboard"
+		# //// is not on this site » and nothing else. Without the island the CRM shows its own dashboard; once it is built, this
+		# //// answers yes. To remove when our build of Insights ships its islands.
+		from frappe.utils.island import get_ui_islands
+
+		return "insights" in get_installed_apps() and "insights.dashboard" in get_ui_islands()
 	except Exception:
 		return False
 
