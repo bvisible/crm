@@ -40,7 +40,13 @@ def skip_test_records_of_other_apps():
 
 def ensure_erpnext_fixtures():
 	"""Create ERPNext setup-wizard fixtures the integration tests rely on."""
-	if not frappe.db.exists("Item Group", "All Item Groups"):
+	from frappe.utils.nestedset import get_root_of
+
+	# //// Neoffice — a site that has its item groups is left as it is (maintenance#3297). Upstream looks for the root by its
+	# //// English name, and ERPNext names it in the site's language: on a French site every `bench run-tests`, whatever the
+	# //// module, wrote the wizard's records again in English before the first test (« Duplicate entry 'consumable' for key
+	# //// 'route' », one traceback per record), and the ones that went in stayed. Drop when upstream asks for the root itself.
+	if not get_root_of("Item Group"):
 		from erpnext.setup.setup_wizard.operations.install_fixtures import install
 
 		# A country is required: install() builds a root Territory named after it.
