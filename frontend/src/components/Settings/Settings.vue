@@ -89,6 +89,7 @@ import { usersStore } from '@/stores/users'
 import {
   showSettings,
   activeSettingsPage,
+  canOpenSettingsPage, //// Neoffice — see composables/settings.js
   disableSettingModalOutsideClick,
 } from '@/composables/settings'
 import { isWhatsAppInstalled } from '@/composables/whatsapp'
@@ -142,6 +143,7 @@ const allTabs = computed(() => {
           label: __('Defaults'),
           component: markRaw(DefaultsSettings),
           icon: MonitorCogIcon,
+          condition: () => canOpenSettingsPage('Defaults'), //// Neoffice — see composables/settings.js
         },
         {
           label: __('Brand'),
@@ -182,7 +184,7 @@ const allTabs = computed(() => {
           label: __('Accounts'),
           icon: Email2Icon,
           component: markRaw(EmailConfig),
-          condition: () => isManager(),
+          condition: () => isManager() && canOpenSettingsPage('Accounts'), //// Neoffice — see composables/settings.js
         },
         {
           label: __('Templates'),
@@ -204,6 +206,7 @@ const allTabs = computed(() => {
           label: __('Assignment Rules'),
           icon: markRaw(h(SettingsIcon2, { class: 'rotate-90' })),
           component: markRaw(AssignmentRulePage),
+          condition: () => canOpenSettingsPage('Assignment Rules'), //// Neoffice — see composables/settings.js
         },
         {
           label: __('SLA Policies'),

@@ -120,6 +120,8 @@ def get_boot():
 			"translated_messages": get_messages_for_boot(),
 			# //// Neoffice — the page writes its dates in this language (frontend/src/utils/dayInWords.js).
 			"user_language": frappe.local.lang,
+			# //// Neoffice — the pages of the settings window this person cannot read (frontend/src/composables/settings.js).
+			"unreadable_settings": get_unreadable_settings(),
 			"timezone": {
 				"system": get_system_timezone(),
 				"user": frappe.db.get_value("User", frappe.session.user, "time_zone")
@@ -129,6 +131,14 @@ def get_boot():
 			"is_insights_installed": is_insights_installed(),
 		}
 	)
+
+
+# //// Neoffice — added: upstream shows these pages to every « Sales Manager », who may read none of them on a site where
+# //// only Administrator is System Manager: a blank page for the first, « none » for the two others.
+def get_unreadable_settings() -> list[str]:
+	"""The documents behind a page of the settings window that the person in session may not read."""
+	documents = ("System Settings", "Email Account", "Assignment Rule")
+	return [doctype for doctype in documents if not frappe.has_permission(doctype, "read")]
 
 
 def get_cloud_settings() -> dict:
