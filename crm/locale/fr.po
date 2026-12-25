@@ -14407,3 +14407,59 @@ msgstr "abandonne après {0} {1}"
 #: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationInspector.vue:77
 msgid "Only start when the record's fields match these filters."
 msgstr "Ne démarrer que lorsque les champs de l'enregistrement correspondent à ces filtres."
+
+#: crm/api/__init__.py
+msgid "Select a CRM lead or deal"
+msgstr "Sélectionnez un prospect ou une affaire du CRM."
+
+#: crm/api/__init__.py
+msgid "Check at most 200 email addresses at a time"
+msgstr "Vérifier au plus 200 adresses e-mail à la fois"
+
+#: crm/api/dashboard.py
+msgid "You can only see the figures of your own team."
+msgstr "Vous ne pouvez voir que les chiffres de votre propre équipe."
+
+#: crm/api/exchange_rate.py
+msgid "Invalid currency code: {0}"
+msgstr "Code de devise non valide : {0}"
+
+#: crm/api/exchange_rate.py
+msgid "Invalid date: {0}. Use YYYY-MM-DD."
+msgstr "Date non valide : {0}. Utilisez AAAA-MM-JJ."
+
+#: crm/fcrm/doctype/crm_call_log/crm_call_log.py
+msgid "You cannot link {0} {1}, which you cannot open."
+msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.json
+msgid "Not used. A user's default view is the user default crm_default_view:<DocType>."
+msgstr "Non utilisé. La vue par défaut d'un utilisateur est le réglage utilisateur crm_default_view:<DocType>."
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
+msgid "Give a view name or a DocType"
+msgstr "Indiquez soit le nom d'une vue existante, soit un DocType"
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
+msgid "You cannot see view {0}"
+msgstr "Vous ne pouvez pas voir la vue {0}"
+
+#: crm/fcrm/doctype/crm_view_settings/crm_view_settings.py
+msgid "View {0} has no DocType"
+msgstr "La vue {0} n'a pas de DocType"
+
+#: crm/integrations/twilio/api.py
+msgid "Invalid Twilio request signature"
+msgstr "Signature de requête Twilio invalide"
+
+#: crm/permissions/reference_records.py
+msgid "You cannot link to {0} {1}, which you cannot open."
+msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas ouvrir."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Already a user: {0}"
+msgstr "Déjà un utilisateur : {0}"
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Already invited: {0}"
+msgstr "Déjà invité : {0}"
