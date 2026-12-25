@@ -135,10 +135,6 @@ def get_insights_dashboard_row(settings, dashboard: str):
 	frappe.throw(_("Dashboard {0} is not added to CRM").format(dashboard))
 
 
-# //// Neoffice — `crm_roles`: a sales representative sees their own numbers only, see `crm.utils.crm_roles`
-# //// Neoffice — a sales representative sees their own numbers only (see `crm.utils.crm_roles`)
-# //// Neoffice (16) — nothing of ours left to do here: upstream 16 gives every account that is neither Sales
-# //// Manager nor System Manager its own numbers only, so a representative gets theirs without being named.
 def _dashboard_scope(user: str | None) -> tuple[str | None, list[str] | None]:
 	"""Resolve the caller's own, team or unrestricted chart scope."""
 	current = frappe.session.user

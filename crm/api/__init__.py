@@ -1,4 +1,4 @@
-from urllib.parse import urlencode  # //// Neoffice — for the sign-in redirect of `accept_invitation`
+from urllib.parse import urlencode
 
 import frappe
 from bs4 import BeautifulSoup
@@ -116,12 +116,6 @@ def accept_invitation(key: str | None = None):
 		frappe.throw(_("Invalid or expired key"))
 	invitation = frappe.get_doc("CRM Invitation", result[0])
 
-	# //// Neoffice — security port from upstream `develop` (not in upstream version-15 at v15.1.1): a guest holding
-	# //// the key of an invitation for an ACCOUNT THAT ALREADY EXISTS was logged in as that account
-	# //// (`login_as`, below) with no password or second factor, and the role was added to it before anyone had
-	# //// signed in. The account owner signs in first; the same link, once signed in, accepts the invitation.
-	# //// Drop when upstream version-15 carries this branch (contract `accept_invitation` in the fork manifest).
-	# //// Neoffice (16) — upstream 16 carries the same guard: its code is used as is.
 	frappe.local.response["type"] = "redirect"
 	if frappe.db.exists("User", invitation.email) and frappe.session.user != invitation.email:
 		accept_url = f"/api/method/crm.api.accept_invitation?key={key}"
@@ -137,15 +131,8 @@ def accept_invitation(key: str | None = None):
 		# a new user has no password yet, send them to the set password page
 		# which logs them in and redirects to /crm once the password is set
 		user = frappe.get_doc("User", invitation.email)
-		# //// Neoffice — `_reset_password` is the frappe/frappe version-15 name; our fork,
-		# //// still at the v15.89.0 base, names the same method reset_password. The bare
-		# //// call raised AttributeError AFTER the invitation was accepted and committed,
-		# //// so a new user was left with no redirect. Same fallback as crm/www/crm.py.
-		# //// Neoffice (16) — Frappe 16 names it `_reset_password` again, so the fallback is gone here.
 		frappe.local.response["location"] = user._reset_password()
 	else:
-		# //// Neoffice — no `login_as` any more: the guard above lets an existing account through only when it
-		# //// is already the signed-in user. Upstream `develop` made the same change.
 		frappe.local.response["location"] = "/crm"
 
 

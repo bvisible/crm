@@ -53,15 +53,6 @@ def get_linked_deals(contact: str):
 	if not frappe.has_permission("Contact", "read", contact):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
-	# //// Neoffice — security port from upstream `develop` (not in upstream version-15 at v15.1.1): the deals were
-	# //// read one by one with `get_cached_doc`, which checks no permission, so anyone who may read a contact saw
-	# //// the amount, status and owner of EVERY deal linked to it, including those a representative's own rules hide
-	# //// from them. `get_list` applies the deal's permissions: only the deals the user may read are loaded below.
-	# //// Drop when upstream version-15 carries it (contract `get_linked_deals` in the fork manifest).
-	# //// Neoffice (16) — upstream 16 carries it: the `get_list` rows are returned as they are, so our two lines
-	# //// below have no code of their own left (the engine of 16 qualifies `modified` by itself).
-	# //// Neoffice — the child table has a `modified` column too: unqualified, MariaDB answers "ambiguous" (1052)
-	# //// Neoffice — the deal's own name, as `get_list` returns it (it was the `parent` of a CRM Contacts row)
 	return frappe.get_list(
 		"CRM Deal",
 		filters=[["CRM Contacts", "contact", "=", contact]],

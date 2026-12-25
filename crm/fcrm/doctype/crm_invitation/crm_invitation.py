@@ -69,10 +69,6 @@ class CRMInvitation(Document):
 	@frappe.whitelist()
 	def accept_invitation(self):
 		frappe.only_for(["System Manager", "Sales Manager"], True)
-		# //// Neoffice — security port from upstream `develop` (not in version-15 at v15.1.1): a Sales Manager
-		# //// accepted, from the desk, an invitation for an account that already exists and so gave a role to a
-		# //// colleague's account. Only a System Manager does that. Drop when version-15 carries it (contract).
-		# //// Neoffice (16) — upstream 16 carries the same guard.
 		if frappe.db.exists("User", self.email):
 			frappe.only_for("System Manager")
 		if self.accept():

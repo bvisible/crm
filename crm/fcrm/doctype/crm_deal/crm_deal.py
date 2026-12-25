@@ -3,14 +3,6 @@
 
 import frappe
 from frappe import _
-
-# //// Neoffice — upstream imports `_add` from frappe.desk.form.assign_to: on
-# //// frappe/frappe version-15 `add` is a thin whitelisted wrapper and `_add`
-# //// carries the body. Our fork is still at the v15.89.0 base, where `add` IS
-# //// the body — same signature, same kwargs — so the bare import raised
-# //// ImportError and this DocType controller would not load at all. Drop this
-# //// shim the day our frappe fork is brought up to current version-15.
-# //// Neoffice (16) — Frappe 16 has `_add`: the shim is gone, upstream's import is back.
 from frappe.desk.form.assign_to import _add as assign
 from frappe.model.document import Document
 
@@ -292,22 +284,17 @@ class CRMDeal(Document):
 		"""
 		Update the expected deal value based on the net total or total.
 		"""
-		# //// Neoffice — upstream also required an expected value already set (`and self.expected_deal_value`),
-		# //// so the switch filled nothing on a deal that had none: a deal with 40 000 of products stayed at 0.00
-		# //// in the lists and the dashboard, switch on (neoffice-maintenance#1197). The products now set the
-		# //// expected value, and the deal's own value while nobody typed another one: the "Amount" columns and
-		# //// the dashboard read `deal_value`, not the expected value.
-		products_total = self.net_total or self.total
-		if not products_total or not frappe.db.get_single_value(
-			"FCRM Settings", "auto_update_expected_deal_value"
+		if frappe.db.get_single_value("FCRM Settings", "auto_update_expected_deal_value") and (
+			self.net_total or self.total
 		):
-			return
-		# //// Neoffice — a value the products set follows them; one typed by a person stays (see above)
-		before = self.get_doc_before_save()
-		total_before = (before.net_total or before.total) if before else None
-		self.expected_deal_value = products_total
-		if not self.deal_value or (total_before and self.deal_value == total_before):
-			self.deal_value = products_total
+			self.expected_deal_value = self.net_total or self.total
+			# //// Neoffice — the products also set the deal's own value while nobody typed another one: the "Amount" columns and
+			# //// the dashboard read `deal_value`, not the expected value, and stayed at 0.00 on a deal with 40 000 of products
+			# //// (neoffice-maintenance#1197). A value the products set follows them; one typed by a person stays.
+			before = self.get_doc_before_save()
+			total_before = (before.net_total or before.total) if before else None
+			if not self.deal_value or (total_before and self.deal_value == total_before):
+				self.deal_value = self.expected_deal_value
 
 	def validate_forecasting_fields(self):
 		self.update_closed_date()

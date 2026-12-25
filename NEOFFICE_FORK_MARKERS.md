@@ -18,18 +18,14 @@ we track its `version-15` branch since 2026-11-13; `main` and its v1.x tags befo
 
 ### Fork contracts (`scripts/fork_contracts.py` of `bvisible/neoffice-ci`)
 
-The security fixes below are ports from upstream `develop`: version-15 had not got them at v15.1.1 (2026-12-11). If a
-row turns red, upstream put the old code back (or moved it): read the merge, keep the fix.
+The security fixes below are ports: upstream version-15 had not got them at v15.1.3 (2026-12-25), its version-16 has. If a
+row turns red, upstream put the old code back (or moved it): read the merge, keep the fix. The rows of the invitations, of the
+deals of a contact and of the menu's icons and links left this table on 2026-12-25: they are upstream's own code on both lines.
 
 | Contract | Rule | Pattern | Why |
 | --- | --- | --- | --- |
-| `crm/api/__init__.py` | present | `frappe\.session\.user != invitation\.email` | 2026-12-11: a guest with the key of an invitation for an account that already exists was logged in as that account (`accept_invitation`, `allow_guest`); the owner signs in first |
-| `crm/api/__init__.py` | absent | `login_as\(invitation\.email\)` | same: no `login_as` from a guest request |
-| `crm/fcrm/doctype/crm_invitation/crm_invitation.py` | present | `frappe\.only_for\("System Manager"\)` | 2026-12-11: only a System Manager accepts, from the desk, the invitation of an account that already exists |
-| `crm/api/contact.py` | present | `filters=\[\["CRM Contacts", "contact", "=", contact\]\]` | 2026-12-11: `get_linked_deals` reads the deals through `get_list` (permissions applied), not `get_cached_doc` |
 | `crm/api/todo.py` | present | `def assignment_changed\(doc\)` | 2026-12-11: editing an existing ToDo to another lead, deal or assignee is checked like a new assignment |
-| `frontend/src/composables/appMenu.js` | present | `sanitizeHTML\(icon\)` | 2026-12-11: the saved SVG icon of a menu row is cleaned before `innerHTML` (upstream's own code on version-16) |
-| `frontend/src/composables/appMenu.js` | present | `safeRoute\(item\.route\)` | 2026-12-11: a saved menu route is opened only when it is http(s), no `javascript:` (upstream's own code on version-16) |
+| `crm/api/assignment_rule.py` | present | `has_permission\("Assignment Rule", "read", throw=True\)` | 2026-12-25: the list of the assignment rules was open to every signed-in account, a portal one included |
 | `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
 | `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
 | `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
@@ -75,6 +71,21 @@ hunk carries its own `//// Neoffice` comment; what a comment cannot say:
 | **The assignment box lists the team** | `Controls/Link.vue` sends a search of the CRM's users (a `name in [...]` filter on the User doctype: « Attribuer à », the owner fields) to `crm.api.session.search_crm_users` (added, with its test). Frappe's `search_link` answers a desk user who may not read the User doctype with the account itself and nobody else: a manager could assign a prospect to no representative. Drop when the User doctype lets the CRM's roles search their colleagues. |
 | **Read-only Select** | the side panel shows a read-only Select field (« Entrée par ») with its option translated. |
 | **Not done** | the editor toolbar's « Heading » and table buttons (frappe-ui's TextEditor), dayjs's English month names in the call log. |
+
+### Merge record — upstream `version-15` v15.1.3, 2026-12-25
+
+**BASE is now upstream `version-15` at `08b7c75f1`** (tag `v15.1.3`), merged whole on top of `1e7f7cb7e` (v15.1.1): 67 upstream
+commits, 9 conflicting files. `version-16` stays on upstream v16.10.0, which already holds the version-16 form of the same fixes:
+only our own changes move there. Measure the next merge with `git merge-tree --write-tree origin/version-15 upstream/version-15`.
+
+| | |
+|---|---|
+| **Absorbed upstream — our patch removed** | the sign-in before an existing account accepts an invitation (`accept_invitation`, web and desk), `get_linked_deals` through `get_list`, the saved icon cleaned and the saved link checked in `UserDropdown.vue`; four contracts and four tests went with them. The dashboards are scoped by upstream to the sales hierarchy (`_dashboard_scope`), so our `crm_roles` left `crm/api/dashboard.py`: a sales representative is neither a manager nor a System Manager there, and reads their own numbers. |
+| **Shims removed** | our Frappe fork has reached 15.132: the fallbacks for `assign_to._add` (`crm_deal.py`, `crm_lead.py`), `get_linked_docs` / `get_dynamic_linked_docs` (`crm/api/doc.py`) and `User._reset_password` (`crm/api/__init__.py`, `crm/www/crm.py`) are gone, the files read as upstream's. Left: `crm/telemetry.py` (`is_pulse_enabled` exists on Frappe 16 only). |
+| **Kept** | the ToDo check (`assignment_changed`; upstream version-15 still checks a new ToDo only), the product totals that also fill the deal's own value (now four lines after upstream's), the site's currency, dates and charts in the user's language, the product's name in the invitation. |
+| **Security port, marked and under contract** | `crm/api/assignment_rule.py`: the two permission checks of upstream version-16 (`7f7572fda`). |
+| **Migration** | four patches: e-mail accounts stop appending to CRM Lead in favour of « Create Lead from Incoming Emails », the Facebook page tokens and the Twilio secret are encrypted, the default views move to each user's defaults. `crm_view_settings.json`, `facebook_page.json` and `fcrm_note.json` change: `bench migrate` is required. |
+| **Two classes for one DocType** | upstream now declares its `File` class as it does those of `Assignment Rule` and `Data Import`: by `extend_doctype_class` for Frappe 16 and by `override_doctype_class` for Frappe 15. An app that brings `extend_doctype_class` to Frappe 15 must skip a class the controller already inherits. |
 
 ### Merge record — upstream `version-15` v15.1.1, 2026-12-11
 
