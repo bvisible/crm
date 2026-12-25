@@ -35,11 +35,13 @@ jobs:
       # //// frontend-tests.yml puts it next to the workspace: only `ui`, at the latest
       # //// version-16 release. The bundle is built once here and runs on v15 and v16.
       # //// Node 24 like upstream's frontend job (was 20).
+      # //// With `ui`, the two folders its Phone component reads outside it (countries, flags): frappe's
+      # //// develop imports Phone in every form field since 2026-12-24, and a release will carry it.
       - name: Clone frappe for @framework/ui
         run: |
           git clone --depth 1 --branch "$(bash .github/helper/frappe_ref.sh version-16)" --filter=blob:none --sparse \
             https://github.com/frappe/frappe "$GITHUB_WORKSPACE/../frappe"
-          git -C "$GITHUB_WORKSPACE/../frappe" sparse-checkout set ui
+          git -C "$GITHUB_WORKSPACE/../frappe" sparse-checkout set ui frappe/geo frappe/public/js/frappe/utils
 
       - uses: actions/setup-node@v4
         with:
