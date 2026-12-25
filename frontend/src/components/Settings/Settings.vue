@@ -311,7 +311,9 @@ function scrollActiveIntoView() {
 }
 
 watch(activeSettingsPage, (activePage) => {
-  setActiveTab(activePage)
+  //// Neoffice — the callers name a page in English ('Invite User', 'Templates'…) and the labels are translated: on a
+  //// French site every one of them opened « Profil ». A label already translated is no msgid: __() gives it back.
+  setActiveTab(activePage && __(activePage))
   scrollActiveIntoView()
 })
 </script>

@@ -1257,6 +1257,10 @@ msgstr ""
 msgid "CRM View Settings"
 msgstr ""
 
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue
+msgid "CRM settings"
+msgstr "Impostazioni CRM"
+
 #: frontend/src/components/ViewControls.vue:286
 msgid "CSV"
 msgstr ""
@@ -1323,6 +1327,18 @@ msgstr "Chiamate"
 #: frontend/src/components/FilesUploader/FilesUploaderArea.vue:55
 msgid "Camera"
 msgstr "Fotocamera"
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage all aspects of the CRM, including user management, customizations and settings."
+msgstr "Può gestire tutti gli aspetti del CRM, inclusa la gestione degli utenti, le personalizzazioni e le impostazioni."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage and invite new users, and create public & private views (reports)."
+msgstr "Può gestire e invitare nuovi utenti e creare viste (rapporti) pubbliche e private."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can work with leads and deals and create private views (reports)."
+msgstr "Può lavorare con lead e trattative e creare viste (rapporti) private."
 
 #: crm/lead_syncing/doctype/failed_lead_sync_log/failed_lead_sync_log.py:28
 msgid "Can't retry sync for this without source!"
@@ -8328,6 +8344,10 @@ msgstr ""
 #: crm/api/__init__.py:143
 msgid "You don't have permission to delete this attachment"
 msgstr ""
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py
+msgid "You have been invited to join {0}"
+msgstr "Lei ha ricevuto un invito a unirsi a {0}"
 
 #: crm/api/user.py:17
 msgid "You must be logged in to change your password"

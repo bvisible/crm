@@ -17093,3 +17093,23 @@ msgstr "Ne démarrer que lorsque les champs de l'enregistrement correspondent à
 #, python-brace-format
 msgid "Added to the primary contact, {0}, as their mobile number."
 msgstr "Ajouté au contact principal, {0}, comme numéro mobile."
+
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue
+msgid "CRM settings"
+msgstr "Réglages du CRM"
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage all aspects of the CRM, including user management, customizations and settings."
+msgstr "Peut gérer tous les aspects du CRM, y compris la gestion des utilisateurs, les personnalisations et les réglages."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage and invite new users, and create public & private views (reports)."
+msgstr "Peut gérer et inviter de nouveaux utilisateurs, et créer des vues (rapports) publiques et privées."
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can work with leads and deals and create private views (reports)."
+msgstr "Peut travailler avec les prospects et les affaires, et créer des vues (rapports) privées."
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py
+msgid "You have been invited to join {0}"
+msgstr "Une invitation à rejoindre {0} vous a été adressée"

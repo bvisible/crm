@@ -14749,3 +14749,22 @@ msgstr ""
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr ""
 
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue
+msgid "CRM settings"
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage all aspects of the CRM, including user management, customizations and settings."
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can manage and invite new users, and create public & private views (reports)."
+msgstr ""
+
+#: frontend/src/components/Settings/InviteUserPage.vue
+msgid "Can work with leads and deals and create private views (reports)."
+msgstr ""
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py
+msgid "You have been invited to join {0}"
+msgstr ""
