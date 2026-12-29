@@ -1,5 +1,5 @@
 <!-- //// Neoffice — added file (no upstream equivalent): repo-local instructions
-     //// for Claude Code — production branch version-15, and the commit-the-build
+     //// for Claude Code — production branch version-16, and the commit-the-build
      //// pipeline this fork depends on. Ignored between 311c355b and c29f98c6,
      //// then deliberately shipped so the rule travels with the clone. Commit
      //// c29f98c6. Nothing to merge from upstream here. -->
@@ -7,7 +7,7 @@
 # Git Configuration
 
 ## Branch de production
-- **Branche:** `version-15`
+- **Branche:** `version-16`
 - **Remote:** `origin` (bvisible)
 
 ## Upstream (lecture seule)
@@ -19,7 +19,7 @@
 ## Règles
 1. TOUJOURS push sur `origin`, JAMAIS sur `upstream`
 2. Pour sync: `git fetch upstream && git merge upstream/develop`
-3. Branch de travail: `version-15`
+3. Branch de travail: `version-16`
 
 ## Build pipeline (commit-the-build)
 
@@ -27,7 +27,7 @@
 
 ### Comment ça marche
 
-1. Modif d'un fichier source (`frontend/...`) en local → `git commit` → `git push origin version-15`. **Ne pas builder localement.**
+1. Modif d'un fichier source (`frontend/...`) en local → `git commit` → `git push origin version-16`. **Ne pas builder localement.**
 2. Le workflow `.github/workflows/build-frontend.yml` détecte le push, lance `yarn build` sur ubuntu-latest (~1-2 min) et commit les artefacts back avec un commit `[skip-build] frontend artifacts for <SHA>` (par `github-actions[bot]`).
 3. Sur les instances clients, le pipeline d'update fait `git pull` (ramène ton commit + le commit du bot). Quand `bench build --app crm` tourne, il appelle `yarn build` à la racine — **le `package.json` voit les artefacts déjà présents et skip vite** (gate). Plus d'OOM-kill.
 
