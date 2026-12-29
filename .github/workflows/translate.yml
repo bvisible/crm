@@ -1,0 +1,25 @@
+# //// Neoffice — added file (no upstream equivalent): the nightly French translation of the CRM's new strings, on version-16,
+# after the carry of version-15 (01:40 UTC).
+name: Translate
+on:
+  schedule:
+    - cron: "25 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: translate
+  cancel-in-progress: false
+jobs:
+  i18n:
+    uses: bvisible/neoffice-ci/.github/workflows/translate-po.yml@main
+    with:
+      app: crm
+      # erpnext's own words stay erpnext's: a bare word it already translates is left empty; crm/locale/keep_empty.txt names the rest
+      install_apps: erpnext
+      skip_build: true
+      app_ref: version-16
+      frappe_major: "fleet-16"
+      python-version: "3.14"
+      node_version: "24"
+    secrets: inherit
