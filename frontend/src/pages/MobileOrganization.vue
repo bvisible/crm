@@ -114,15 +114,17 @@
             />
           </div>
         </div>
+        <!-- //// Neoffice — the two lists by the name of their tab: upstream compares the label, which is translated, and in French no list showed. -->
         <DealsListView
-          v-if="tab.label === 'Deals' && rows.length"
+          v-if="tab.name === 'Deals' && rows.length"
           class="mt-4"
           :rows="rows"
           :columns="columns"
           :options="{ selectable: false, showTooltip: false }"
         />
+        <!-- //// Neoffice — by its name, as above. -->
         <ContactsListView
-          v-if="tab.label === 'Contacts' && rows.length"
+          v-if="tab.name === 'Contacts' && rows.length"
           class="mt-4"
           :rows="rows"
           :columns="columns"

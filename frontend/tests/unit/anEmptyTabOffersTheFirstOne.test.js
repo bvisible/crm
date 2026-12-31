@@ -65,4 +65,15 @@ describe('an empty tab offers to make the first one', () => {
       )
     }
   })
+
+  // the label of a tab is translated (« Affaires »): compared to an English word, the tab stayed blank, deals or not
+  it.each(['MobileContact', 'MobileOrganization'])(
+    '%s: a tab is known by its name, in every language',
+    (name) => {
+      const source = page(name)
+      expect(source).toMatch(/label: __\('Deals'\)/)
+      expect(source).not.toMatch(/tab\.label\s*===?/)
+      expect(source).toContain(`"tab.name === 'Deals' && rows.length"`)
+    },
+  )
 })

@@ -9529,7 +9529,7 @@ msgstr "Aucune automatisation de flux de travail pour le moment"
 #: frontend/src/pages/MobileOrganization.vue:137
 #, python-brace-format
 msgid "No {0} Found"
-msgstr "Aucun(e) {0} trouvé(e)"
+msgstr "{0} : pas de résultat"
 
 #: crm/public/frontend/assets/view-ZYjo1kra.js:1
 #: frontend/src/components/PrimaryDropdown.vue:41
