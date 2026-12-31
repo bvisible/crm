@@ -143,11 +143,24 @@
           <div class="flex flex-col items-center justify-center space-y-3">
             <component :is="tab.iconLeft" class="!h-10 !w-10" />
             <div>{{ __('No {0} found', [__(tab.label.toLowerCase())]) }}</div>
+            <!-- //// Neoffice — upstream's phone page has no way at all to create a deal for this contact. -->
+            <Button
+              variant="solid"
+              iconLeft="lucide-plus"
+              :label="__('New Deal')"
+              @click="openDealModal"
+            />
           </div>
         </div>
       </template>
     </Tabs>
   </div>
+  <!-- //// Neoffice — the window of the desktop page (Contact.vue), opened by the empty tab above. -->
+  <DealModal
+    v-if="showDealModal"
+    v-model="showDealModal"
+    :defaults="dealDefaults"
+  />
 </template>
 
 <script setup>
@@ -159,6 +172,7 @@ import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import CameraIcon from '@/components/Icons/CameraIcon.vue'
 import DealsIcon from '@/components/Icons/DealsIcon.vue'
 import DealsListView from '@/components/ListViews/DealsListView.vue'
+import DealModal from '@/components/Modals/DealModal.vue' //// Neoffice
 import { validateIsImageFile } from '@/utils'
 import { useContactFields } from '@/composables/useContactFields'
 import { timestampCell } from '@/composables/useTimelinePreferences'
@@ -210,6 +224,27 @@ const {
 } = useDocument('Contact', props.contactId)
 
 const canDelete = computed(() => permissions.data?.permissions?.delete || false)
+
+//// Neoffice — as the desktop page does it (Contact.vue, openDealModal): company_name is free text, so only an existing
+//// organization is picked; otherwise the deal creates one.
+const showDealModal = ref(false)
+const dealDefaults = ref({})
+async function openDealModal() {
+  const company = contact.doc.company_name
+  const isOrganization =
+    company &&
+    (await call('frappe.client.get_count', {
+      doctype: 'CRM Organization',
+      filters: { name: company },
+    }))
+  dealDefaults.value = {
+    contact: contact.doc.name,
+    ...(isOrganization
+      ? { organization: company }
+      : { organization_name: company }),
+  }
+  showDealModal.value = true
+}
 
 const transformField = useContactFields(contact)
 

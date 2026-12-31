@@ -150,11 +150,13 @@
           :options="{ selectable: false, showTooltip: false }"
         />
 
+        <!-- //// Neoffice — onCreate: upstream only names the button of the head; the empty tab carries it itself. -->
         <EmptyState
           v-if="!rows.length"
           :icon="tab.iconLeft"
           name="Deals"
           :description="__('Use New Deal to create a deal for this contact.')"
+          :onCreate="openDealModal"
         />
       </template>
     </Tabs>

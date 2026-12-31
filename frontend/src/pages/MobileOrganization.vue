@@ -135,11 +135,30 @@
           <div class="flex flex-col items-center justify-center space-y-3">
             <component :is="tab.iconLeft" class="!h-10 !w-10" />
             <div>{{ __('No {0} Found', [__(tab.label)]) }}</div>
+            <!-- //// Neoffice — upstream's phone page has no way at all to create a deal or a contact of this organization. -->
+            <Button
+              variant="solid"
+              iconLeft="lucide-plus"
+              :label="tab.name === 'Deals' ? __('New Deal') : __('New Contact')"
+              @click="createFirst(tab.name)"
+            />
           </div>
         </div>
       </template>
     </Tabs>
   </div>
+  <!-- //// Neoffice — the two windows of the desktop page (Organization.vue), opened by the empty tabs above. -->
+  <ContactModal
+    v-if="showContactModal"
+    v-model="showContactModal"
+    :contact="{ company_name: props.organizationId }"
+    :options="{ redirect: false, afterInsert: () => contacts.reload() }"
+  />
+  <DealModal
+    v-if="showDealModal"
+    v-model="showDealModal"
+    :defaults="{ organization: props.organizationId }"
+  />
 </template>
 
 <script setup>
@@ -148,6 +167,8 @@ import Icon from '@/components/Icon.vue'
 import LayoutHeader from '@/components/LayoutHeader.vue'
 import DealsListView from '@/components/ListViews/DealsListView.vue'
 import ContactsListView from '@/components/ListViews/ContactsListView.vue'
+import ContactModal from '@/components/Modals/ContactModal.vue' //// Neoffice
+import DealModal from '@/components/Modals/DealModal.vue' //// Neoffice
 import DetailsIcon from '@/components/Icons/DetailsIcon.vue'
 import CameraIcon from '@/components/Icons/CameraIcon.vue'
 import DealsIcon from '@/components/Icons/DealsIcon.vue'
@@ -194,6 +215,14 @@ const { capture } = useTelemetry()
 
 const route = useRoute()
 const router = useRouter()
+
+//// Neoffice — see the two windows in the template
+const showContactModal = ref(false)
+const showDealModal = ref(false)
+function createFirst(tab) {
+  if (tab === 'Deals') showDealModal.value = true
+  else showContactModal.value = true
+}
 
 const {
   document: organization,

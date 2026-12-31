@@ -185,6 +185,7 @@
           :columns="columns"
           :options="{ selectable: false, showTooltip: false }"
         />
+        <!-- //// Neoffice — onCreate: see createFirst. -->
         <EmptyState
           v-if="!rows.length"
           :icon="tab.iconLeft"
@@ -194,6 +195,7 @@
               ? __('Use New Deal to create a deal for this organization.')
               : ''
           "
+          :onCreate="createFirst"
         />
       </template>
     </Tabs>
@@ -293,6 +295,17 @@ const showDeleteLinkedDocModal = ref(false)
 const showContactModal = ref(false)
 const showDealModal = ref(false)
 const _contact = ref({})
+
+//// Neoffice — upstream's empty tab only names the button of the head (« Use New Deal… »), and says nothing for the contacts:
+//// it carries the button itself, which does what the head's does.
+function createFirst() {
+  if (activeTab.value === 'deals') {
+    showDealModal.value = true
+    return
+  }
+  _contact.value = { company_name: props.organizationId }
+  showContactModal.value = true
+}
 
 const {
   document: organization,
