@@ -1,6 +1,9 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
+# //// Neoffice — the tests of the sites that are not on Frappe Cloud
+from unittest.mock import patch
+
 import frappe
 from frappe.utils import sha256_hash
 from frappe.utils.password import update_password
@@ -33,6 +36,8 @@ class TestPasswordSetup(CRMTestCase):
 		self.user = make_user("no-password@example.com", roles=["System Manager"])
 		frappe.db.set_single_value("FCRM Settings", "setup_completed", 1)
 		frappe.set_user(self.user.name)
+		# //// Neoffice — upstream sends there on every site, we only on Frappe Cloud: what upstream tests is a site of it
+		self.enterContext(patch("crm.www.crm.is_fc_site", return_value=True))
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
@@ -85,6 +90,18 @@ class TestPasswordSetup(CRMTestCase):
 			get_context()
 
 		self.assertIn("/update-password?key=", frappe.local.flags.redirect_location)
+
+	# ---- outside Frappe Cloud ----
+
+	# //// Neoffice — added: a person who signs in with the link sent by e-mail has no password, and enters the CRM.
+	def test_a_person_who_signs_in_by_link_enters_the_crm(self):
+		with patch("crm.www.crm.is_fc_site", return_value=False):
+			redirect_to_set_password()
+
+		self.assertFalse(frappe.local.flags.redirect_location)
+		self.assertFalse(
+			frappe.db.get_value("User", self.user.name, "reset_password_key"), "no key nobody asked for"
+		)
 
 	# ---- guided setup ----
 

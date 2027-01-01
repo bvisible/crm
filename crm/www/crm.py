@@ -56,6 +56,12 @@ def redirect_to_set_password():
 	"""
 	from frappe.core.doctype.user.user import needs_password_setup
 
+	# //// Neoffice — only on Frappe Cloud, whose owner arrives on a session handed over by the dashboard. Our people sign in
+	# //// with the link sent by e-mail and most never choose a password: upstream sent each of them to « Reset password »,
+	# //// on the website, whenever they opened the CRM, and they never got in (01.01.2027).
+	if not is_fc_site():
+		return
+
 	if not needs_password_setup() or will_see_guided_setup():
 		return
 

@@ -46,6 +46,15 @@ System Manager opens `/crm` on a site whose `FCRM Settings.setup_completed` is 0
 | --- | --- | --- | --- |
 | `crm/www/crm.py` | absent | `get_single_value\("FCRM Settings", "setup_completed"\)` | 2026-12-23: the page asked the setting, and opening it once filled a site that does not use the CRM with example data |
 
+### Only on `version-16`: no password asked at the door (2027-01-01)
+
+Upstream sends to the password page whoever opens `/crm` without having a password, on every site. A person who signs in with
+the link sent by e-mail has none: the CRM could not be opened. Only a site of Frappe Cloud does it here.
+
+| Contract | Rule | Pattern | Why |
+| --- | --- | --- | --- |
+| `crm/www/crm.py` | present | `if not is_fc_site\(\):` | 2027-01-01: a person who signs in by link could not enter the CRM |
+
 ### The site's currency, and the last English labels, 2026-12-24
 
 | | |
