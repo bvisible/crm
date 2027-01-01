@@ -1,6 +1,10 @@
 import {
+  getDoctypeIcon,
   getNavigationItems,
+  //// Neoffice — getSidebarSections and HIDDEN_FOR_REPRESENTATIVES are tried here too
+  getSidebarSections,
   navigationItems,
+  //// Neoffice — see above
   HIDDEN_FOR_REPRESENTATIVES,
 } from '@/utils/navigation'
 
@@ -26,8 +30,8 @@ describe('navigationItems', () => {
     const mobileRoutes = getNavigationItems({ mobile: true }).map(
       (item) => item.route,
     )
-    expect(mobileRoutes).not.toContain('Home')
-    expect(mobileRoutes).not.toContain('Dashboard')
+    expect(mobileRoutes).toContain('Home')
+    expect(mobileRoutes).toContain('Dashboard')
     expect(mobileRoutes).not.toContain('Calendar')
     expect(mobileRoutes).toContain('Leads')
   })
@@ -48,5 +52,51 @@ describe('navigationItems', () => {
     for (const hidden of HIDDEN_FOR_REPRESENTATIVES) {
       expect(routes).toContain(hidden)
     }
+  })
+
+  //// Neoffice — the same for the rows of upstream's sidebar and the saved views it lists (CRM 16.11)
+  it('leaves their pages and saved views out of the sections of the menu', () => {
+    const items = [
+      ...navigationItems.map((page) => ({
+        key: page.key,
+        type: 'CRM Page',
+        label: page.label,
+        link_to: page.route,
+        child: 0,
+      })),
+      { key: 'public_views', type: 'View Section', label: 'Public Views' },
+    ]
+    const views = {
+      getView: () => null,
+      getPublicViews: () => [
+        { name: 7, label: 'Big deals', route_name: 'Deals', type: 'list' },
+      ],
+      getPinnedViews: () => [],
+    }
+    const names = () =>
+      getSidebarSections(items, views).flatMap((section) =>
+        section.views.map((link) => link.to.name),
+      )
+    expect(names()).toEqual(
+      expect.arrayContaining(['Deals', 'Contacts', 'Organizations']),
+    )
+    state.representative = true
+    for (const hidden of HIDDEN_FOR_REPRESENTATIVES) {
+      expect(names()).not.toContain(hidden)
+    }
+    expect(names()).toContain('Leads')
+  })
+})
+
+describe('getDoctypeIcon', () => {
+  it("gives the icon of the sidebar item that opens the doctype's list", () => {
+    const leads = navigationItems.find((item) => item.route === 'Leads')
+    expect(getDoctypeIcon('CRM Lead')).toBe(leads.icon)
+  })
+
+  it('gives nothing for a doctype with no sidebar item', () => {
+    window.doctype_slugs = { 'site-visit': 'Site Visit' }
+    expect(getDoctypeIcon('Site Visit')).toBeUndefined()
+    expect(getDoctypeIcon('Data Import')).toBeUndefined()
   })
 })

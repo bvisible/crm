@@ -92,7 +92,7 @@ msgstr "1 relance"
 #: crm/public/frontend/assets/brief-CaTZ2oo-.js:1
 #: frontend/src/utils/brief.js:25
 msgid "1 hour"
-msgstr ""
+msgstr "1 heure"
 
 #: crm/public/frontend/assets/Icon-B0ZEo5Nt.js:2
 #: frontend/src/utils/index.js:208
@@ -167,7 +167,7 @@ msgstr "1 élément attend votre action aujourd'hui"
 #: crm/public/frontend/assets/Icon-B0ZEo5Nt.js:2
 #: frontend/src/utils/index.js:219
 msgid "1 week ago"
-msgstr "Il ya 1 semaine"
+msgstr "Il y a 1 semaine"
 
 #: crm/public/frontend/assets/Icon-B0ZEo5Nt.js:2
 #: frontend/src/utils/index.js:227
@@ -543,7 +543,7 @@ msgstr "Chronologie des activités"
 
 #: crm/api/dashboard.py:896
 msgid "Actual"
-msgstr ""
+msgstr "Réel"
 
 #: crm/public/frontend/assets/Dashboard-C8w9dqsP.js:1
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:1
@@ -953,7 +953,7 @@ msgstr "Tout"
 #. Label of the all_day (Check) field in DocType 'CRM Task'
 #: crm/fcrm/doctype/crm_task/crm_task.json:75
 msgid "All Day"
-msgstr ""
+msgstr "Toute la journée"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/components/Settings/Sla/SlaPriorityList.vue:205
@@ -1374,7 +1374,7 @@ msgstr "Attribuer {0} prospects sans responsable"
 
 #: crm/fcrm/doctype/crm_dashboard/recent_activity.py:143
 msgid "Assigned"
-msgstr ""
+msgstr "Attribué"
 
 #. Label of the assigned_to (Link) field in DocType 'CRM Task'
 #: crm/fcrm/doctype/crm_task/crm_task.json:54
@@ -1487,7 +1487,7 @@ msgstr "Les règles d'attribution privilégient les utilisateurs actifs, puis le
 #: crm/public/frontend/assets/notifications-vRtRWU3W.js:1
 #: frontend/src/components/NotificationFilters.vue:37
 msgid "Assignments"
-msgstr ""
+msgstr "Attributions"
 
 #: crm/public/frontend/assets/Setup-CuBb8Wjq.js:3
 #: frontend/src/components/Setup/SetupPassword.vue:33
@@ -1686,7 +1686,7 @@ msgstr "Disponible pour les étapes suivantes"
 #: crm/public/frontend/assets/Setup-CuBb8Wjq.js:3
 #: frontend/src/components/Setup/SetupPassword.vue:44
 msgid "Average"
-msgstr ""
+msgstr "Moyen"
 
 #: crm/api/dashboard.py:385
 msgid "Average deal value of non won/lost deals"
@@ -1861,7 +1861,7 @@ msgstr "Appartient à"
 
 #: frontend/src/components/Settings/LeadSyncing/LeadSyncSources.vue:9
 msgid "Beta"
-msgstr ""
+msgstr "Bêta"
 
 #: crm/public/frontend/assets/Filter-B4M9m1D7.js:1
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
@@ -1887,7 +1887,7 @@ msgstr "Domaines bloqués"
 #: crm/public/frontend/assets/TeamOverview-CF63tmcI.js:1
 #: frontend/src/components/Home/Widgets/TeamOverview.vue:92
 msgid "Both"
-msgstr ""
+msgstr "Les deux"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/components/Settings/Settings.vue:149
@@ -2380,7 +2380,7 @@ msgstr "Impossible de supprimer les éléments standards {0}"
 #: frontend/src/components/DeleteLinkedDocModal.vue:299
 #, python-brace-format
 msgid "Cannot delete {0}"
-msgstr ""
+msgstr "Impossible de supprimer {0}"
 
 #: crm/fcrm/doctype/crm_product/crm_product.py:82
 #, python-brace-format
@@ -2508,7 +2508,7 @@ msgstr "Modifications demandées"
 #: crm/public/frontend/assets/columns-BZkY5Xu5.js:1
 #: frontend/src/components/Home/columns.js:22
 msgid "Channel"
-msgstr ""
+msgstr "Canal"
 
 #: crm/public/frontend/assets/Dashboard-C8w9dqsP.js:1
 #: frontend/src/pages/Dashboard.vue:24
@@ -3676,7 +3676,7 @@ msgstr "Créer : {0}"
 #: frontend/src/components/Home/Widgets/LeadsAndDeals.vue:75
 #: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:60
 msgid "Created"
-msgstr ""
+msgstr "Créé"
 
 #: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationPage.vue:74
 msgid "Created By"
@@ -3761,7 +3761,7 @@ msgstr "Personnalisation"
 #: crm/public/frontend/assets/Dashboard-C8w9dqsP.js:1
 #: frontend/src/components/Dashboard/InsightsDashboard.vue:132
 msgid "Customize"
-msgstr ""
+msgstr "Personnaliser"
 
 #: crm/public/frontend/assets/ViewControls-BY3Ghw1b.js:20
 #: frontend/src/components/ViewControls.vue:267
@@ -3827,7 +3827,7 @@ msgstr "Le tableau de bord {0} n'est pas ajouté au CRM"
 #. Settings'
 #: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json:69
 msgid "Dashboards"
-msgstr ""
+msgstr "Tableaux de bord"
 
 #: frontend/src/components/Settings/InsightsDashboardList.vue:9
 msgid "Dashboards people can switch between on the Dashboard page. The starred one opens first."
@@ -4341,7 +4341,7 @@ msgstr "Données de démonstration restaurées avec succès."
 #: crm/public/frontend/assets/FlowChatCard-p_G05EWD.js:5
 #: frontend/src/components/FlowChat/ApprovalCards.vue:66
 msgid "Deny"
-msgstr ""
+msgstr "Refuser"
 
 #. Description of the 'Blocked Domains' (Table) field in DocType 'CRM
 #. Enrichment Settings'
@@ -4492,7 +4492,7 @@ msgstr "Format d'affichage des dates dans l'ensemble du système"
 
 #: frontend/src/components/Settings/AppMenu/AppMenuRow.vue:30
 msgid "Divider"
-msgstr ""
+msgstr "Séparateur"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:1
 #: frontend/src/components/Settings/WhatsAppNewSenders.vue:34
@@ -5488,7 +5488,7 @@ msgstr "Égal à"
 #: frontend/src/components/Activities/Activities.vue:941
 #: frontend/src/components/Modals/WhatsAppTemplateSelectorModal.vue:151
 msgid "Error"
-msgstr ""
+msgstr "Erreur"
 
 #: crm/public/frontend/assets/Deal-CcB6tBTW.js:1
 #: crm/public/frontend/assets/MobileLead-DH-A5sB1.js:1
@@ -6006,7 +6006,7 @@ msgstr "Favicon"
 #: frontend/src/components/FlowChat/AnswerActions.vue:92
 #: frontend/src/components/Layouts/AppSidebar.vue:153
 msgid "Feedback"
-msgstr ""
+msgstr "Avis"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: crm/public/frontend/assets/ListBulkActions-BplPY8jv.js:2
@@ -6677,7 +6677,7 @@ msgstr "Bonjour John, \\n\\nPouvez-vous fournir plus de détails à ce sujet..."
 #: crm/public/frontend/assets/Setup-CuBb8Wjq.js:3
 #: frontend/src/components/Setup/setupPreviewData.js:12
 msgid "Hi,"
-msgstr ""
+msgstr "Bonjour,"
 
 #. Label of the hidden (Check) field in DocType 'CRM Dropdown Item'
 #: crm/fcrm/doctype/crm_dropdown_item/crm_dropdown_item.json:55
@@ -6779,7 +6779,7 @@ msgstr "Jours fériés"
 #: frontend/src/components/Setup/SetupPreviewHome.vue:7
 #: frontend/src/pages/Home.vue:199
 msgid "Home"
-msgstr ""
+msgstr "Accueil"
 
 #: crm/fcrm/doctype/crm_dashboard/home_layout.py:176
 msgid "Home layout is not valid JSON"
@@ -8089,7 +8089,7 @@ msgstr "Charger plus"
 #: crm/public/frontend/assets/homeLayout-n53aKx0N.js:2
 #: frontend/src/components/Home/Brief.vue:28
 msgid "Loading"
-msgstr ""
+msgstr "Chargement"
 
 #: crm/public/frontend/assets/Deal-CcB6tBTW.js:1
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:88
@@ -8127,7 +8127,7 @@ msgstr "Enregistrer un appel"
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/components/Layouts/UserMenu.vue:64
 msgid "Log out"
-msgstr ""
+msgstr "Déconnexion"
 
 #: crm/fcrm/doctype/crm_dashboard/recent_activity.py:141
 msgid "Logged a call"
@@ -8136,7 +8136,7 @@ msgstr "A enregistré un appel"
 #: crm/public/frontend/assets/Setup-CuBb8Wjq.js:3
 #: frontend/src/components/Setup/SetupPreview.vue:131
 msgid "Login"
-msgstr ""
+msgstr "Connexion"
 
 #: crm/public/frontend/assets/calendar-CVyebrA8.js:1
 #: frontend/src/composables/frappecloud.js:23
@@ -8433,7 +8433,7 @@ msgstr "Marquer le prospect/l'affaire comme répondu après une réponse"
 #: crm/public/frontend/assets/DeleteLinkedDocModal-O-Nu5YzI.js:1
 #: frontend/src/components/DeleteLinkedDocModal.vue:50
 msgid "Master"
-msgstr ""
+msgstr "Fiche liée"
 
 #. Description of the 'Enabled' (Check) field in DocType 'CRM Enrichment
 #. Settings'
@@ -8580,7 +8580,7 @@ msgstr "Champs obligatoires manquants : {0}"
 #: frontend/src/components/DealContactDetails.vue:78
 #: frontend/src/components/Modals/AddMobileNumberModal.vue:8
 msgid "Mobile No"
-msgstr ""
+msgstr "N° de mobile"
 
 #. Label of the mobile_no (Data) field in DocType 'CRM Contacts'
 #. Label of the mobile_no (Data) field in DocType 'CRM Lead'
@@ -8661,7 +8661,7 @@ msgstr "Mensuel"
 #: crm/public/frontend/assets/useActiveTabManager-Bl9GxzVb.js:12
 #: frontend/src/components/Activities/EmailArea.vue:139
 msgid "More"
-msgstr ""
+msgstr "Plus"
 
 #: crm/public/frontend/assets/ViewControls-BY3Ghw1b.js:20
 #: frontend/src/components/ViewControls.vue:278
@@ -9574,7 +9574,7 @@ msgstr "Non autorisé"
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:423
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:439
 msgid "Not Equals"
-msgstr ""
+msgstr "Différent de"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:345
@@ -9583,7 +9583,7 @@ msgstr ""
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:397
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:413
 msgid "Not In"
-msgstr ""
+msgstr "N'est pas dans"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:343
@@ -9592,7 +9592,7 @@ msgstr ""
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:395
 #: frontend/src/components/ConditionsFilter/CFCondition.vue:411
 msgid "Not Like"
-msgstr ""
+msgstr "Ne contient pas"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:88
 #: crm/public/frontend/assets/modals-BQ8XNTsy.js:6
@@ -10268,7 +10268,7 @@ msgstr "Sortie de {0}"
 #: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:66
 #: frontend/src/components/Home/Widgets/TeamOverview.vue:137
 msgid "Overdue"
-msgstr ""
+msgstr "En retard"
 
 #: crm/public/frontend/assets/OverdueAndUnassigned-Bd5blwFi.js:1
 #: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:3
@@ -10771,7 +10771,7 @@ msgstr "Aperçu à nouveau"
 
 #: frontend/src/components/Settings/Profile/EmailSubjectSettings.vue:58
 msgid "Preview:"
-msgstr ""
+msgstr "Aperçu :"
 
 #: crm/public/frontend/assets/Deal-CcB6tBTW.js:1
 #: crm/public/frontend/assets/MobileDeal-sSC3nkIb.js:1
@@ -11001,7 +11001,7 @@ msgstr "Augmentez la limite ou choisissez un plan plus petit pour terminer votre
 
 #: frontend/src/components/IconPicker.vue:43
 msgid "Random"
-msgstr ""
+msgstr "Aléatoire"
 
 #. Label of the rate (Currency) field in DocType 'CRM Products'
 #: crm/fcrm/doctype/crm_products/crm_products.json:71
@@ -11231,7 +11231,7 @@ msgstr "Dernière échéance rappelée"
 #. Option for the 'Type' (Select) field in DocType 'CRM Notification'
 #: crm/fcrm/doctype/crm_notification/crm_notification.json:37
 msgid "Reminder"
-msgstr ""
+msgstr "Rappel"
 
 #: crm/public/frontend/assets/notifications-vRtRWU3W.js:1
 #: frontend/src/components/NotificationFilters.vue:38
@@ -11496,7 +11496,7 @@ msgstr "Rétablir la configuration d'origine"
 #: crm/public/frontend/assets/Home-DjS8Q6Uo.js:1
 #: frontend/src/pages/Home.vue:170
 msgid "Reset to default"
-msgstr ""
+msgstr "Rétablir par défaut"
 
 #. Label of the responded_on (Datetime) field in DocType 'CRM Rolling Response
 #. Time'
@@ -12565,7 +12565,7 @@ msgstr "Définir une organisation"
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:22
 #: frontend/src/components/Settings/InsightsDashboardList.vue:190
 msgid "Set as Default"
-msgstr ""
+msgstr "Définir par défaut"
 
 #: crm/public/frontend/assets/Deal-CcB6tBTW.js:1
 #: crm/public/frontend/assets/MobileDeal-sSC3nkIb.js:1
@@ -12906,7 +12906,7 @@ msgstr "Sites où ce formulaire peut être incorporé, un par ligne. Les navigat
 #: crm/public/frontend/assets/modals-BQ8XNTsy.js:5
 #: frontend/src/components/FilesUploader/filesUploaderHandler.ts:78
 msgid "Size exceeds the maximum allowed file size."
-msgstr ""
+msgstr "La taille dépasse la taille maximale autorisée."
 
 #: frontend/src/components/Settings/WorkflowAutomations/WorkflowTrialRun.vue:18
 msgid "Skip"
@@ -13261,7 +13261,7 @@ msgstr "Étape {0} sur {1}"
 #: crm/public/frontend/assets/FlowChatCard-p_G05EWD.js:5
 #: frontend/src/components/FlowChat/FlowChatCard.vue:157
 msgid "Stop"
-msgstr ""
+msgstr "Arrêter"
 
 #: crm/public/frontend/assets/Setup-CuBb8Wjq.js:3
 #: frontend/src/components/Setup/SetupPassword.vue:43
@@ -13562,7 +13562,7 @@ msgstr "Tâches à échéance aujourd'hui"
 #: crm/public/frontend/assets/homeLayout-n53aKx0N.js:2
 #: frontend/src/components/Home/Brief.vue:187
 msgid "Team"
-msgstr ""
+msgstr "Équipe"
 
 #: crm/public/frontend/assets/OverdueAndUnassigned-Bd5blwFi.js:1
 #: frontend/src/components/Home/Widgets/OverdueAndUnassigned.vue:40
@@ -14571,7 +14571,7 @@ msgstr "Dépublier"
 #: crm/public/frontend/assets/notifications-vRtRWU3W.js:1
 #: frontend/src/components/NotificationFilters.vue:25
 msgid "Unread"
-msgstr ""
+msgstr "Non lu"
 
 #: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationBuilder.vue:44
 msgid "Unsaved"
@@ -14674,7 +14674,7 @@ msgstr "Mettre à jour {0} enregistrements"
 
 #: crm/fcrm/doctype/crm_dashboard/recent_activity.py:134
 msgid "Updated"
-msgstr ""
+msgstr "Modifié"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:1
 #: frontend/src/components/Settings/Hierarchy/Hierarchy.vue:474
@@ -14684,7 +14684,7 @@ msgstr "Rapports mis à jour à"
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/composables/sidebarNotices.js:93
 msgid "Upgrade plan"
-msgstr ""
+msgstr "Changer d'offre"
 
 #: crm/public/frontend/assets/GlobalModals-r21owT66.js:74
 #: frontend/src/composables/sidebarNotices.js:90
@@ -15283,7 +15283,7 @@ msgstr "Automatisations de flux de travail"
 #: frontend/src/components/FlowChat/flowEvents.js:25
 #: frontend/src/components/FlowChat/flowEvents.js:120
 msgid "Working"
-msgstr ""
+msgstr "En cours"
 
 #. Label of the section_break_rmgo (Section Break) field in DocType 'CRM
 #. Service Level Agreement'
@@ -16472,7 +16472,7 @@ msgstr "{0} a {1} fiches au-delà du délai de réponse"
 #: frontend/src/utils/brief.js:25
 #, python-brace-format
 msgid "{0} hours"
-msgstr ""
+msgstr "{0} heures"
 
 #: crm/public/frontend/assets/Icon-B0ZEo5Nt.js:2
 #: frontend/src/utils/index.js:210
@@ -16873,7 +16873,6 @@ msgstr "⚠️ Aucune donnée trouvée pour le champ parent : {0}"
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr "⚠️ Aucune ligne trouvée pour idx : {0} dans le champ parent : {1}"
 
-
 #: frontend/src/components/Settings/EmailTemplate/EmailTemplates.vue:11
 msgid "Add, edit, and manage email templates for various CRM communications"
 msgstr "Ajouter, modifier et gérer les modèles d'e-mail pour diverses communications CRM"
@@ -17193,3 +17192,2695 @@ msgstr "Ne démarrer que lorsque les champs de l'enregistrement correspondent à
 #, python-brace-format
 msgid "Added to the primary contact, {0}, as their mobile number."
 msgstr "Ajouté au contact principal, {0}, comme numéro mobile."
+
+#: frontend/sharedWords.js:120
+msgid "1 file uploaded"
+msgstr ""
+
+#: frontend/src/components/Explore/ExploreDialog.vue:208
+msgid "1 page"
+msgstr ""
+
+#: frontend/sharedWords.js:105
+msgid "1 row"
+msgstr ""
+
+#: frontend/sharedWords.js:116
+msgid "All private"
+msgstr "Tous privés"
+
+#: frontend/sharedWords.js:117
+msgid "All public"
+msgstr "Tous publics"
+
+#: frontend/sharedWords.js:101
+msgctxt "A filter row"
+msgid "And"
+msgstr "Et"
+
+#: frontend/sharedWords.js:285
+msgid "Attach a file"
+msgstr ""
+
+#: frontend/sharedWords.js:285
+msgid "Attach an image"
+msgstr "Joindre une image"
+
+#: frontend/sharedWords.js:281
+msgid "Attach file"
+msgstr ""
+
+#: frontend/sharedWords.js:363
+msgid "Attach files"
+msgstr ""
+
+#: frontend/sharedWords.js:281
+msgid "Attach image"
+msgstr ""
+
+#: frontend/sharedWords.js:91
+msgctxt "Filter operator"
+msgid "Between"
+msgstr "Entre"
+
+#: frontend/sharedWords.js:511
+msgid "Calendar dates"
+msgstr ""
+
+#: frontend/src/components/EmailEditor.vue:76
+#: frontend/src/components/EmailEditor.vue:103
+msgid "Cc"
+msgstr ""
+
+#: frontend/sharedWords.js:320
+msgid "Child table metadata unavailable — picker disabled."
+msgstr "Métadonnées de la table enfant indisponibles : sélecteur désactivé."
+
+#: frontend/sharedWords.js:340
+msgid "Clear All"
+msgstr ""
+
+#: frontend/src/components/Contacts/ContactValueField.vue:171
+msgid "Copy email"
+msgstr ""
+
+#: frontend/sharedWords.js:441
+msgid "Could not access the camera. Check permissions and try again."
+msgstr "Impossible d'accéder à la caméra. Vérifiez les autorisations et réessayez."
+
+#: frontend/src/utils/translatableLabels.js:99
+#, python-brace-format
+msgid "Country: {0}"
+msgstr "Pays : {0}"
+
+#: frontend/src/utils/translatableLabels.js:48
+msgid "Create Note"
+msgstr "Créer une remarque"
+
+#: frontend/sharedWords.js:97
+msgctxt "A filter field"
+msgid "Created By"
+msgstr "Créé par"
+
+#: frontend/sharedWords.js:369
+msgid "Crop"
+msgstr ""
+
+#: frontend/sharedWords.js:383
+msgid "Crop image"
+msgstr ""
+
+#: frontend/sharedWords.js:333
+msgid "Edit linked record"
+msgstr "Modifier la fiche liée"
+
+#: frontend/sharedWords.js:390
+msgid "Embed a link"
+msgstr "Intégrer un lien"
+
+#: frontend/sharedWords.js:84
+msgctxt "Filter operator"
+msgid "Equals"
+msgstr "Égal à"
+
+#: frontend/sharedWords.js:463
+msgid "Failed to load file"
+msgstr "Échec du chargement du fichier"
+
+#: frontend/sharedWords.js:445
+msgid "File size exceeds the maximum allowed limit."
+msgstr "La taille du fichier dépasse la limite autorisée."
+
+#: frontend/sharedWords.js:119
+msgctxt "Proportions of a cropped image"
+msgid "Free"
+msgstr "Libre"
+
+#: frontend/sharedWords.js:93
+msgctxt "Filter operator"
+msgid "Greater than"
+msgstr "Plus grand que"
+
+#: frontend/sharedWords.js:95
+msgctxt "Filter operator"
+msgid "Greater than or equal to"
+msgstr "Plus grand ou égal à"
+
+#: frontend/sharedWords.js:130
+#, python-brace-format
+msgid "Hide {0}"
+msgstr ""
+
+#: frontend/sharedWords.js:88
+msgctxt "Filter operator"
+msgid "In"
+msgstr "Parmi"
+
+#: frontend/sharedWords.js:90
+msgctxt "Filter operator"
+msgid "Is"
+msgstr "Est"
+
+#: frontend/sharedWords.js:98
+msgctxt "A filter field"
+msgid "Last Updated On"
+msgstr "Modifié le"
+
+#: frontend/sharedWords.js:94
+msgctxt "Filter operator"
+msgid "Less than"
+msgstr "Plus petit que"
+
+#: frontend/sharedWords.js:96
+msgctxt "Filter operator"
+msgid "Less than or equal to"
+msgstr "Plus petit ou égal à"
+
+#: frontend/sharedWords.js:531
+msgid "Loading chart"
+msgstr ""
+
+#: frontend/sharedWords.js:404
+msgid "Make all private"
+msgstr "Rendre tout privé"
+
+#: frontend/sharedWords.js:405
+msgid "Make all public"
+msgstr "Rendre tout public"
+
+#: frontend/src/components/Mobile/PhoneNavigation.vue:9
+msgid "Menu"
+msgstr ""
+
+#: frontend/sharedWords.js:118
+msgid "Mixed"
+msgstr ""
+
+#: frontend/src/components/Mobile/PhoneNavigation.vue:5
+msgid "Navigation"
+msgstr ""
+
+#: frontend/sharedWords.js:361
+msgid "No attachments yet."
+msgstr "Aucune pièce jointe pour le moment."
+
+#: frontend/sharedWords.js:438
+msgid "No camera is available on this device."
+msgstr "Aucune caméra n'est disponible sur cet appareil."
+
+#: frontend/sharedWords.js:328
+msgid "No columns to display"
+msgstr "Aucune colonne à afficher"
+
+#: frontend/sharedWords.js:131
+msgid "No data"
+msgstr ""
+
+#: frontend/sharedWords.js:303
+msgid "No image"
+msgstr ""
+
+#: frontend/sharedWords.js:255
+msgid "No records"
+msgstr ""
+
+#: frontend/sharedWords.js:469
+msgid "No results"
+msgstr ""
+
+#: frontend/sharedWords.js:327
+msgid "No rows"
+msgstr ""
+
+#: frontend/sharedWords.js:519
+msgid "No series match"
+msgstr "Aucune série ne correspond"
+
+#: frontend/sharedWords.js:103
+msgctxt "A filter value"
+msgid "Not Set"
+msgstr "Non renseigné"
+
+#: frontend/sharedWords.js:85
+msgctxt "Filter operator"
+msgid "Not equals"
+msgstr "Différent de"
+
+#: frontend/sharedWords.js:89
+msgctxt "Filter operator"
+msgid "Not in"
+msgstr "Hors de"
+
+#: frontend/sharedWords.js:87
+msgctxt "Filter operator"
+msgid "Not like"
+msgstr "Ne contient pas"
+
+#: frontend/sharedWords.js:502
+msgid "Now"
+msgstr ""
+
+#: frontend/sharedWords.js:126
+msgid "Only one file allowed."
+msgstr "Un seul fichier est autorisé."
+
+#: frontend/sharedWords.js:127
+#, python-brace-format
+msgid "Only {0} files allowed."
+msgstr "Seulement {0} fichiers sont autorisés."
+
+#: frontend/sharedWords.js:374
+msgid "Optimization on"
+msgstr "Optimisation activée"
+
+#: frontend/sharedWords.js:374
+msgid "Optimize image"
+msgstr "Optimiser l'image"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:193
+#, python-brace-format
+msgid "Page · {0}"
+msgstr ""
+
+#: frontend/sharedWords.js:366
+msgid "Privacy"
+msgstr ""
+
+#: frontend/sharedWords.js:230
+msgid "Remove sort"
+msgstr "Supprimer le tri"
+
+#: frontend/sharedWords.js:277
+msgid "Replace"
+msgstr ""
+
+#: frontend/sharedWords.js:408
+msgid "Rotate left"
+msgstr "Pivoter à gauche"
+
+#: frontend/sharedWords.js:409
+msgid "Rotate right"
+msgstr "Pivoter à droite"
+
+#: frontend/sharedWords.js:109
+msgid "Row"
+msgstr ""
+
+#: frontend/sharedWords.js:518
+msgid "Search series"
+msgstr "Rechercher une série"
+
+#: frontend/sharedWords.js:476
+msgid "Select All"
+msgstr ""
+
+#: frontend/sharedWords.js:501
+msgid "Select date & time"
+msgstr ""
+
+#: frontend/sharedWords.js:147
+msgid "Select field"
+msgstr ""
+
+#: frontend/sharedWords.js:514
+msgid "Select month"
+msgstr ""
+
+#: frontend/sharedWords.js:510
+msgid "Select month and year"
+msgstr ""
+
+#: frontend/sharedWords.js:468
+msgid "Select option"
+msgstr ""
+
+#: frontend/sharedWords.js:163
+msgid "Select options"
+msgstr ""
+
+#: frontend/sharedWords.js:496
+msgid "Select range"
+msgstr ""
+
+#: frontend/sharedWords.js:325
+#, python-brace-format
+msgid "Select row {0}"
+msgstr ""
+
+#: frontend/sharedWords.js:487
+msgid "Select time"
+msgstr ""
+
+#: frontend/sharedWords.js:513
+msgid "Select year"
+msgstr ""
+
+#: frontend/sharedWords.js:355
+msgid "Selected"
+msgstr ""
+
+#: frontend/sharedWords.js:293
+msgid "Set location"
+msgstr "Définir l'emplacement"
+
+#: frontend/sharedWords.js:490
+msgid "Shortcuts"
+msgstr ""
+
+#: frontend/sharedWords.js:129
+#, python-brace-format
+msgid "Show {0}"
+msgstr ""
+
+#: frontend/sharedWords.js:522
+#, python-brace-format
+msgid "Show {0} more series"
+msgstr "Afficher {0} autres séries"
+
+#: frontend/sharedWords.js:434
+msgid "Switch camera"
+msgstr "Changer de caméra"
+
+#: frontend/sharedWords.js:391
+msgid "Take a photo"
+msgstr ""
+
+#: frontend/sharedWords.js:92
+msgctxt "Filter operator"
+msgid "Timespan"
+msgstr "Période"
+
+#: frontend/sharedWords.js:415
+msgid "Toggle"
+msgstr "Afficher ou réduire"
+
+#: frontend/src/composables/appMenu.js:143
+msgid "Unread updates"
+msgstr "Mises à jour non lues"
+
+#: frontend/sharedWords.js:453
+msgid "Upload failed"
+msgstr ""
+
+#: frontend/sharedWords.js:124
+#, python-brace-format
+msgid "Upload failed ({0})"
+msgstr "Échec du téléversement ({0})"
+
+#: frontend/sharedWords.js:389
+msgid "Upload from device"
+msgstr ""
+
+#: frontend/sharedWords.js:115
+#, python-brace-format
+msgid "Upload {0} files"
+msgstr ""
+
+#: frontend/sharedWords.js:112
+msgid "Uploading files"
+msgstr "Téléversement des fichiers"
+
+#: frontend/sharedWords.js:123
+#, python-brace-format
+msgid "Uploading {0} of {1}"
+msgstr "Téléversement de {0} sur {1}"
+
+#: frontend/sharedWords.js:437
+msgid "Use photo"
+msgstr "Utiliser la photo"
+
+#: frontend/sharedWords.js:367
+msgid "Web link"
+msgstr "Lien web"
+
+#: frontend/sharedWords.js:100
+msgctxt "A filter row"
+msgid "Where"
+msgstr "Où"
+
+#: frontend/sharedWords.js:125
+msgid "network error"
+msgstr "erreur réseau"
+
+#: frontend/src/components/ListViews/GenericListFooter.vue:22
+msgctxt "count of a list"
+msgid "of"
+msgstr "sur"
+
+#: frontend/sharedWords.js:381
+msgid "or drop files to upload"
+msgstr "ou déposez les fichiers pour les téléverser"
+
+#: frontend/sharedWords.js:121
+#, python-brace-format
+msgid "{0} files uploaded"
+msgstr ""
+
+#: frontend/sharedWords.js:211
+#, python-brace-format
+msgid "{0} more"
+msgstr ""
+
+#: frontend/src/components/Explore/ExploreDialog.vue:208
+#, python-brace-format
+msgid "{0} pages"
+msgstr ""
+
+#: frontend/sharedWords.js:122
+#, python-brace-format
+msgid "{0} uploaded, {1} failed"
+msgstr "{0} téléversés, {1} en échec"
+
+#: frontend/src/utils/translatableLabels.js:48
+msgid "…"
+msgstr ""
+
+#: crm/page_scripts/context.py:32
+#, python-brace-format
+msgid "'{0}' has no record page in CRM."
+msgstr "« {0} » n'a pas de page de fiche dans le CRM."
+
+#: crm/page_scripts/methods.py:36
+#, python-brace-format
+msgid "'{0}' is not a method path such as app.module.method"
+msgstr "« {0} » n'est pas un chemin de méthode, comme app.module.method"
+
+#: crm/page_scripts/methods.py:43
+#, python-brace-format
+msgid "'{0}' is not a whitelisted method"
+msgstr "« {0} » n'est pas une méthode autorisée"
+
+#: crm/page_scripts/methods.py:82
+#, python-brace-format
+msgid "'{0}' takes {1}."
+msgstr "« {0} » attend {1}."
+
+#: frontend/src/components/ListViews/cells/TagsCell.vue:15
+#, python-brace-format
+msgid "+{0} more"
+msgstr "+{0} de plus"
+
+#: frontend/src/components/GenericRecord/AttachmentsTab.vue:14
+msgid "1 attachment"
+msgstr "1 pièce jointe"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:169
+#, python-brace-format
+msgid "1 result for “{0}”"
+msgstr "1 résultat pour « {0} »"
+
+#: frontend/src/utils/slaClock.js:129
+msgid "<1m"
+msgstr "<1 min"
+
+#: frontend/src/utils/statusSource.js:27
+msgid "A call from CRM"
+msgstr "Un appel depuis le CRM"
+
+#: crm/api/list_query.py:353
+msgid "A child table filter cannot be combined with a name filter"
+msgstr "Un filtre de table enfant ne peut pas être combiné avec un filtre de nom"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:20
+msgid "A field only one of you changed keeps that change. Pick a value where you both changed a field."
+msgstr "Un champ modifié par un seul d'entre vous garde sa modification. Choisissez une valeur pour les champs que vous avez modifiés tous les deux."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:13
+msgid "A new row for everyone"
+msgstr "Une nouvelle ligne pour tout le monde"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:14
+msgid "A new row for you"
+msgstr "Une nouvelle ligne pour vous"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:6
+msgid "A phone row shows the title, the next two columns on one line, and the status. Drag to change what shows."
+msgstr "Une ligne sur téléphone affiche le titre, les deux colonnes suivantes sur une même ligne, et le statut. Faites glisser pour modifier ce qui s'affiche."
+
+#: frontend/src/components/CustomizeSidebar/rows.js:195
+#, python-brace-format
+msgid "A section called {0} is already in the sidebar."
+msgstr "Une section nommée {0} figure déjà dans le menu de gauche."
+
+#: frontend/src/components/CustomizeSidebar/rows.js:110
+msgid "A section stays in the main list."
+msgstr "Une section reste dans la liste principale."
+
+#: crm/fcrm/sidebar.py:162
+#, python-brace-format
+msgid "A sidebar layer holds at most {0} rows. Remove some rows, then save again."
+msgstr "Un niveau du menu de gauche contient au maximum {0} lignes. Supprimez-en quelques-unes, puis enregistrez à nouveau."
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:48
+msgid "Access"
+msgstr "Accès"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:45
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:53
+msgid "Add a column"
+msgstr "Ajouter une colonne"
+
+#: frontend/src/components/GenericRecord/ComposerPill.vue:41
+#: frontend/src/components/GenericRecord/ComposerPill.vue:42
+#: frontend/src/components/GenericRecord/RecordComposer.vue:33
+#: frontend/src/components/GenericRecord/RecordComposer.vue:34
+msgid "Add a comment"
+msgstr "Ajouter un commentaire"
+
+#: frontend/src/components/GenericRecord/ComposerPill.vue:22
+msgid "Add a comment..."
+msgstr "Ajouter un commentaire..."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:94
+msgid "Add a DocType"
+msgstr "Ajouter un type de document"
+
+#: frontend/src/components/ListViews/phone/PhoneFilterSheet.vue:49
+#: frontend/src/components/ListViews/phone/PhoneFilterSheet.vue:57
+msgid "Add a filter"
+msgstr "Ajouter un filtre"
+
+#: frontend/src/components/Activities/Activities.vue:1144
+msgid "Add a note to keep track of what you learn."
+msgstr "Ajoutez une remarque pour garder une trace de ce que vous apprenez."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:95
+msgid "Add a saved view"
+msgstr "Ajouter une vue enregistrée"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:96
+msgid "Add a section"
+msgstr "Ajouter une section"
+
+#: frontend/src/components/Activities/Activities.vue:1149
+msgid "Add a task to plan the next step."
+msgstr "Ajoutez une tâche pour planifier la suite."
+
+#: frontend/src/components/Contacts/ContactValueField.vue:158
+msgid "Add email"
+msgstr "Ajouter un e-mail"
+
+#: frontend/src/components/GenericRecord/LinkExistingDialog.vue:3
+#: frontend/src/components/GenericRecord/LinkedListActions.vue:31
+#: frontend/src/components/GenericRecord/LinkedListActions.vue:100
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:29
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:184
+#, python-brace-format
+msgid "Add existing {0}"
+msgstr "Ajouter un {0} existant"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:158
+msgid "Add mobile no"
+msgstr "Ajouter un numéro de mobile"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:11
+msgid "Add people"
+msgstr "Ajouter des personnes"
+
+#: frontend/src/components/GenericRecord/people/ShareAddField.vue:9
+msgid "Add people by name or email"
+msgstr "Ajouter des personnes par nom ou e-mail"
+
+#: frontend/src/components/GenericRecord/people/AssigneePicker.vue:22
+#: frontend/src/components/GenericRecord/people/RecordPeople.vue:24
+msgid "Add people…"
+msgstr "Ajouter des personnes…"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:75
+msgid "Add row"
+msgstr "Ajouter une ligne"
+
+#: frontend/src/pages/Home.vue:19
+msgid "Add widget"
+msgstr "Ajouter un widget"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:46
+msgid "Add your own views or public ones. The row opens the view with its own filters, columns and sort."
+msgstr "Ajoutez vos propres vues ou des vues publiques. La ligne ouvre la vue avec ses propres filtres, colonnes et tri."
+
+#: frontend/src/components/GenericRecord/LinkedListActions.vue:14
+#: frontend/src/components/GenericRecord/LinkedListActions.vue:18
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:8
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:12
+#, python-brace-format
+msgid "Add {0}"
+msgstr "Ajouter {0}"
+
+#: frontend/src/components/CustomizeSidebar/EditorOutline.vue:113
+msgid "Added"
+msgstr "Ajouté"
+
+#: frontend/src/components/CustomizeSidebar/display.js:27
+msgid "Added by you"
+msgstr "Ajouté par vous"
+
+#: frontend/src/components/CustomizeSidebar/display.js:26
+#: frontend/src/components/CustomizeSidebar/display.js:31
+msgid "Added for everyone"
+msgstr "Ajouté pour tout le monde"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:164
+msgid "All emails"
+msgstr "Tous les e-mails"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:164
+msgid "All mobile numbers"
+msgstr "Tous les numéros de mobile"
+
+#: frontend/src/components/Explore/ExploreHome.vue:42
+msgid "All setup guides"
+msgstr "Tous les guides de configuration"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:49
+#: frontend/src/components/GenericRecord/RecordStatus.vue:159
+#: frontend/src/components/GenericRecord/RecordStatus.vue:214
+msgid "Amend"
+msgstr "Nouvelle version"
+
+#: frontend/src/components/Mobile/PhoneMenuSheet.vue:48
+msgid "Apps"
+msgstr "Applications"
+
+#: frontend/src/components/ListViews/phone/PhoneSortSheet.vue:46
+msgid "Ascending"
+msgstr "Croissant"
+
+#: frontend/src/components/CommandPalette/CommandPaletteBody.vue:102
+#, python-brace-format
+msgid "Ask Flow about \"{0}\""
+msgstr "Demander à Flow à propos de « {0} »"
+
+#: frontend/src/composables/recordPeople.js:218
+msgid "Assign to me"
+msgstr "M'attribuer"
+
+#: frontend/src/components/GenericRecord/people/AssigneePicker.vue:10
+#: frontend/src/components/GenericRecord/people/AssigneePicker.vue:78
+msgid "Assign to…"
+msgstr "Attribuer à…"
+
+#: frontend/src/utils/translatableLabels.js:60
+#, python-brace-format
+msgid "Assigned to {0}"
+msgstr "Attribué à {0}"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:111
+msgid "Back to the default sidebar. Save to drop this layer's changes."
+msgstr "Revenir au menu de gauche par défaut. Enregistrez pour abandonner les modifications de ce niveau."
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:114
+msgid "Back to the sidebar everyone sees. Save to drop this layer's changes."
+msgstr "Revenir au menu de gauche que tout le monde voit. Enregistrez pour abandonner les modifications de ce niveau."
+
+#: frontend/src/components/EmailEditor.vue:86
+#: frontend/src/components/EmailEditor.vue:125
+msgid "Bcc"
+msgstr "Cci"
+
+#: crm/fcrm/sidebar.py:178
+msgid "Built-in Page"
+msgstr "Page intégrée"
+
+#: frontend/src/components/CustomizeSidebar/display.js:29
+msgid "Built-in page"
+msgstr "Page intégrée"
+
+#: frontend/src/components/ListViews/GenericBulkBar.vue:7
+msgid "Bulk actions"
+msgstr "Actions groupées"
+
+#: frontend/src/components/ListViews/phone/PhoneListControls.vue:127
+msgid "By field"
+msgstr "Par champ"
+
+#: frontend/src/components/ListViews/phone/PhoneListControls.vue:127
+#, python-brace-format
+msgid "By {0}"
+msgstr "Par {0}"
+
+#. Option for the 'Communication Status Source' (Select) field in DocType 'CRM
+#. Deal'
+#. Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:253
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:330
+#: frontend/src/components/Contacts/ContactValueField.vue:178
+#: frontend/src/composables/fieldActions.js:27
+#: frontend/src/utils/recordPagePhone.js:104
+msgid "Call"
+msgstr "Appel"
+
+#: crm/api/connections.py:161
+#, python-brace-format
+msgid "Call from {0} to {1}"
+msgstr "Appel de {0} vers {1}"
+
+#: frontend/src/composables/fieldActions.js:29
+msgid "Calling is not set up"
+msgstr "Les appels ne sont pas configurés"
+
+#: frontend/src/components/Activities/Activities.vue:1139
+msgid "Calls you make or log for this record show up here."
+msgstr "Les appels que vous passez ou consignez pour cette fiche apparaissent ici."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:61
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:81
+msgid "Can collapse"
+msgstr "Peut être réduit"
+
+#: frontend/src/utils/recordPeople.js:9
+msgid "Can edit"
+msgstr "Peut modifier"
+
+#: frontend/src/components/GenericRecord/people/SharePersonRow.vue:12
+msgid "Can share"
+msgstr "Peut partager"
+
+#: frontend/src/components/GenericRecord/people/SharePersonRow.vue:68
+msgid "Can share with others"
+msgstr "Peut partager avec d'autres personnes"
+
+#: frontend/src/utils/recordPeople.js:8
+msgid "Can submit"
+msgstr "Peut valider"
+
+#: frontend/src/utils/recordPeople.js:10
+msgid "Can view"
+msgstr "Peut consulter"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:234
+msgid "Cancel document"
+msgstr "Annuler le document"
+
+#: frontend/src/components/ListBulkActions.vue:189
+#, python-brace-format
+msgid "Cancel {0} submitted document(s)?"
+msgstr "Annuler {0} document(s) validé(s) ?"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:234
+#, python-brace-format
+msgid "Cancel {0}?"
+msgstr "Annuler {0} ?"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:235
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: frontend/src/components/ListBulkActions.vue:226
+#, python-brace-format
+msgid "Cancelled {0} document(s)"
+msgstr "{0} document(s) annulé(s)"
+
+#: crm/api/record.py:337
+#, python-brace-format
+msgid "Cannot edit these fields of {0}: {1}"
+msgstr "Impossible de modifier ces champs de {0} : {1}"
+
+#: frontend/src/components/Explore/ExploreStatus.vue:16
+msgid "Can’t reach the docs"
+msgstr "Impossible d'accéder à la documentation"
+
+#: frontend/src/utils/recordPeople.js:15
+msgid "Change and save"
+msgstr "Modifier et enregistrer"
+
+#: frontend/src/components/GenericRecord/RecordSummary.vue:36
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:17
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:85
+msgid "Change image"
+msgstr "Modifier l'image"
+
+#: frontend/src/pages/GenericList.vue:148
+msgid "Change or clear the filters to see more."
+msgstr "Modifiez ou effacez les filtres pour voir plus de résultats."
+
+#: frontend/src/components/Settings/Users.vue:190
+msgid "Change role"
+msgstr "Changer le rôle"
+
+#: frontend/src/composables/slaStatus.js:48
+msgid "Change SLA status"
+msgstr "Modifier le statut du SLA"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:188
+msgid "Changes apply to everyone on this site"
+msgstr "Les modifications s'appliquent à tout le monde sur ce site"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:192
+msgid "Changes apply to you only"
+msgstr "Les modifications ne s'appliquent qu'à vous"
+
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:129
+msgid "Changes, emails and comments on this record show up here."
+msgstr "Les modifications, e-mails et commentaires de cette fiche apparaissent ici."
+
+#: frontend/src/components/Activities/Activities.vue:1176
+msgid "Changes, emails, comments and calls on this record show up here."
+msgstr "Les modifications, e-mails, commentaires et appels de cette fiche apparaissent ici."
+
+#: crm/api/__init__.py:86
+#, python-brace-format
+msgid "Check at most {0} addresses at a time"
+msgstr "Vérifier au maximum {0} adresses à la fois"
+
+#: frontend/src/components/ListViews/phone/PhoneGenericList.vue:97
+#: frontend/src/pages/GenericList.vue:152
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: frontend/src/components/ListViews/GenericBulkBar.vue:12
+#: frontend/src/components/ListViews/GenericBulkBar.vue:75
+#: frontend/src/components/ListViews/GenericBulkBar.vue:81
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+#: frontend/src/components/CommandPalette/CommandPaletteBody.vue:28
+msgid "Close search"
+msgstr "Fermer la recherche"
+
+#: frontend/src/components/Settings/SettingsPhone.vue:18
+msgid "Close settings"
+msgstr "Fermer les réglages"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:258
+msgid "Closing drops the edits you made. Nothing you changed is saved."
+msgstr "En fermant, vous abandonnez les modifications effectuées. Rien de ce que vous avez modifié n'est enregistré."
+
+#: frontend/src/components/Resizer.vue:32
+msgid "Collapse panel"
+msgstr "Réduire le panneau"
+
+#: frontend/src/components/ListViews/GenericListControls.vue:110
+msgid "Columns by"
+msgstr "Colonnes par"
+
+#: frontend/src/components/Activities/Activities.vue:1134
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:140
+msgid "Comment to discuss this record with your team."
+msgstr "Commentez pour discuter de cette fiche avec votre équipe."
+
+#. Label of the communication_status_set_by (Link) field in DocType 'CRM Deal'
+#. Label of the communication_status_set_by (Link) field in DocType 'CRM Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:260
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:337
+msgid "Communication Status Set By"
+msgstr "Statut de communication défini par"
+
+#. Label of the communication_status_set_on (Datetime) field in DocType 'CRM
+#. Deal'
+#. Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:269
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:346
+msgid "Communication Status Set On"
+msgstr "Statut de communication défini le"
+
+#. Label of the communication_status_source (Select) field in DocType 'CRM
+#. Deal'
+#. Lead'
+#: crm/fcrm/doctype/crm_deal/crm_deal.json:251
+#: crm/fcrm/doctype/crm_lead/crm_lead.json:328
+msgid "Communication Status Source"
+msgstr "Source du statut de communication"
+
+#: frontend/src/components/Settings/ERPNextSettings.vue:208
+msgid "Company"
+msgstr "Société"
+
+#: frontend/src/components/GenericRecord/connections/ConnectionsSection.vue:15
+msgid "Connections"
+msgstr "Connexions"
+
+#: frontend/src/utils/fieldTransforms.js:197
+#, python-brace-format
+msgid "Contacts at {0}"
+msgstr "Contacts chez {0}"
+
+#: frontend/src/utils/translatableLabels.js:61
+#, python-brace-format
+msgid "converted the {0} to this {1}"
+msgstr "a converti : {0} → {1}"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:171
+msgid "Copy mobile no"
+msgstr "Copier le numéro de mobile"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:680
+msgid "Copy record ID"
+msgstr "Copier l'identifiant de la fiche"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:675
+msgid "Copy record URL"
+msgstr "Copier l'adresse de la fiche"
+
+#: frontend/src/data/linkedList.js:130
+#, python-brace-format
+msgid "Could not add {0}"
+msgstr "Impossible d'ajouter {0}"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:258
+msgid "Could not amend this record"
+msgstr "Impossible de créer une nouvelle version de cette fiche"
+
+#: frontend/src/pages/GenericList.vue:397
+msgid "Could not count the records"
+msgstr "Impossible de compter les fiches"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:801
+msgid "Could not delete this record"
+msgstr "Impossible de supprimer cette fiche"
+
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py:258
+#, python-brace-format
+msgid "Could not get the companies from {0}. Check the Error Log."
+msgstr "Impossible de récupérer les sociétés depuis {0}. Consultez le journal des erreurs."
+
+#: frontend/src/composables/genericListView.js:175
+msgid "Could not load the list"
+msgstr "Impossible de charger la liste"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:104
+msgid "Could not load the saved record"
+msgstr "Impossible de charger la fiche enregistrée"
+
+#: frontend/src/components/Contacts/ContactCard.vue:69
+#: frontend/src/pages/GenericList.vue:53
+#, python-brace-format
+msgid "Could not load {0}"
+msgstr "Impossible de charger {0}"
+
+#: crm/fcrm/doctype/crm_exotel_settings/crm_exotel_settings.py:59
+msgid "Could not reach Exotel. Try again."
+msgstr "Impossible de joindre Exotel. Réessayez."
+
+#: crm/lead_syncing/doctype/lead_sync_source/facebook.py:39
+#, python-brace-format
+msgid "Could not reach Facebook ({0}). Try again."
+msgstr "Impossible de joindre Facebook ({0}). Réessayez."
+
+#: frontend/src/components/GenericRecord/LinkedListPanel.vue:167
+#, python-brace-format
+msgid "Could not remove {0}"
+msgstr "Impossible de retirer {0}"
+
+#: frontend/src/doctypes/crm_organization/record.js:88
+#, python-brace-format
+msgid "Could not rename {0}"
+msgstr "Impossible de renommer {0}"
+
+#: frontend/src/pageScripts/items.js:167
+#, python-brace-format
+msgid "Could not run {0}"
+msgstr "Impossible d'exécuter {0}"
+
+#: frontend/src/composables/recordPeople.js:35
+msgid "Could not save the change"
+msgstr "Impossible d'enregistrer la modification"
+
+#: frontend/src/components/ListViews/GenericListControls.vue:157
+msgid "Could not save the quick filters"
+msgstr "Impossible d'enregistrer les filtres rapides"
+
+#: frontend/src/components/ListViews/GenericViewSaveBar.vue:91
+#: frontend/src/composables/genericListView.js:361
+msgid "Could not save the view"
+msgstr "Impossible d'enregistrer la vue"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:251
+#, python-brace-format
+msgid "Could not save {0}"
+msgstr "Impossible d'enregistrer {0}"
+
+#: frontend/src/composables/recordPeople.js:85
+msgid "Could not share with everyone"
+msgstr "Impossible de partager avec tout le monde"
+
+#: frontend/src/components/GenericRecord/phone/QuickActionsPhone.vue:104
+msgid "Could not upload the file"
+msgstr "Impossible de téléverser le fichier"
+
+#: frontend/src/components/Explore/ExploreReleases.vue:18
+msgid "Couldn’t load the release notes."
+msgstr "Impossible de charger les notes de version."
+
+#: frontend/src/components/Explore/ExploreArticle.vue:159
+msgid "Couldn’t load this page."
+msgstr "Impossible de charger cette page."
+
+#: frontend/src/components/GenericRecord/connections/ConnectionRow.vue:59
+#: frontend/src/components/ListViews/GenericListFooter.vue:22
+msgid "Count all"
+msgstr "Tout compter"
+
+#: frontend/src/composables/slaStatus.js:27
+#, python-brace-format
+msgid "Created {0}"
+msgstr "Créé {0}"
+
+#: frontend/src/components/GenericRecord/timeline/RecordEventRow.vue:8
+#, python-brace-format
+msgid "created {0}"
+msgstr "a créé {0}"
+
+#: frontend/src/components/Explore/ExploreUpdateNote.vue:4
+#, python-brace-format
+msgid "CRM {0} is available"
+msgstr "Le CRM {0} est disponible"
+
+#: crm/api/list_hooks.py:44
+#, python-brace-format
+msgid "Custom get_list method for {0} must return a QueryBuilder object or None, got {1}"
+msgstr "La méthode get_list personnalisée pour {0} doit renvoyer un objet QueryBuilder ou None, reçu {1}"
+
+#: frontend/src/utils/statusSource.js:28
+msgid "Customer"
+msgstr "Client"
+
+#: frontend/src/composables/slaStatus.js:24
+#, python-brace-format
+msgid "Customer emailed {0}"
+msgstr "Le client a écrit par e-mail {0}"
+
+#: frontend/src/composables/slaStatus.js:25
+#, python-brace-format
+msgid "Customer messaged on WhatsApp {0}"
+msgstr "Le client a écrit sur WhatsApp {0}"
+
+#: crm/api/additional_activities.py:253
+#, python-brace-format
+msgid "Customer waiting for a reply, due by {0}"
+msgstr "Le client attend une réponse, échéance {0}"
+
+#: frontend/src/composables/slaStatus.js:26
+#, python-brace-format
+msgid "Customer wrote {0}"
+msgstr "Le client a écrit {0}"
+
+#: frontend/src/components/ListViews/GenericListControls.vue:174
+msgid "Customize Quick Filter"
+msgstr "Personnaliser le filtre rapide"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:10
+#: frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue:183
+msgid "Customize sidebar"
+msgstr "Personnaliser le menu de gauche"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:64
+msgid "Default icon"
+msgstr "Icône par défaut"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:205
+#, python-brace-format
+msgid "Default: {0}"
+msgstr "Par défaut : {0}"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:100
+#, python-brace-format
+msgid "Delete {0}"
+msgstr "Supprimer {0}"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:243
+#, python-brace-format
+msgid "Delete {0}?"
+msgstr "Supprimer {0} ?"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:115
+msgid "Deleting it moves its row to the main list."
+msgstr "En la supprimant, sa ligne passe dans la liste principale."
+
+#: frontend/src/utils/translatableLabels.js:55
+#, python-brace-format
+msgid "Deleting it moves its {0} rows to the main list."
+msgstr "En la supprimant, ses {0} lignes passent dans la liste principale."
+
+#: frontend/src/components/ListViews/phone/PhoneSortSheet.vue:45
+msgid "Descending"
+msgstr "Décroissant"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:96
+msgid "Desktop only"
+msgstr "Ordinateur uniquement"
+
+#: crm/page_scripts/context.py:34
+#, python-brace-format
+msgid "Did you mean {0}?"
+msgstr "Vouliez-vous dire {0} ?"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:259
+msgid "Discard and close"
+msgstr "Abandonner et fermer"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:270
+msgid "Discard and reload"
+msgstr "Abandonner et recharger"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:128
+msgid "Discard changes"
+msgstr "Abandonner les modifications"
+
+#: frontend/src/composables/recordSave.js:51
+msgid "Discard unsaved changes?"
+msgstr "Abandonner les modifications non enregistrées ?"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:277
+msgid "Discard your changes?"
+msgstr "Abandonner vos modifications ?"
+
+#: frontend/src/components/GenericRecord/RecordComposer.vue:86
+#: frontend/src/components/GenericRecord/RecordComposer.vue:87
+msgid "Dock"
+msgstr "Ancrer"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:24
+msgid "Docs"
+msgstr "Documentation"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:185
+#, python-brace-format
+msgid "DocType · {0}"
+msgstr "Type de document · {0}"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:243
+#, python-brace-format
+msgid "Done: {0}"
+msgstr "Terminé : {0}"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:70
+msgid "Drag a row, or press Alt + ↑ ↓, to move it"
+msgstr "Faites glisser une ligne, ou appuyez sur Alt + ↑ ↓, pour la déplacer"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:72
+msgid "Drag or Alt + ↑ ↓"
+msgstr "Glisser ou Alt + ↑ ↓"
+
+#: frontend/src/components/GenericRecord/timeline/slaBadge.js:25
+#, python-brace-format
+msgid "Due in {0}"
+msgstr "Échéance dans {0}"
+
+#: frontend/src/composables/slaStatus.js:148
+#, python-brace-format
+msgid "Due {0}"
+msgstr "Échéance {0}"
+
+#: crm/fcrm/sidebar.py:247
+msgid "Duplicate Row"
+msgstr "Dupliquer la ligne"
+
+#: frontend/src/components/Explore/ExploreReleases.vue:31
+msgid "Earlier releases"
+msgstr "Versions antérieures"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:185
+msgid "Edit email"
+msgstr "Modifier l'e-mail"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:690
+msgid "Edit layout"
+msgstr "Modifier la mise en page"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:185
+msgid "Edit mobile no"
+msgstr "Modifier le numéro de mobile"
+
+#: frontend/src/fieldKit/GridSettings.vue:56
+msgid "Edit Row Layout"
+msgstr "Modifier la mise en page de la ligne"
+
+#: frontend/src/components/Activities/Activities.vue:1129
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:135
+msgid "Emails sent to or from this record show up here."
+msgstr "Les e-mails envoyés à cette fiche ou reçus de sa part apparaissent ici."
+
+#: crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py:96
+msgid "Enter the API Secret again, because the ERPNext Site URL changed"
+msgstr "Saisissez de nouveau le secret de l'API, car l'adresse du site ERPNext a changé"
+
+#: crm/api/list_hooks.py:86
+#, python-brace-format
+msgid "Error in {0}.get_additional_list_data: {1}"
+msgstr "Erreur dans {0}.get_additional_list_data : {1}"
+
+#: crm/api/list_hooks.py:51
+#, python-brace-format
+msgid "Error in {0}.get_list: {1}"
+msgstr "Erreur dans {0}.get_list : {1}"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:221
+msgid "Every user on this site can open it"
+msgstr "Tout utilisateur de ce site peut l'ouvrir"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:183
+#: frontend/src/composables/recordPeople.js:142
+msgid "Everyone"
+msgstr "Tout le monde"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:43
+msgid "Everyone can add public views. The row opens the view with its own filters, columns and sort."
+msgstr "Tout le monde peut ajouter des vues publiques. La ligne ouvre la vue avec ses propres filtres, colonnes et tri."
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:216
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:228
+msgid "Everyone can edit"
+msgstr "Tout le monde peut modifier"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:214
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:227
+msgid "Everyone can view"
+msgstr "Tout le monde peut consulter"
+
+#: frontend/src/components/Resizer.vue:32
+msgid "Expand panel"
+msgstr "Agrandir le panneau"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:9
+#: frontend/src/components/Explore/ExploreHome.vue:3
+#: frontend/src/components/Explore/ExploreSidebarItem.vue:2
+#: frontend/src/components/Explore/ExploreSidebarItem.vue:13
+msgid "Explore CRM"
+msgstr "Découvrir le CRM"
+
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationPage.vue:12
+#: frontend/src/components/Settings/WorkflowAutomations/WorkflowAutomationPage.vue:14
+msgid "Explore Workflow Automations"
+msgstr "Découvrir les automatisations de workflow"
+
+#: frontend/src/components/ListViews/GenericExportModal.vue:26
+#, python-brace-format
+msgid "Export all {0} record(s), not only the selected"
+msgstr "Exporter les {0} fiche(s), et pas seulement la sélection"
+
+#: crm/lead_syncing/doctype/lead_sync_source/facebook.py:193
+msgid "Facebook gave no access to your pages. Check the permissions of the token."
+msgstr "Facebook n'a donné accès à aucune de vos pages. Vérifiez les autorisations du jeton."
+
+#: crm/lead_syncing/doctype/lead_sync_source/facebook.py:43
+#, python-brace-format
+msgid "Facebook refused the request: {0}"
+msgstr "Facebook a refusé la demande : {0}"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:11
+msgid "Features, guides and release notes for CRM."
+msgstr "Fonctionnalités, guides et notes de version du CRM."
+
+#: frontend/src/components/Activities/Activities.vue:1154
+#: frontend/src/components/GenericRecord/AttachmentsTab.vue:65
+msgid "Files attached to this record show up here."
+msgstr "Les fichiers joints à cette fiche apparaissent ici."
+
+#: frontend/src/components/ListViews/phone/PhoneListControls.vue:115
+#, python-brace-format
+msgid "Filter · {0}"
+msgstr "Filtre · {0}"
+
+#: crm/api/additional_activities.py:214
+#, python-brace-format
+msgid "First response after {0}, late by {1}"
+msgstr "Première réponse après {0}, en retard de {1}"
+
+#: crm/api/additional_activities.py:216
+#, python-brace-format
+msgid "First response after {0}, past the deadline"
+msgstr "Première réponse après {0}, au-delà de l'échéance"
+
+#: crm/api/additional_activities.py:218
+#, python-brace-format
+msgid "First response after {0}, within the SLA"
+msgstr "Première réponse après {0}, dans le délai du SLA"
+
+#: crm/api/additional_activities.py:273
+msgid "First response deadline passed"
+msgstr "Échéance de la première réponse dépassée"
+
+#: frontend/src/composables/slaStatus.js:66
+#, python-brace-format
+msgid "First response due {0}"
+msgstr "Première réponse attendue {0}"
+
+#: frontend/src/utils/bulkLayout.js:37
+msgid "From the list script"
+msgstr "Depuis le script de liste"
+
+#: frontend/src/components/EmailEditor.vue:29
+#, python-brace-format
+msgid "From: {0}"
+msgstr "De : {0}"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:87
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:109
+msgid "General access"
+msgstr "Accès général"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:124
+#: frontend/src/components/CustomizeSidebar/rows.js:187
+msgid "Give the section a label."
+msgstr "Donnez un libellé à la section."
+
+#: frontend/src/utils/translatableLabels.js:81
+#, python-brace-format
+msgid "Grant guest access or remove before publishing: {0}"
+msgstr "Accordez l'accès invité ou retirez avant publication : {0}"
+
+#: frontend/src/components/ListViews/GenericListControls.vue:110
+#: frontend/src/components/ListViews/phone/PhoneListControls.vue:45
+msgid "Group by"
+msgstr "Grouper par"
+
+#: frontend/src/components/CustomizeSidebar/EditorOutline.vue:110
+msgid "Hidden for everyone"
+msgstr "Masqué pour tout le monde"
+
+#: frontend/src/components/TextToolsToggle.vue:8
+#: frontend/src/components/TextToolsToggle.vue:9
+msgid "Hide text tools"
+msgstr "Masquer les outils de texte"
+
+#: frontend/src/components/Kanban/phone/PhoneKanban.vue:31
+msgid "Hover a column to open it, then let go to drop the card"
+msgstr "Survolez une colonne pour l'ouvrir, puis relâchez pour déposer la carte"
+
+#: frontend/src/components/Settings/Users.vue:22
+#: frontend/src/components/Settings/Users.vue:42
+msgid "Invite"
+msgstr "Inviter"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:30
+msgid "It does not show in your sidebar. People who can read it still see it."
+msgstr "Elle n'apparaît pas dans votre menu de gauche. Les personnes qui peuvent la lire la voient toujours."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:173
+msgid "It fills itself from saved views. You can rename it, hide it, move it or keep it closed. Nothing can be added to it."
+msgstr "Elle se remplit automatiquement à partir des vues enregistrées. Vous pouvez la renommer, la masquer, la déplacer ou la garder fermée. Rien ne peut y être ajouté."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:20
+msgid "It was deleted or made private, or you cannot read its list. It does not show in your sidebar."
+msgstr "Elle a été supprimée ou rendue privée, ou vous ne pouvez pas lire sa liste. Elle n'apparaît pas dans votre menu de gauche."
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:36
+msgid "Items"
+msgstr "Éléments"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:182
+msgid "Just me"
+msgstr "Moi seul"
+
+#: frontend/src/components/ListViews/phone/PhoneListControls.vue:45
+msgid "Kanban columns"
+msgstr "Colonnes Kanban"
+
+#: crm/api/list_query.py:205
+#, python-brace-format
+msgid "Kanban columns need a Select or Link field, not {0}"
+msgstr "Les colonnes Kanban demandent un champ de choix ou de lien, pas {0}"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:32
+msgid "Keep"
+msgstr "Conserver"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:49
+msgid "Learn"
+msgstr "Apprendre"
+
+#: frontend/src/components/Explore/ExploreHome.vue:4
+msgid "Learn what CRM can do and what changed lately."
+msgstr "Découvrez ce que le CRM peut faire et ce qui a changé récemment."
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:754
+#: frontend/src/components/GenericRecord/phone/QuickActionsPhone.vue:159
+msgid "Link copied"
+msgstr "Lien copié"
+
+#: frontend/src/components/ViewControls.vue:482
+msgid "Linked to a record"
+msgstr "Lié à une fiche"
+
+#: frontend/src/components/ViewControls.vue:481
+#, python-brace-format
+msgid "Linked to {0}"
+msgstr "Lié à {0}"
+
+#: frontend/src/components/GenericRecord/LinkedListPanel.vue:77
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:77
+#: frontend/src/components/ListViews/phone/PhoneGenericList.vue:63
+msgid "Load more"
+msgstr "Afficher plus"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:50
+#: frontend/src/components/Explore/ExploreReleases.vue:13
+#: frontend/src/components/Explore/ExploreStatus.vue:3
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:209
+msgid "Main list"
+msgstr "Liste principale"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:87
+msgid "Make primary"
+msgstr "Définir comme principal"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:15
+msgid "Merge changes"
+msgstr "Fusionner les modifications"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:55
+msgid "merged"
+msgstr "fusionné"
+
+#: frontend/src/utils/slaClock.js:123
+#, python-brace-format
+msgid "Met in {0}"
+msgstr "Respecté en {0}"
+
+#: frontend/src/components/GenericRecord/timeline/slaBadge.js:14
+#, python-brace-format
+msgid "Missed by {0}"
+msgstr "Dépassé de {0}"
+
+#: crm/page_scripts/methods.py:84
+#, python-brace-format
+msgid "Missing: {0}."
+msgstr "Manquant : {0}."
+
+#: frontend/src/components/CustomActions.vue:35
+#: frontend/src/components/ListViews/GenericBulkBar.vue:43
+msgid "More actions"
+msgstr "Autres actions"
+
+#: frontend/src/components/Contacts/ContactList.vue:80
+#, python-brace-format
+msgid "More actions for {0}"
+msgstr "Autres actions pour {0}"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:74
+msgid "More pages"
+msgstr "Autres pages"
+
+#: frontend/src/components/GenericRecord/RecordQuickActions.vue:37
+msgid "More quick actions"
+msgstr "Autres actions rapides"
+
+#: frontend/src/components/GenericRecord/LinkExistingDialog.vue:25
+msgid "Move here"
+msgstr "Déplacer ici"
+
+#: frontend/src/components/Kanban/phone/PhoneKanbanCard.vue:34
+msgid "Move to"
+msgstr "Déplacer vers"
+
+#: frontend/src/components/Kanban/phone/PhoneKanbanCard.vue:39
+msgid "Move to another column"
+msgstr "Déplacer vers une autre colonne"
+
+#: frontend/src/components/Kanban/phone/PhoneKanban.vue:95
+#, python-brace-format
+msgid "Move to {0}"
+msgstr "Déplacer vers {0}"
+
+#: crm/api/record.py:295
+msgid "Names are required"
+msgstr "Les noms sont obligatoires"
+
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:136
+msgid "New email"
+msgstr "Nouvel e-mail"
+
+#: frontend/src/components/Explore/ExploreReleases.vue:4
+msgid "New features and fixes in each release of CRM."
+msgstr "Nouveautés et corrections de chaque version du CRM."
+
+#: frontend/src/components/Explore/ExploreHome.vue:20
+msgid "New in CRM"
+msgstr "Nouveautés du CRM"
+
+#: frontend/src/components/Kanban/phone/PhoneKanban.vue:80
+#, python-brace-format
+msgid "New in {0}"
+msgstr "Nouveautés de {0}"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:92
+msgid "Next"
+msgstr "Suivant"
+
+#: frontend/src/composables/slaStatus.js:139
+msgid "Next reply"
+msgstr "Prochaine réponse"
+
+#: frontend/src/composables/slaStatus.js:65
+#, python-brace-format
+msgid "Next reply due {0}"
+msgstr "Prochaine réponse attendue {0}"
+
+#: frontend/src/components/CustomizeSidebar/EditorOutline.vue:108
+msgid "No access"
+msgstr "Pas d'accès"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:165
+#: frontend/src/components/GenericRecord/RecordStatus.vue:221
+msgid "No actions for you"
+msgstr "Aucune action pour vous"
+
+#: frontend/src/components/Activities/Activities.vue:1175
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:128
+msgid "No activity yet"
+msgstr "Aucune activité pour le moment"
+
+#: frontend/src/components/Activities/Activities.vue:1153
+#: frontend/src/components/GenericRecord/AttachmentsTab.vue:64
+msgid "No attachments yet"
+msgstr "Aucune pièce jointe pour l'instant"
+
+#: frontend/src/components/Activities/Activities.vue:1138
+msgid "No calls yet"
+msgstr "Aucun appel pour le moment"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:50
+msgid "No changes to save"
+msgstr "Aucune modification à enregistrer"
+
+#: frontend/src/components/Activities/Activities.vue:1133
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:139
+msgid "No comments yet"
+msgstr "Aucun commentaire pour le moment"
+
+#: frontend/src/components/DealContactDetails.vue:29
+msgid "No details yet"
+msgstr "Aucun détail pour le moment"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:161
+msgid "No email"
+msgstr "Aucun e-mail"
+
+#: frontend/src/components/Activities/Activities.vue:1128
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:134
+msgid "No emails yet"
+msgstr "Aucun e-mail pour le moment"
+
+#: frontend/src/pages/GenericList.vue:147
+msgid "No matching records"
+msgstr "Aucune fiche correspondante"
+
+#: crm/page_scripts/methods.py:40
+#, python-brace-format
+msgid "No method '{0}' on this site"
+msgstr "Aucune méthode « {0} » sur ce site"
+
+#: frontend/src/components/Contacts/ContactValueField.vue:161
+msgid "No mobile no"
+msgstr "Aucun numéro de mobile"
+
+#: frontend/src/components/Controls/SheetPicker.vue:104
+#: frontend/src/components/Controls/TableMultiSelectSheet.vue:49
+msgid "No options"
+msgstr "Aucune option"
+
+#: frontend/src/components/Explore/ExploreList.vue:23
+msgid "No pages found"
+msgstr "Aucune page trouvée"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:175
+msgid "No state"
+msgstr "Aucun état"
+
+#: frontend/src/components/GenericRecord/LinkedListPanel.vue:47
+#, python-brace-format
+msgid "No {0}"
+msgstr "Aucun {0}"
+
+#: frontend/src/components/GenericRecord/phone/ConnectionsPhone.vue:20
+#, python-brace-format
+msgid "No {0} linked to this record"
+msgstr "Aucun {0} lié à cette fiche"
+
+#: frontend/src/components/ListViews/phone/PhoneGenericList.vue:83
+#, python-brace-format
+msgid "No {0} match these filters"
+msgstr "Aucun {0} ne correspond à ces filtres"
+
+#: frontend/src/utils/linkedListWords.js
+msgctxt "CRM linked records"
+msgid "No {0} yet"
+msgstr "{0} : rien pour l'instant"
+
+#: frontend/src/components/GenericRecord/LinkedListTab.vue:28
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:144
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:44
+#: frontend/src/components/ListViews/phone/PhoneGenericList.vue:84
+#: frontend/src/pages/GenericList.vue:108
+#, python-brace-format
+msgid "No {0} yet"
+msgstr "Aucun {0} pour le moment"
+
+#: crm/page_scripts/checker.py:24
+msgid "Node.js is not installed on this server, so page scripts cannot be checked"
+msgstr "Node.js n'est pas installé sur ce serveur : les scripts de page ne peuvent pas être vérifiés"
+
+#: frontend/src/components/GenericRecord/people/RecordPeople.vue:13
+msgid "Not assigned"
+msgstr "Non attribué"
+
+#: frontend/src/components/DiscardSaveBar.vue:35
+msgid "Not saved"
+msgstr "Non enregistré"
+
+#: frontend/src/components/GenericRecord/people/RecordPeople.vue:27
+msgid "Not shared"
+msgstr "Non partagé"
+
+#: crm/page_scripts/methods.py:86
+#, python-brace-format
+msgid "Not taken: {0}."
+msgstr "Non accepté : {0}."
+
+#: frontend/src/components/Kanban/phone/PhoneKanban.vue:68
+#, python-brace-format
+msgid "Nothing in {0}"
+msgstr "Rien dans {0}"
+
+#: frontend/src/components/GenericRecord/connections/ConnectionRow.vue:106
+msgid "Nothing linked yet"
+msgstr "Rien de lié pour le moment"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:59
+msgid "Notify people"
+msgstr "Prévenir des personnes"
+
+#: frontend/src/components/ListViews/GenericListFooter.vue:21
+msgid "of"
+msgstr "de"
+
+#: frontend/src/components/Settings/SettingsPhone.vue:91
+#, python-brace-format
+msgid "On a computer: {0}."
+msgstr "Sur ordinateur : {0}."
+
+#: frontend/src/components/Explore/ExploreArticle.vue:17
+msgid "On this page"
+msgstr "Sur cette page"
+
+#: crm/fcrm/doctype/crm_telephony_agent/crm_telephony_agent.py:37
+msgid "Only a manager can rename a telephony agent."
+msgstr "Seul un responsable peut renommer un agent téléphonique."
+
+#: frontend/src/components/CustomizeSidebar/rows.js:173
+msgid "Only a row you added can be deleted. Hide it instead."
+msgstr "Seule une ligne que vous avez ajoutée peut être supprimée. Masquez-la plutôt."
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:217
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:226
+msgid "Only people with access"
+msgstr "Seules les personnes ayant accès"
+
+#: frontend/src/components/CustomizeSidebar/ViewPicker.vue:49
+msgid "Only you"
+msgstr "Vous seul"
+
+#: frontend/src/utils/recordPeople.js:16
+msgid "Open and read"
+msgstr "Ouvrir et lire"
+
+#: frontend/src/components/Explore/useEntryAction.js:23
+msgid "Open Assignment Rules"
+msgstr "Ouvrir les règles d'attribution"
+
+#: frontend/src/components/Explore/useEntryAction.js:15
+msgid "Open Call Logs"
+msgstr "Ouvrir les journaux d'appels"
+
+#: frontend/src/components/GenericRecord/ComposerPill.vue:76
+msgid "Open comment draft"
+msgstr "Ouvrir le brouillon de commentaire"
+
+#: frontend/src/components/Contacts/ContactList.vue:124
+msgid "Open contact"
+msgstr "Ouvrir le contact"
+
+#: frontend/src/components/Explore/useEntryAction.js:11
+msgid "Open Contacts"
+msgstr "Ouvrir les contacts"
+
+#: frontend/src/components/Explore/useEntryAction.js:16
+msgid "Open Dashboard"
+msgstr "Ouvrir le tableau de bord"
+
+#: frontend/src/components/Explore/useEntryAction.js:10
+msgid "Open Deals"
+msgstr "Ouvrir les affaires"
+
+#: frontend/src/components/GenericRecord/ComposerPill.vue:76
+msgid "Open email draft"
+msgstr "Ouvrir le brouillon d'e-mail"
+
+#: frontend/src/components/Explore/useEntryAction.js:25
+msgid "Open Email Templates"
+msgstr "Ouvrir les modèles d'e-mail"
+
+#: frontend/src/components/Explore/useEntryAction.js:27
+msgid "Open ERPNext settings"
+msgstr "Ouvrir les réglages d'ERPNext"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:706
+#: frontend/src/components/GenericRecord/phone/QuickActionsPhone.vue:135
+#: frontend/src/pages/GenericList.vue:31 frontend/src/pages/GenericList.vue:435
+msgid "Open in Desk"
+msgstr "Ouvrir dans Desk"
+
+#: frontend/src/utils/rowContextMenu.js:56
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+#: frontend/src/components/Explore/useEntryAction.js:9
+msgid "Open Leads"
+msgstr "Ouvrir les prospects"
+
+#: frontend/src/components/Explore/useEntryAction.js:13
+msgid "Open Notes"
+msgstr "Ouvrir les remarques"
+
+#: frontend/src/components/Explore/useEntryAction.js:12
+msgid "Open Organizations"
+msgstr "Ouvrir les organisations"
+
+#: frontend/src/components/Explore/useEntryAction.js:24
+msgid "Open SLA Policies"
+msgstr "Ouvrir les politiques de SLA"
+
+#: frontend/src/components/Explore/useEntryAction.js:14
+msgid "Open Tasks"
+msgstr "Ouvrir les tâches"
+
+#: frontend/src/utils/recordPagePhone.js:113
+msgid "Open website"
+msgstr "Ouvrir le site web"
+
+#: frontend/src/components/Explore/useEntryAction.js:26
+msgid "Open WhatsApp settings"
+msgstr "Ouvrir les réglages WhatsApp"
+
+#: frontend/src/components/Explore/useEntryAction.js:19
+msgid "Open Workflow Automations"
+msgstr "Ouvrir les automatisations de flux de travail"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:38
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:45
+msgid "Opens"
+msgstr "Ouvre"
+
+#: frontend/src/utils/fieldTransforms.js:200
+msgid "Other contacts"
+msgstr "Autres contacts"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:222
+#, python-brace-format
+msgid "Others need a role that can read {0}"
+msgstr "Les autres doivent avoir un rôle qui permet de lire {0}"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:57
+msgid "Partners"
+msgstr "Partenaires"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:69
+msgid "People with access"
+msgstr "Personnes ayant accès"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:116
+msgid "Pick a DocType."
+msgstr "Choisissez un type de document."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:133
+msgid "Pick a row to change it."
+msgstr "Choisissez une ligne pour la modifier."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:120
+msgid "Pick a saved view."
+msgstr "Choisissez une vue."
+
+#: frontend/src/components/Kanban/SplitFieldPicker.vue:18
+msgid "Pick a Select or Link field."
+msgstr "Choisissez un champ Sélection ou Lien."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:72
+msgid "Place under"
+msgstr "Placer sous"
+
+#: frontend/src/components/GenericRecord/RecordComposer.vue:78
+#: frontend/src/components/GenericRecord/RecordComposer.vue:79
+msgid "Pop out"
+msgstr "Détacher"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:81
+msgid "Previous"
+msgstr "Précédent"
+
+#: crm/fcrm/sidebar.py:228 crm/fcrm/sidebar.py:230
+msgid "Private View"
+msgstr "Vue privée"
+
+#: crm/api/form.py:429
+#, python-brace-format
+msgid "Published forms accept Link fields only for records guests may select. Remove: {0}"
+msgstr "Les formulaires publiés n'acceptent les champs Lien que pour les fiches que les invités peuvent sélectionner. À retirer : {0}"
+
+#: frontend/src/components/PullToRefresh.vue:64
+msgid "Pull to refresh"
+msgstr "Tirer pour actualiser"
+
+#: frontend/src/components/GenericRecord/phone/QuickActionsPhone.vue:17
+msgid "Quick actions"
+msgstr "Actions rapides"
+
+#: frontend/src/components/GenericRecord/RecordSummary.vue:65
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:44
+msgid "Read only"
+msgstr "Lecture seule"
+
+#: frontend/src/components/Explore/ExploreHome.vue:20
+#: frontend/src/components/Explore/ExploreHome.vue:60
+msgid "Recently updated"
+msgstr "Récemment modifiés"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:682
+msgid "Record ID copied"
+msgstr "Identifiant de la fiche copié"
+
+#: crm/page_scripts/context.py:36
+#, python-brace-format
+msgid "Record pages: {0}, and any other doctype that opens in CRM (not a child table or a single)."
+msgstr "Pages de fiche : {0}, et tout autre type de document qui s'ouvre dans le CRM (ni table enfant, ni document unique)."
+
+#: frontend/src/components/PullToRefresh.vue:37
+#: frontend/src/components/PullToRefresh.vue:63
+msgid "Refreshing"
+msgstr "Actualisation"
+
+#: frontend/src/components/PullToRefresh.vue:64
+msgid "Release to refresh"
+msgstr "Relâcher pour actualiser"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:96
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:12
+msgid "Reload"
+msgstr "Recharger"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:269
+msgid "Reloading drops the edits you made. Nothing you changed is saved."
+msgstr "Recharger annule les modifications faites. Rien de ce que vous avez changé n'est enregistré."
+
+#: frontend/src/components/GenericRecord/people/SharePersonRow.vue:79
+msgid "Remove access"
+msgstr "Retirer l'accès"
+
+#: frontend/src/components/ListViews/phone/PhoneFilterSheet.vue:21
+msgid "Remove filter"
+msgstr "Retirer le filtre"
+
+#: frontend/src/pages/Deal.vue:169
+msgid "Remove from deal"
+msgstr "Retirer de l'affaire"
+
+#: frontend/src/components/GenericRecord/LinkedListPanel.vue:154
+#, python-brace-format
+msgid "Remove from {0}"
+msgstr "Retirer de {0}"
+
+#: frontend/src/components/GenericRecord/RecordSummary.vue:44
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:90
+msgid "Remove image"
+msgstr "Retirer l'image"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:36
+#, python-brace-format
+msgid "Remove {0}"
+msgstr "Retirer {0}"
+
+#: crm/api/additional_activities.py:234
+msgid "Replied after the deadline"
+msgstr "Répondu après l'échéance"
+
+#: crm/api/additional_activities.py:234
+msgid "Replied within the SLA"
+msgstr "Répondu dans les délais du SLA"
+
+#: frontend/src/composables/slaStatus.js:150
+#, python-brace-format
+msgid "Replied {0}"
+msgstr "Répondu {0}"
+
+#: frontend/src/components/GenericRecord/timeline/slaBadge.js:22
+#, python-brace-format
+msgid "Reply due in {0}"
+msgstr "Réponse attendue dans {0}"
+
+#: crm/api/additional_activities.py:275
+msgid "Response deadline passed"
+msgstr "Échéance de réponse dépassée"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:11
+msgid "Review and merge"
+msgstr "Examiner et fusionner"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:94
+msgid "Right side"
+msgstr "Côté droit"
+
+#: frontend/src/components/ListViews/ScriptCell.vue:9
+#: frontend/src/components/ListViews/phone/PhoneListRows.vue:62
+msgid "Row actions"
+msgstr "Actions de ligne"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:93
+msgid "Row title"
+msgstr "Titre de la ligne"
+
+#: crm/page_scripts/methods.py:91
+#, python-brace-format
+msgid "run as a method path sends {0} plus the input values; use a function with page.call for other arguments."
+msgstr "exécuté comme chemin de méthode, envoie {0} et les valeurs saisies ; utilisez une fonction avec page.call pour d'autres arguments."
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:49
+#, python-brace-format
+msgid "Save ({0})"
+msgstr "Enregistrer ({0})"
+
+#: frontend/src/components/ListViews/GenericViewSaveBar.vue:46
+msgid "Save as new"
+msgstr "Enregistrer comme nouvelle vue"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:66
+msgid "Save merged"
+msgstr "Enregistrer la fusion"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:16
+msgid "Save or discard your changes first."
+msgstr "Enregistrez ou annulez d'abord vos modifications."
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:34
+#: frontend/src/components/GenericRecord/RecordStatus.vue:200
+msgid "Save your changes first"
+msgstr "Enregistrez d'abord vos modifications"
+
+#: frontend/src/doctypes/crm_organization/record.js:78
+#, python-brace-format
+msgid "Save your other changes, then rename {0}"
+msgstr "Enregistrez vos autres modifications, puis renommez {0}"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:206
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:36
+msgid "Saved view"
+msgstr "Vue enregistrée"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:189
+#, python-brace-format
+msgid "Saved view · {0}"
+msgstr "Vue enregistrée · {0}"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:191
+#, python-brace-format
+msgid "Saved view · {0} in {1}"
+msgstr "Vue enregistrée · {0} dans {1}"
+
+#: frontend/src/components/CustomizeSidebar/DoctypePicker.vue:7
+msgid "Search DocTypes you can read"
+msgstr "Rechercher les types de document que vous pouvez lire"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:27
+#: frontend/src/components/GenericRecord/people/UserPickerSheet.vue:12
+#: frontend/src/components/GenericRecord/people/UserPickerSheet.vue:13
+msgid "Search people"
+msgstr "Rechercher des personnes"
+
+#: frontend/src/components/CommandPalette/CommandPaletteBody.vue:59
+msgid "Search records or ask"
+msgstr "Rechercher une fiche ou poser une question"
+
+#: frontend/src/components/CustomizeSidebar/ViewPicker.vue:7
+msgid "Search saved views"
+msgstr "Rechercher des vues"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:19
+msgid "Search the docs"
+msgstr "Rechercher dans la documentation"
+
+#: frontend/src/components/GenericRecord/LinkExistingDialog.vue:9
+#, python-brace-format
+msgid "Search {0}"
+msgstr "Rechercher {0}"
+
+#: frontend/src/utils/translatableLabels.js:47
+msgid "Searching activity…"
+msgstr "Recherche dans l'activité…"
+
+#: frontend/src/components/ListViews/phone/PhoneColumnsSheet.vue:95
+msgid "Second line"
+msgstr "Deuxième ligne"
+
+#: frontend/src/components/CustomizeSidebar/rows.js:144
+msgid "Sections sit below the main list."
+msgstr "Les sections se placent sous la liste principale."
+
+#: crm/api/__init__.py:78
+msgid "Select a record that opens in CRM"
+msgstr "Sélectionnez une fiche qui s'ouvre dans le CRM"
+
+#: frontend/src/components/ListViews/phone/PhoneSelectionBar.vue:14
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: frontend/src/fieldKit/phone/PhoneDateField.vue:11
+msgid "Select date"
+msgstr "Choisir la date"
+
+#: frontend/src/fieldKit/phone/PhoneDateField.vue:11
+msgid "Select date and time"
+msgstr "Choisir la date et l'heure"
+
+#: frontend/src/components/ListViews/phone/PhoneSelectionBar.vue:6
+msgid "Selection"
+msgstr "Sélection"
+
+#: crm/api/record.py:92
+#, python-brace-format
+msgid "Send the value you read for each field you change: {0}"
+msgstr "Envoyez la valeur lue pour chaque champ modifié : {0}"
+
+#: frontend/src/components/Contacts/ContactList.vue:130
+msgid "Set as primary contact"
+msgstr "Définir comme contact principal"
+
+#: frontend/src/composables/slaStatus.js:132
+msgid "Set automatically"
+msgstr "Définie automatiquement"
+
+#: frontend/src/composables/slaStatus.js:127
+#, python-brace-format
+msgid "Set by hand by {0}"
+msgstr "Définie à la main par {0}"
+
+#. Description of the 'Reopen lead/deal on new communication' (Check) field in
+#. DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json
+msgid "Sets Communication Status to “Open” when the customer writes by email or WhatsApp"
+msgstr "Passe le statut de communication à « Ouvert » quand le client écrit par e-mail ou WhatsApp"
+
+#. Description of the 'Mark lead/deal as replied on response' (Check) field in
+#. DocType 'FCRM Settings'
+#: crm/fcrm/doctype/fcrm_settings/fcrm_settings.json
+msgid "Sets Communication Status to “Replied” when the team replies by email or WhatsApp, or makes a verified call. Emails sent by automations do not count"
+msgstr "Passe le statut de communication à « Répondu » quand l'équipe répond par e-mail ou WhatsApp, ou passe un appel vérifié. Les e-mails envoyés par les automatisations ne comptent pas"
+
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:129
+#, python-brace-format
+msgid "Share with {0} people"
+msgstr "Partager avec {0} personnes"
+
+#: frontend/src/components/GenericRecord/people/RecordPeople.vue:21
+#: frontend/src/components/GenericRecord/people/ShareDialog.vue:4
+#, python-brace-format
+msgid "Share {0}"
+msgstr "Partager {0}"
+
+#: frontend/src/components/GenericRecord/people/RecordPeople.vue:16
+#: frontend/src/components/GenericRecord/phone/RecordPeoplePhone.vue:49
+#: frontend/src/components/GenericRecord/phone/RecordPeoplePhone.vue:61
+msgid "Shared with"
+msgstr "Partagé avec"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:66
+msgid "Show hidden"
+msgstr "Afficher les masqués"
+
+#: frontend/src/components/GenericRecord/connections/ConnectionsSection.vue:47
+#, python-brace-format
+msgid "Show {0} more"
+msgstr "Afficher {0} de plus"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:699
+msgid "Side panel"
+msgstr "Panneau latéral"
+
+#: frontend/src/components/CustomizeSidebar/EditorOutline.vue:9
+msgid "Sidebar rows"
+msgstr "Lignes du menu de gauche"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:244
+msgid "Sidebar saved for everyone"
+msgstr "Menu de gauche enregistré pour tous"
+
+#: frontend/src/components/CustomizeSidebar/editor.js:245
+msgid "Sidebar saved for you"
+msgstr "Menu de gauche enregistré pour vous"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:5
+msgid "Someone else saved this record after you opened it"
+msgstr "Quelqu'un d'autre a enregistré cette fiche après que vous l'avez ouverte"
+
+#: frontend/src/components/Kanban/SplitFieldPicker.vue:26
+msgid "Split by"
+msgstr "Répartir par"
+
+#: frontend/src/components/CustomizeSidebar/display.js:30
+msgid "Standard section"
+msgstr "Section standard"
+
+#: frontend/src/components/Explore/ExploreHome.vue:38
+msgid "Start here"
+msgstr "Commencer ici"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:65
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:89
+msgid "Starts closed"
+msgstr "Démarre fermé"
+
+#: frontend/src/components/SLAGlanceRow.vue:108
+msgid "Status · set automatically"
+msgstr "Statut · défini automatiquement"
+
+#: frontend/src/utils/translatableLabels.js:69
+#, python-brace-format
+msgid "Status · set by hand by {0}, until the next message"
+msgstr "Statut · défini à la main par {0}, jusqu'au prochain message"
+
+#: frontend/src/components/ListViews/phone/PhoneSelectionBar.vue:32
+msgid "Stop selecting"
+msgstr "Arrêter la sélection"
+
+#: crm/fcrm/doctype/crm_exotel_settings/crm_exotel_settings.py:17
+msgid "Subdomain must be an Exotel address, such as api.exotel.com"
+msgstr "Le sous-domaine doit être une adresse Exotel, comme api.exotel.com"
+
+#: frontend/src/utils/recordPeople.js:14
+msgid "Submit and cancel"
+msgstr "Valider et annuler"
+
+#: frontend/src/components/ListBulkActions.vue:188
+#, python-brace-format
+msgid "Submit {0} document(s)?"
+msgstr "Valider {0} document(s) ?"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:227
+#, python-brace-format
+msgid "Submit {0}?"
+msgstr "Valider {0} ?"
+
+#: frontend/src/components/GenericRecord/RecordStatus.vue:228
+msgid "Submitted"
+msgstr "Validé"
+
+#: frontend/src/components/ListBulkActions.vue:224
+#, python-brace-format
+msgid "Submitted {0} document(s)"
+msgstr "{0} document(s) validé(s)"
+
+#: frontend/src/components/ListViews/GenericListControls.vue:82
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: frontend/src/components/TextToolsToggle.vue:8
+#: frontend/src/components/TextToolsToggle.vue:9
+msgid "Text tools"
+msgstr "Outils de texte"
+
+#: frontend/src/components/CustomizeSidebar/rows.js:286
+msgid "That section no longer exists."
+msgstr "Cette section n'existe plus."
+
+#: crm/fcrm/doctype/crm_service_level_agreement/crm_service_level_agreement.py:81
+#, python-brace-format
+msgid "The Condition '{0}' is invalid"
+msgstr "La condition « {0} » est invalide"
+
+#: crm/api/form.py:575
+#, python-brace-format
+msgid "The condition on {0} is not supported. Use a field name, or a comparison such as {1}."
+msgstr "La condition sur {0} n'est pas prise en charge. Utilisez un nom de champ ou une comparaison comme {1}."
+
+#: crm/page_scripts/checker.py:39
+#, python-brace-format
+msgid "The page script checker did not finish in {0} seconds"
+msgstr "La vérification du script de page n'a pas abouti en {0} secondes"
+
+#: crm/page_scripts/checker.py:53
+msgid "The page script checker failed"
+msgstr "La vérification du script de page a échoué"
+
+#: crm/page_scripts/checker.py:54
+msgid "The page script checker failed. The Error Log has the details."
+msgstr "La vérification du script de page a échoué. Le journal d'erreurs contient le détail."
+
+#: crm/integrations/api.py:501
+msgid "The recording is too large to play"
+msgstr "L'enregistrement est trop volumineux pour être lu"
+
+#: crm/patches/v1_0/remove_guest_hidden_links_from_published_forms.py:55
+#, python-brace-format
+msgid "The required Link field(s) {0} were removed because guests can't select their records. Add the fields back after you give guests access to those records, or make them optional, then publish the form again."
+msgstr "Le ou les champs Lien obligatoires {0} ont été retirés, car les invités ne peuvent pas sélectionner leurs fiches. Rajoutez-les après avoir donné aux invités accès à ces fiches, ou rendez-les facultatifs, puis publiez de nouveau le formulaire."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowForm.vue:27
+msgid "The row takes the DocType's name as its label. Change it after you add it."
+msgstr "La ligne prend le nom du type de document comme libellé. Modifiez-le après l'avoir ajoutée."
+
+#: crm/fcrm/sidebar.py:222
+#, python-brace-format
+msgid "The view {0} no longer exists."
+msgstr "La vue {0} n'existe plus."
+
+#: frontend/src/composables/slaStatus.js:189
+msgid "Their messages set Open, our replies set Replied."
+msgstr "Leurs messages passent en Ouvert, nos réponses passent en Répondu."
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:30
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:50
+msgid "Theirs"
+msgstr "Les leurs"
+
+#: crm/api/record.py:98
+#, python-brace-format
+msgid "These fields changed after you opened the record: {0}"
+msgstr "Ces champs ont changé après l'ouverture de la fiche : {0}"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:244
+#: frontend/src/components/GenericRecord/RecordStatus.vue:292
+#: frontend/src/components/GenericRecord/phone/RecordStatusPhone.vue:23
+msgid "This cannot be undone."
+msgstr "Cette action est irréversible."
+
+#: crm/fcrm/doctype/crm_invitation/crm_invitation.py:48
+msgid "This invitation is closed. Send a new one instead."
+msgstr "Cette invitation est close. Envoyez-en une nouvelle."
+
+#: frontend/src/components/Explore/ExploreArticle.vue:158
+msgid "This page is no longer in the docs."
+msgstr "Cette page ne figure plus dans la documentation."
+
+#: crm/fcrm/doctype/crm_form_script/crm_form_script.py:65
+msgid "This page script has problems"
+msgstr "Ce script de page présente des problèmes"
+
+#: crm/integrations/erpnext/deal_outcomes.py:31
+#, python-brace-format
+msgid "This Quotation is not linked to CRM Deal {0}, because you do not have access to it."
+msgstr "Ce devis n'est pas lié à l'affaire {0} du CRM, car vous n'y avez pas accès."
+
+#: frontend/src/components/CustomizeSidebar/rows.js:83
+#: frontend/src/components/CustomizeSidebar/rows.js:102
+#: frontend/src/components/CustomizeSidebar/rows.js:109
+#: frontend/src/components/CustomizeSidebar/rows.js:171
+msgid "This row no longer exists."
+msgstr "Cette ligne n'existe plus."
+
+#: frontend/src/components/Controls/DatePickerSheet.vue:18
+msgid "Time"
+msgstr "Heure"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:198
+msgid "To open another view, delete this row and add one."
+msgstr "Pour ouvrir une autre vue, supprimez cette ligne et ajoutez-en une."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:199
+msgid "To open something else, hide this row and add another."
+msgstr "Pour ouvrir autre chose, masquez cette ligne et ajoutez-en une autre."
+
+#: frontend/src/composables/slaStatus.js:102
+#, python-brace-format
+msgid "tomorrow, {0}"
+msgstr "demain, {0}"
+
+#: crm/integrations/api.py:533
+msgid "Too many recordings are open. Close one and try again."
+msgstr "Trop d'enregistrements sont ouverts. Fermez-en un et réessayez."
+
+#: crm/fcrm/sidebar.py:163
+msgid "Too Many Rows"
+msgstr "Trop de lignes"
+
+#: frontend/src/components/Explore/ExploreList.vue:25
+msgid "Try a feature or a task, like “import” or “email”."
+msgstr "Essayez une fonctionnalité ou une tâche, comme « import » ou « e-mail »."
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:41
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:44
+msgid "unchanged"
+msgstr "inchangé"
+
+#: frontend/src/components/ListViews/GenericCell.vue:22
+msgid "Unlike"
+msgstr "Ne plus aimer"
+
+#: frontend/src/components/ListViews/GenericViewSaveBar.vue:82
+#, python-brace-format
+msgid "Unsaved changes to {0}"
+msgstr "Modifications non enregistrées dans {0}"
+
+#: frontend/src/components/ListViews/GenericViewSaveBar.vue:23
+msgid "Unsaved view changes"
+msgstr "Modifications non enregistrées de la vue"
+
+#: frontend/src/components/Explore/ExploreArticle.vue:139
+#, python-brace-format
+msgid "Updated {0}"
+msgstr "Modifié {0}"
+
+#: frontend/src/components/GenericRecord/RecordSummary.vue:36
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:17
+#: frontend/src/components/GenericRecord/phone/RecordCardPhone.vue:85
+msgid "Upload image"
+msgstr "Importer une image"
+
+#: crm/api/list_view.py:64
+msgid "Use get_kanban_view for a kanban view"
+msgstr "Utilisez get_kanban_view pour une vue Kanban"
+
+#: crm/api/list_view.py:132
+msgid "Use get_list_view for a list or group by view"
+msgstr "Utilisez get_list_view pour une liste ou une vue regroupée"
+
+#: crm/fcrm/sidebar.py:222
+msgid "View Not Found"
+msgstr "Vue introuvable"
+
+#: crm/fcrm/sidebar.py:135 crm/fcrm/sidebar.py:263
+msgid "View Section"
+msgstr "Section de vue"
+
+#: crm/api/list_view.py:348
+#, python-brace-format
+msgid "View {0} is not a view of {1}"
+msgstr "La vue {0} n'est pas une vue de {1}"
+
+#: frontend/src/composables/slaStatus.js:149
+#, python-brace-format
+msgid "Was due {0}"
+msgstr "Échue {0}"
+
+#: crm/patches/v1_0/remove_guest_hidden_links_from_published_forms.py:53
+#, python-brace-format
+msgid "Web Form {0} unpublished"
+msgstr "Formulaire web {0} dépublié"
+
+#. Description of the 'Summary' (Small Text) field in DocType 'CRM Form Script'
+#: crm/fcrm/doctype/crm_form_script/crm_form_script.json:60
+msgid "What a page script does, from the checker. Old-format scripts have none."
+msgstr "Ce que fait un script de page, selon la vérification. Les anciens scripts n'ont aucun résumé."
+
+#: frontend/src/components/Explore/ExploreDialog.vue:38
+#: frontend/src/components/Explore/ExploreDialog.vue:147
+#: frontend/src/components/Explore/ExploreReleases.vue:3
+msgid "What’s new"
+msgstr "Nouveautés"
+
+#: frontend/src/utils/recordPagePhone.js:107
+msgid "Write an email"
+msgstr "Rédiger un e-mail"
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:178
+msgid "You can rename it, change its icon, hide it or move it."
+msgstr "Vous pouvez le renommer, changer son icône, le masquer ou le déplacer."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:177
+msgid "You can rename it, hide it or move it."
+msgstr "Vous pouvez le renommer, le masquer ou le déplacer."
+
+#: crm/extends/data_import.py:21
+msgid "You can't open this file, or it doesn't exist"
+msgstr "Vous ne pouvez pas ouvrir ce fichier, ou il n'existe pas"
+
+#: crm/fcrm/doctype/crm_call_log/crm_call_log.py:69
+#, python-brace-format
+msgid "You cannot link {0} {1}, which you cannot edit."
+msgstr "Vous ne pouvez pas lier {0} {1}, que vous ne pouvez pas modifier."
+
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:18
+msgid "You cannot open this view"
+msgstr "Vous ne pouvez pas ouvrir cette vue"
+
+#: crm/fcrm/doctype/crm_fields_layout/crm_fields_layout.py:298
+#: frontend/src/components/CustomizeSidebar/EditorRowPane.vue:28
+#, python-brace-format
+msgid "You cannot read {0}"
+msgstr "Vous ne pouvez pas lire {0}"
+
+#: frontend/src/composables/fieldActions.js:41
+#, python-brace-format
+msgid "You cannot send email from {0}"
+msgstr "Vous ne pouvez pas envoyer d'e-mail depuis {0}"
+
+#: crm/integrations/erpnext/deal_outcomes.py:47
+#, python-brace-format
+msgid "You do not have access to CRM Deal {0}"
+msgstr "Vous n'avez pas accès à l'affaire CRM {0}"
+
+#: crm/api/generic_pages.py:128
+#: frontend/src/components/GenericRecord/RecordPage.vue:70
+#: frontend/src/pages/GenericList.vue:48
+#: frontend/src/pages/GenericPageShell.vue:13
+#, python-brace-format
+msgid "You do not have permission to read {0}"
+msgstr "Vous n'avez pas l'autorisation de lire {0}"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:190
+msgid "You have no changes of your own yet"
+msgstr "Vous n'avez pas encore de modifications personnelles"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:7
+msgid "Your changes are not saved. Reload to see theirs, or review both and merge."
+msgstr "Vos modifications ne sont pas enregistrées. Rechargez pour voir les leurs, ou examinez les deux et fusionnez."
+
+#: frontend/src/components/Explore/ExploreStatus.vue:19
+msgid "Your CRM server needs internet access to docs.frappe.io."
+msgstr "Votre serveur CRM doit avoir accès à Internet pour docs.frappe.io."
+
+#: frontend/src/composables/recordSave.js:52
+#, python-brace-format
+msgid "Your edits to {0} are not saved."
+msgstr "Vos modifications de {0} ne sont pas enregistrées."
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:31
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:51
+msgid "Yours"
+msgstr "Les vôtres"
+
+#: frontend/src/components/Explore/ExploreUpdateNote.vue:8
+#, python-brace-format
+msgid "You’re on {0}. Some features here may need an update."
+msgstr "Vous utilisez {0}. Certaines fonctionnalités peuvent nécessiter une mise à jour."
+
+#: frontend/src/composables/genericViewMenu.js:140
+#, python-brace-format
+msgid "{0} (New)"
+msgstr "{0} (nouveau)"
+
+#: frontend/src/data/linkedList.js:136
+#, python-brace-format
+msgid "{0} added"
+msgstr "{0} ajouté"
+
+#: crm/fcrm/sidebar.py:177 frontend/src/components/CustomizeSidebar/rows.js:213
+#, python-brace-format
+msgid "{0} already opens {1}."
+msgstr "{0} ouvre déjà {1}."
+
+#: frontend/src/components/GenericRecord/AttachmentsTab.vue:15
+#, python-brace-format
+msgid "{0} attachments"
+msgstr "{0} pièces jointes"
+
+#: frontend/src/utils/statusSource.js:27
+#, python-brace-format
+msgid "{0} called"
+msgstr "{0} a appelé"
+
+#: crm/fcrm/sidebar.py:132 crm/fcrm/sidebar.py:260
+#, python-brace-format
+msgid "{0} cannot go in {1}, which fills itself from saved views."
+msgstr "{0} ne peut pas aller dans {1}, qui se remplit tout seul à partir des vues enregistrées."
+
+#: frontend/src/components/ListBulkActions.vue:220
+#, python-brace-format
+msgid "{0} document(s) queued"
+msgstr "{0} document(s) en file d'attente"
+
+#: crm/api/generic_pages.py:126
+#, python-brace-format
+msgid "{0} does not open in CRM"
+msgstr "{0} ne s'ouvre pas dans le CRM"
+
+#: frontend/src/utils/statusSource.js:29
+#, python-brace-format
+msgid "{0} emailed"
+msgstr "{0} a écrit par e-mail"
+
+#: frontend/src/components/CustomizeSidebar/rows.js:288
+#, python-brace-format
+msgid "{0} fills itself from saved views. Nothing can be added to it."
+msgstr "{0} se remplit tout seul à partir des vues enregistrées. Rien ne peut y être ajouté."
+
+#: frontend/src/utils/translatableLabels.js:62
+#, python-brace-format
+msgid "{0} has no Select field, so CRM did not pick one."
+msgstr "{0} n'a pas de champ Sélection, donc le CRM n'en a pas choisi."
+
+#: frontend/src/utils/fieldTransforms.js:294
+#, python-brace-format
+msgid "{0} in {1} row {2}"
+msgstr "{0} dans {1}, ligne {2}"
+
+#: crm/fcrm/sidebar.py:227
+#, python-brace-format
+msgid "{0} is a private view. Only public views can be added for everyone."
+msgstr "{0} est une vue privée. Seules les vues publiques peuvent être ajoutées pour tout le monde."
+
+#: frontend/src/components/CustomizeSidebar/rows.js:222
+#: frontend/src/components/CustomizeSidebar/rows.js:253
+#, python-brace-format
+msgid "{0} is already in the sidebar, as {1}."
+msgstr "{0} est déjà dans le menu de gauche, sous le nom {1}."
+
+#: crm/fcrm/sidebar.py:247 frontend/src/components/CustomizeSidebar/rows.js:251
+#, python-brace-format
+msgid "{0} is already in the sidebar."
+msgstr "{0} est déjà dans le menu de gauche."
+
+#: crm/fcrm/sidebar.py:230
+#, python-brace-format
+msgid "{0} is another user's private view."
+msgstr "{0} est la vue privée d'un autre utilisateur."
+
+#: frontend/src/utils/translatableLabels.js:59
+#, python-brace-format
+msgid "{0} is linked to {1}. Adding it here moves it from {1}."
+msgstr "{0} est lié à {1}. L'ajouter ici le retire de {1}."
+
+#: crm/api/list_query.py:349
+#, python-brace-format
+msgid "{0} is not a child table of {1}"
+msgstr "{0} n'est pas une table enfant de {1}"
+
+#: frontend/src/utils/slaClock.js:122
+#, python-brace-format
+msgid "{0} left"
+msgstr "{0} restant"
+
+#: frontend/src/components/GenericRecord/LinkedListTab.vue:29
+#: frontend/src/components/GenericRecord/phone/LinkedListPhone.vue:45
+#, python-brace-format
+msgid "{0} linked to this record show up here."
+msgstr "{0} : tout ce qui est lié à cette fiche apparaît ici."
+
+#: frontend/src/utils/statusSource.js:30
+#, python-brace-format
+msgid "{0} messaged on WhatsApp"
+msgstr "{0} a écrit sur WhatsApp"
+
+#: frontend/src/components/Kanban/SplitFieldPicker.vue:10
+#, python-brace-format
+msgid "{0} needs a field to split by"
+msgstr "{0} a besoin d'un champ pour répartir"
+
+#: frontend/src/components/DiscardSaveBar.vue:35
+#, python-brace-format
+msgid "{0} not saved"
+msgstr "{0} non enregistré"
+
+#: frontend/src/components/ListBulkActions.vue:222
+#, python-brace-format
+msgid "{0} of {1} document(s) failed"
+msgstr "{0} document(s) sur {1} ont échoué"
+
+#: frontend/src/pages/GenericPageShell.vue:36
+#, python-brace-format
+msgid "{0} records"
+msgstr "{0} fiches"
+
+#: frontend/src/components/GenericRecord/LinkedListPanel.vue:170
+#, python-brace-format
+msgid "{0} removed"
+msgstr "{0} retiré"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:170
+#, python-brace-format
+msgid "{0} results for “{1}”"
+msgstr "{0} résultats pour « {1} »"
+
+#: frontend/src/components/GenericRecord/ConflictBanner.vue:136
+#, python-brace-format
+msgid "{0} rows"
+msgstr "{0} lignes"
+
+#: frontend/src/components/ListViews/GenericBulkBar.vue:16
+#: frontend/src/components/ListViews/phone/PhoneSelectionBar.vue:9
+#: frontend/src/components/ListViews/phone/PhoneSelectionBar.vue:20
+#: frontend/src/utils/rowContextMenu.js:47
+#, python-brace-format
+msgid "{0} selected"
+msgstr "{0} sélectionné(s)"
+
+#: crm/api/additional_activities.py:178
+#, python-brace-format
+msgid "{0} started"
+msgstr "{0} démarré"
+
+#: crm/api/additional_activities.py:176
+#, python-brace-format
+msgid "{0} started, first response due by {1}"
+msgstr "{0} démarré, première réponse attendue avant {1}"
+
+#: frontend/src/components/Explore/ExploreDialog.vue:42
+#: frontend/src/components/Mobile/PhoneNavigation.vue:37
+#, python-brace-format
+msgid "{0} unread"
+msgstr "{0} non lu(s)"
+
+#: frontend/src/components/GenericRecord/RecordPage.vue:75
+#: frontend/src/pages/GenericPageShell.vue:19
+#, python-brace-format
+msgid "{0} {1} does not exist"
+msgstr "{0} {1} n'existe pas"
+
+#: frontend/src/composables/slaStatus.js:128
+#, python-brace-format
+msgid "{0} · until the next message"
+msgstr "{0} · jusqu'au prochain message"
+
+#: frontend/src/components/SLARing.vue:6
+#, python-brace-format, python-format
+msgid "{0}% of the time used"
+msgstr "{0} % du temps utilisé"
+
+#: frontend/src/utils/statusSource.js:25
+#, python-brace-format
+msgid "{0}, by hand"
+msgstr "{0}, à la main"
+
+#: crm/api/list_hooks.py:72
+#, python-brace-format
+msgid "{0}.get_additional_list_data cannot set {1}: the list row already has it"
+msgstr "{0}.get_additional_list_data ne peut pas définir {1} : la ligne de liste l'a déjà"
+
+#: crm/api/list_hooks.py:93
+#, python-brace-format
+msgid "{0}.get_additional_list_data must return a dict of dicts by name, got {1}"
+msgstr "{0}.get_additional_list_data doit renvoyer un dict de dicts indexé par nom, reçu {1}"
+
+#: frontend/src/utils/slaClock.js:133
+#, python-brace-format
+msgid "{0}d"
+msgstr "{0} j"
+
+#: frontend/src/utils/slaClock.js:133
+#, python-brace-format
+msgid "{0}d {1}h"
+msgstr "{0} j {1} h"
+
+#: frontend/src/utils/slaClock.js:134
+#, python-brace-format
+msgid "{0}h"
+msgstr "{0} h"
+
+#: frontend/src/utils/slaClock.js:134
+#, python-brace-format
+msgid "{0}h {1}m"
+msgstr "{0} h {1} min"
+
+#: frontend/src/utils/slaClock.js:135
+#, python-brace-format
+msgid "{0}m"
+msgstr "{0} min"

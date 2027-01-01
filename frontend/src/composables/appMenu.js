@@ -1,16 +1,15 @@
 import FrappeCloudIcon from '@/components/Icons/FrappeCloudIcon.vue'
 import AppsIcon from '@/components/Icons/AppsIcon.vue'
-import {
-  showSettings,
-  activeSettingsPage,
-  isMobileView,
-} from '@/composables/settings'
+import { openSettings, isMobileView } from '@/composables/settings'
+import { isPhone } from '@/composables/phone'
 import { showAboutModal } from '@/composables/modals'
+import { openEditor as openCustomizeSidebar } from '@/components/CustomizeSidebar/editor'
 import { confirmLoginToFrappeCloud } from '@/composables/frappecloud'
 import { useCloudSettings } from '@/composables/cloudSettings'
 import CreditCardIcon from '~icons/lucide/credit-card'
 import { spriteIcon } from '@/utils/spriteIcon'
 import { sanitizeHTML } from '@/utils'
+import { openExplore, unreadExploreReleases } from '@/data/explore'
 import { createResource } from 'frappe-ui'
 import { computed, h, markRaw } from 'vue'
 
@@ -24,12 +23,7 @@ const DOCS_URL = 'https://docs.frappe.io/crm'
 export function useAppMenu(getItems) {
   const { available: canManageBilling, open: openBilling } = useCloudSettings()
 
-  const apps = createResource({
-    url: 'frappe.apps.get_apps',
-    cache: 'apps',
-    auto: true,
-    transform: (data) => [deskApp(), ...crmSiblingApps(data)],
-  })
+  const apps = useApps()
 
   const groups = computed(() => {
     const items = (getItems() || []).filter((item) => !item.hidden)
@@ -85,6 +79,12 @@ export function useAppMenu(getItems) {
           icon,
           label,
           onClick: openGeneralSettings,
+        }
+      case 'customize_sidebar':
+        return {
+          icon,
+          label,
+          onClick: openCustomizeSidebar,
           condition: () => !isMobileView.value,
         }
       case 'login_to_fc':
@@ -104,6 +104,13 @@ export function useAppMenu(getItems) {
         }
       case 'help':
         return links.length ? { icon, label, submenu: links } : null
+      case 'explore_crm':
+        return {
+          icon,
+          label,
+          onClick: () => openExplore(),
+          slots: { suffix: unreadExploreDot },
+        }
       case 'documentation':
         return {
           icon,
@@ -126,6 +133,25 @@ export function useAppMenu(getItems) {
   }
 
   return { groups }
+}
+
+function unreadExploreDot() {
+  if (!unreadExploreReleases.value.length) return null
+  return h('span', {
+    class: 'block size-1.5 shrink-0 rounded-full bg-[var(--ink-gray-8)]',
+    role: 'img',
+    'aria-label': __('Unread updates'),
+  })
+}
+
+/** The other apps on the site, Desk first, as `{ name, logo, title, route }`. */
+export function useApps() {
+  return createResource({
+    url: 'frappe.apps.get_apps',
+    cache: 'apps',
+    auto: true,
+    transform: (data) => [deskApp(), ...crmSiblingApps(data)],
+  })
 }
 
 /** Whether the row opens a submenu that can hold links: a Submenu row, or the built-in Help. */
@@ -159,9 +185,9 @@ export function safeRoute(route) {
   }
 }
 
+// On a phone Settings opens on its list of pages.
 function openGeneralSettings() {
-  activeSettingsPage.value = __('General')
-  showSettings.value = true
+  openSettings(isPhone.value ? '' : 'general')
 }
 
 function deskApp() {

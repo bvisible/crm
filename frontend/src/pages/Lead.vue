@@ -13,8 +13,8 @@
         :actions="document._actions"
       />
       <CustomActions
-        v-if="document.actions?.length"
-        :actions="document.actions"
+        v-if="getHeaderItems(document).length"
+        :actions="getHeaderItems(document)"
       />
       <EnrichFromWebsite
         doctype="CRM Lead"
@@ -31,7 +31,7 @@
             :iconRight="open ? 'lucide-chevron-up' : 'lucide-chevron-down'"
           >
             <template #prefix>
-              <IndicatorIcon :class="getLeadStatus(doc.status).color" />
+              <IndicatorIcon :class="getLeadStatus(doc.status)?.color" />
             </template>
           </Button>
         </template>
@@ -53,7 +53,7 @@
       </Tooltip>
     </template>
   </LayoutHeader>
-  <div v-if="doc.name" class="flex h-full overflow-hidden">
+  <div v-if="doc.name && areScriptsReady" class="flex h-full overflow-hidden">
     <Tabs
       v-model="activeTab"
       :tabs="tabs"
@@ -135,70 +135,22 @@
                 </div>
               </component>
             </div>
-            <div class="flex flex-col gap-2.5 truncate">
+            <div class="flex min-w-0 flex-1 flex-col gap-2.5 truncate">
               <Tooltip :text="doc.lead_name || __('Set First Name')">
                 <div class="truncate text-3xl-medium text-ink-gray-9">
                   {{ title }}
                 </div>
               </Tooltip>
-              <div class="flex gap-1.5">
-                <Button
-                  v-if="callEnabled"
-                  :tooltip="__('Make a Call')"
-                  :icon="PhoneIcon"
-                  @click="
-                    () =>
-                      doc.mobile_no
-                        ? makeCall(doc.mobile_no)
-                        : toast.error(
-                            __('Please set a mobile number to make calls'),
-                          )
-                  "
-                />
-
-                <Button
-                  :tooltip="__('Send an Email')"
-                  :icon="Email2Icon"
-                  @click="
-                    doc.email
-                      ? openEmailBox()
-                      : toast.error(
-                          __('Please set an email address to send emails'),
-                        )
-                  "
-                />
-                <Button
-                  :tooltip="__('Go to Website')"
-                  :icon="LinkIcon"
-                  @click="
-                    doc.website
-                      ? openWebsite(doc.website)
-                      : toast.error(__('Please set a website to visit'))
-                  "
-                />
-
-                <Button
-                  :tooltip="__('Attach a File')"
-                  :icon="AttachmentIcon"
-                  @click="showFilesUploader = true"
-                />
-
-                <FollowUpPopover
-                  doctype="CRM Lead"
-                  :docname="leadId"
-                  :title="followUpTitle"
-                  @created="reloadActivities"
-                />
-
-                <Button
-                  v-if="canDelete"
-                  :tooltip="__('Delete')"
-                  variant="subtle"
-                  theme="red"
-                  icon="lucide-trash-2"
-                  @click="deleteLead"
-                />
-              </div>
+              <RecordQuickActions :actions="quickActions" @run="runQuickAction">
+                <template #followUp>
+                  <FollowUpPopover
+                    doctype="CRM Lead"
+                    :docname="leadId"
+                    :title="followUpTitle"
+                    @created="reloadActivities"
+                  />
+                </template>
+              </RecordQuickActions>
               <ErrorMessage :message="__(error)" />
             </div>
           </div>
@@ -209,11 +161,9 @@
         @open="(task) => activities.modalRef.showTask(task)"
         @change="reloadActivities"
       />
-      <SLASection
-        v-if="doc.sla_status"
-        v-model="doc"
-        @updateField="updateField"
-      />
+      <div v-if="doc.sla_status" class="border-b px-6 py-3">
+        <SLASection v-model="doc" @updateField="updateField" />
+      </div>
       <div
         v-if="sections.data"
         class="flex flex-1 flex-col justify-between overflow-hidden"
@@ -222,6 +172,7 @@
           :sections="sections.data"
           doctype="CRM Lead"
           :docname="leadId"
+          detailsTab="data"
           @reload="sections.reload"
           @beforeFieldChange="beforeStatusChange"
           @afterFieldChange="reloadResources"
@@ -272,7 +223,6 @@ import Icon from '@/components/Icon.vue'
 import Resizer from '@/components/Resizer.vue'
 import ActivityIcon from '@/components/Icons/ActivityIcon.vue'
 import EmailIcon from '@/components/Icons/EmailIcon.vue'
-import Email2Icon from '@/components/Icons/Email2Icon.vue'
 import CommentIcon from '@/components/Icons/CommentIcon.vue'
 import DetailsIcon from '@/components/Icons/DetailsIcon.vue'
 import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
@@ -281,7 +231,6 @@ import NoteIcon from '@/components/Icons/NoteIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
 import IndicatorIcon from '@/components/Icons/IndicatorIcon.vue'
 import CameraIcon from '@/components/Icons/CameraIcon.vue'
-import LinkIcon from '@/components/Icons/LinkIcon.vue'
 import AttachmentIcon from '@/components/Icons/AttachmentIcon.vue'
 import LostReasonModal from '@/components/Modals/LostReasonModal.vue'
 import LayoutHeader from '@/components/LayoutHeader.vue'
@@ -296,6 +245,7 @@ import CustomActions from '@/components/CustomActions.vue'
 import ConvertToDealModal from '@/components/Modals/ConvertToDealModal.vue'
 import EnrichFromWebsite from '@/components/EnrichFromWebsite.vue'
 import FollowUpPopover from '@/components/FollowUp/FollowUpPopover.vue'
+import RecordQuickActions from '@/components/GenericRecord/RecordQuickActions.vue'
 import NextFollowUp from '@/components/FollowUp/NextFollowUp.vue'
 import {
   openWebsite,
@@ -312,6 +262,12 @@ import { globalStore } from '@/stores/global'
 import { statusesStore } from '@/stores/statuses'
 import { getMeta } from '@/stores/meta'
 import { useDocument } from '@/data/document'
+import { getHeaderItems } from '@/data/scriptSettings'
+import { useScriptsReady } from '@/composables/useScriptsReady'
+import { mergeFormTabs, composerTab } from '@/utils/formTabs'
+import { orderByName } from '@/utils/pageExtensions'
+import { getSidePanelQuickActions } from '@/utils/sidePanelQuickActions'
+import { openFollowUpForm, useAddFollowUp } from '@/composables/followUp'
 import { whatsappEnabled } from '@/composables/whatsapp'
 import { callEnabled } from '@/composables/telephony'
 import { useCommandPaletteContext } from '@/composables/useCommandPalette'
@@ -333,6 +289,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useActiveTabManager } from '@/composables/useActiveTabManager'
 import { showActivitiesTab } from '@/utils/activitiesTab'
+import { useStorage } from '@vueuse/core'
 import { useUnsavedChangesWarning } from '@/composables/useUnsavedChangesWarning'
 import { useVisitedRecords } from '@/composables/useVisitedRecords'
 
@@ -363,8 +320,11 @@ const {
   permissions,
   document,
   scripts,
+  hasNoPageScripts,
   error,
 } = useDocument('CRM Lead', props.leadId)
+// held until the page scripts ran, so a tab or field one hides never shows first
+const areScriptsReady = useScriptsReady(document, hasNoPageScripts)
 
 const canDelete = computed(() => permissions.data?.permissions?.delete || false)
 
@@ -570,7 +530,7 @@ function communicationCommands() {
 function scriptCommands() {
   return flattenCommandActions([
     ...(document._actions || []),
-    ...(document.actions || []),
+    ...getHeaderItems(document),
   ])
     .filter(
       (action) =>
@@ -676,13 +636,64 @@ const tabs = computed(() => {
     iconLeft: DetailsIcon,
     extension: tab,
   }))
-  const own = tabOptions.filter((tab) =>
-    tab.condition ? tab.condition() : true,
+  const own = mergeFormTabs(tabOptions, document.tabs)
+  // a script's tabOrder moves its tabs to the front
+  // //// Neoffice — upstream orders `own` alone; the added tabs come after the first one
+  return orderByName(
+    [...own.slice(0, 1), ...added, ...own.slice(1)],
+    document.tabOrder,
   )
-  return [...own.slice(0, 1), ...added, ...own.slice(1)]
 })
 
-const { activeTab, changeTabTo } = useActiveTabManager(tabs, 'lastLeadTab')
+// the side panel's quick actions; the ones that do not fit go into its ⋯
+const quickActions = computed(() =>
+  getSidePanelQuickActions({
+    canCall: callEnabled.value,
+    canEmail: Boolean(emailTab.value),
+    canDelete: canDelete.value,
+    scriptActions: document.quickActions,
+    handlers: {
+      call: () =>
+        doc.value.mobile_no
+          ? makeCall(doc.value.mobile_no)
+          : toast.error(__('Please set a mobile number to make calls')),
+      email: () =>
+        doc.value.email
+          ? openEmailBox()
+          : toast.error(__('Please set an email address to send emails')),
+      website: () =>
+        doc.value.website
+          ? openWebsite(doc.value.website)
+          : toast.error(__('Please set a website to visit')),
+      attach: () => (showFilesUploader.value = true),
+      followUp: openFollowUp,
+      delete: deleteLead,
+    },
+  }),
+)
+
+function runQuickAction(key) {
+  quickActions.value.find((action) => action.key === key)?.run()
+}
+
+// Follow up from the ⋯ menu, where its popover has no button to open from
+const { recordCreated } = useAddFollowUp()
+function openFollowUp() {
+  openFollowUpForm({
+    doctype: 'CRM Lead',
+    docname: props.leadId,
+    title: followUpTitle.value,
+    afterInsert: () => {
+      recordCreated('CRM Lead')
+      reloadActivities()
+    },
+  })
+}
+
+const { activeTab, changeTabTo } = useActiveTabManager(
+  tabs,
+  useStorage('lastLeadTab', ''),
+)
 
 // //// Neoffice — the tab being shown, when an app added it
 const extensionTab = computed(
@@ -727,11 +738,16 @@ function deleteLead() {
   showDeleteLinkedDocModal.value = true
 }
 
+// a script can hide the tabs that have a composer
+const emailTab = computed(() => composerTab(tabs.value, activeTab.value))
+
 async function openEmailBox() {
-  const tab = ['emails', 'comments', 'activities'].includes(activeTab.value)
-    ? activeTab.value
-    : 'emails'
-  const shown = await showActivitiesTab(() => activities.value, activeTab, tab)
+  if (!emailTab.value) return
+  const shown = await showActivitiesTab(
+    () => activities.value,
+    activeTab,
+    emailTab.value,
+  )
   shown?.emailBox?.openEmailBox()
 }
 

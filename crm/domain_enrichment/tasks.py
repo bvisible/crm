@@ -35,7 +35,9 @@ def _publish(reference_doctype, reference_name, status, message="", step=0, payl
 	"""Emit a single progress/terminal event. Mirrors crm/api/whatsapp.py shape:
 	always carries the reference, plus step/total/message/status and an optional
 	payload (terminal events put filled_fields/notes/result.flat() in the payload).
-	Never raises -- realtime is best-effort."""
+	Sends nothing without a user. Never raises -- realtime is best-effort."""
+	if not user:
+		return
 	try:
 		frappe.publish_realtime(
 			PROGRESS_EVENT,
@@ -186,12 +188,14 @@ def auto_enrich_on_create(doc, method=None):
 SAVE_TRIES = 3
 
 
-def _map_and_save(reference_doctype: str, reference_name: str, result, cfg):
+def _map_and_save(reference_doctype: str, reference_name: str, result, cfg, from_web_form: bool = False):
 	"""//// Neoffice — map ``result`` onto the origin record and save it; read again and mapped again when the record
-	was saved by someone else between the read and the save. Returns the changes saved; raises after SAVE_TRIES."""
+	was saved by someone else between the read and the save. Returns the changes saved; raises after SAVE_TRIES.
+	``from_web_form``: upstream's rule, a form's sender has no write access to the record they just created."""
 	for attempt in range(SAVE_TRIES):
 		doc = frappe.get_doc(reference_doctype, reference_name)
-		doc.check_permission("write")
+		if not from_web_form:
+			doc.check_permission("write")
 		# Drop changes that only differ in type (9000 vs "9000"), so the toast's
 		# filled fields, which decide whether Undo shows, match the stored rows.
 		changes = [
@@ -202,7 +206,7 @@ def _map_and_save(reference_doctype: str, reference_name: str, result, cfg):
 		if not changes:
 			return changes
 		try:
-			doc.save()
+			doc.save(ignore_permissions=from_web_form)  # nosemgrep: frappe-ignore-permissions
 			return changes
 		except frappe.TimestampMismatchError:
 			if attempt == SAVE_TRIES - 1:
@@ -228,6 +232,11 @@ def run_enrichment(
 	Failed, logged, and an error event is published.
 	"""
 	user = user or frappe.session.user
+	# A web form sender (a guest or a website user) just created the record: report
+	# progress to no one, and save the result without a write check.
+	from_web_form = user == "Guest" or frappe.db.get_value("User", user, "user_type") != "System User"
+	if from_web_form:
+		user = None
 	started_on = frappe.utils.now_datetime()
 
 	def progress(step_index, message=""):
@@ -248,7 +257,9 @@ def run_enrichment(
 
 		# //// Neoffice — the read, the mapping and the save in one helper that reads the record again when it moved
 		# meanwhile (maintenance#3399); upstream read, mapped and saved it once, here.
-		changes = _map_and_save(reference_doctype, reference_name, result, cfg)
+		changes = _map_and_save(
+			reference_doctype, reference_name, result, cfg, from_web_form=from_web_form
+		)
 		filled_fields = filled_labels(changes)
 
 		write_run(

@@ -11,6 +11,7 @@
           <PeriodPicker
             :period="doctype"
             :labels="RECORD_LABELS"
+            :title="__('Records')"
             @change="(value) => emit('update:doctype', value)"
           />
         </span>

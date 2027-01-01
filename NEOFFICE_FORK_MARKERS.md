@@ -13,14 +13,14 @@ Tooling: `bvisible/neoffice-ci` → `scripts/fork_markers.py`
 
 ## crm
 
-Fork `bvisible/crm`, branch `version-15`. Upstream `frappe/crm` (default branch `develop`;
-we track its `version-15` branch since 2026-11-13; `main` and its v1.x tags before).
+Fork `bvisible/crm`, branch `version-16` (Frappe 16; `version-15` takes nothing any more since 2026-12-29). Upstream
+`frappe/crm` (default branch `develop`; we merge the release tags of its `version-16` line, v16.x; the `version-15` line from
+2026-11-13 to 2026-12-25, `main` and its v1.x tags before).
 
 ### Fork contracts (`scripts/fork_contracts.py` of `bvisible/neoffice-ci`)
 
-The security fixes below are ports: upstream version-15 had not got them at v15.1.3 (2026-12-25), its version-16 has. If a
-row turns red, upstream put the old code back (or moved it): read the merge, keep the fix. The rows of the invitations, of the
-deals of a contact and of the menu's icons and links left this table on 2026-12-25: they are upstream's own code on both lines.
+If a row turns red, upstream put the old code back (or moved it): read the merge, keep the fix. The two security rows
+(`assignment_rule.py`, `CRM View Settings`) are upstream's own code on this line since v16.10.0; they stay as a guard.
 
 | Contract | Rule | Pattern | Why |
 | --- | --- | --- | --- |
@@ -28,13 +28,18 @@ deals of a contact and of the menu's icons and links left this table on 2026-12-
 | `crm/api/assignment_rule.py` | present | `has_permission\("Assignment Rule", "read", throw=True\)` | 2026-12-25: the list of the assignment rules was open to every signed-in account, a portal one included |
 | `crm/hooks.py` | present | `"CRM View Settings": "crm\.permissions\.view_settings\.has_permission"` | 2026-12-25: any sales user could rewrite by the API the views everybody opens, or another person's |
 | `crm/templates/emails/crm_invitation.html` | absent | `You have been invited\|Accept Invitation` | 2026-12-25: the invitation is written in the language of the person invited; upstream hard-codes it in English |
-| `frontend/src/components/Settings/Settings.vue` | present | `setActiveTab\(activePage && __\(activePage\)\)` | 2026-12-25: a settings page asked by its English name opened « Profil » on a French site |
-| `frontend/src/components/Settings/Settings.vue` | present | `canOpenSettingsPage\('Defaults'\)` | 2026-12-25: a manager who is not System Manager opened a blank page; the boot (`unreadable_settings`) names the pages to leave out |
+| `frontend/src/components/Settings/settingsTabs.js` | present | `canOpenSettingsPage\('defaults'\)` | 2026-12-25: a manager who is not System Manager opened a blank page; the boot (`unreadable_settings`) names the pages to leave out. In `Settings.vue` until v16.11.0 |
+| `frontend/src/components/Controls/Link.vue` | present | `crmUsersQuery\(props\.doctype, filters\)` | 2026-11-18: a manager could assign a prospect to nobody but themselves (`crm.api.session.search_crm_users`) |
+| `frontend/src/components/Layouts/NeoCockpitCRMSidebar.vue` | present | `<CustomizeSidebarDialog />` | 2026-12-30: what upstream mounts in its own `AppSidebar.vue` appears nowhere under our menu; the settings window had been lost that way |
 | `crm/api/dashboard.py` | present | `get_base_currency\(\)` | 2026-12-24: the dashboard shows its amounts in the site's currency, never in dollars by default |
 | `crm/fcrm/doctype/crm_deal/crm_deal.py` | present | `get_base_currency\(\)` | 2026-12-24: the exchange rate of a deal leads to the site's currency |
 | `crm/fcrm/doctype/crm_organization/crm_organization.py` | present | `get_base_currency\(\)` | same, for an organization |
 | `frontend/src/utils/index.js` | present | `dayInWords\(dayjsLocal\(date\), format\)` | 2026-12-24: a date is written in the user's language, not in English |
 | `frontend/src/utils/dashboardCharts.ts` | present | `translateCategory\(config\.data` | 2026-12-24: a chart says its stages and sources in the user's language |
+| `frontend/src/stores/organizations.js` | absent | `'PermissionError'` | 2026-12-30: a refusal is not an ended session: a sales representative was sent from every page of leads to the home |
+| `crm/fcrm/doctype/crm_fields_layout/side_panel.py` | absent | `frappe\.get_list\(` | 2026-12-30: the side panel of a lead was empty for whoever reads leads by a role of their own |
+| `frontend/src/components/GenericRecord/LinkedList*.vue` | present | `linkedListWords` | 2027-01-01: the empty tab of a contact or an organization offers « Nouvelle affaire », in a French that agrees; the phone's `LinkedListPhone.vue` is held by `anEmptyTabOffersTheFirstOne.test.js` |
+| `frontend/vite.config.js` | present | `sharedWords\(\)` | 2026-12-30: without it the generic lists and records are in English |
 
 ### Only on `version-16`: no guided setup, no example data (2026-12-23)
 
@@ -79,11 +84,33 @@ hunk carries its own `//// Neoffice` comment; what a comment cannot say:
 | **`ListFooter.vue`** (added) | frappe-ui's footer writes « of » and « Load More » in its own template; the eight list pages import this wrapper, which draws the `right` slot with translated text. Drop when frappe-ui translates its footer. |
 | **Select columns** | the six list views translate the value of a Select field (`getLabel`), as upstream did only for Link fields: « Todo », « Medium » and the entry channel were English. |
 | **`crm_fields_layout.py`** | the side panel's placeholders and read-only tooltip were built by English concatenation in Python; they are now `_("Add {0}...")` on the translated label. |
-| **Field descriptions** | `Field.vue` hands the control `__(field.description)`; the paragraph at the end of the block already did. |
+| **Field descriptions** | `fieldKit/fieldNode.js` translates a field's description, its placeholder and the choices of a Select (`Field.vue` until v16.11.0, which deleted it). |
 | **Dashboard legends** | the API gives each chart series a translated `label` (`crm/api/dashboard.py`), and `toAxisChartProps` passes it to frappe-ui's `seriesConfig`; the legend printed the key (« Won Deals », « Forecasted »). The unit of the average-time cards is translated too. |
-| **The assignment box lists the team** | `Controls/Link.vue` sends a search of the CRM's users (a `name in [...]` filter on the User doctype: « Attribuer à », the owner fields) to `crm.api.session.search_crm_users` (added, with its test). Frappe's `search_link` answers a desk user who may not read the User doctype with the account itself and nobody else: a manager could assign a prospect to no representative. Drop when the User doctype lets the CRM's roles search their colleagues. |
+| **The assignment box lists the team** | a search of the CRM's users (a `name in [...]` filter on the User doctype: « Attribuer à », the owner fields, « Partager avec ») names the link query `crm.api.session.search_crm_users` (added, with its test; a query of `search_link` since v16.11.0, a method of its own before). `frontend/src/utils/crmUsersQuery.js` (added) says when; `Controls/Link.vue`, `Controls/SheetPicker.vue`, `fieldKit/UserField.vue` and `composables/recordPeople.js` ask it. Frappe's `search_link` answers a desk user who may not read the User doctype with the account itself and nobody else: a manager could assign a prospect to no representative. Drop when the User doctype lets the CRM's roles search their colleagues. |
 | **Read-only Select** | the side panel shows a read-only Select field (« Entrée par ») with its option translated. |
 | **Not done** | the editor toolbar's « Heading » and table buttons (frappe-ui's TextEditor), dayjs's English month names in the call log. |
+
+### Merge record — upstream `version-16` v16.11.0, 2027-01-01
+
+**BASE is now upstream tag `v16.11.0`** (`ec0749a53`), merged whole on top of `f09304aad` (upstream v16.10.0): 182 upstream
+commits, 31 conflicting files. Measure the next merge with `git merge-tree --write-tree origin/version-16 <tag>`.
+
+| | |
+|---|---|
+| **Deleted upstream — our change had nothing left to change** | `Controls/Grid.vue`, `FieldLayout/Field.vue`, `ListViews/ContactsListView.vue`, `ListViews/OrganizationsListView.vue`: contacts and organizations are now drawn by the generic list and record pages and by the field kit. Upstream's kit carries what we had added there (a phone field of type `tel`, the translated footer, the wrapped read-only text, the formatted dates), so our `utils/readOnlyValue.js` and its test went too. |
+| **The pages of a contact and of an organization** | `pages/Contact.vue`, `MobileContact.vue`, `Organization.vue`, `MobileOrganization.vue` are gone: upstream's generic record page draws them (`doctypes/contact/record.js`, `doctypes/crm_organization/record.js`). It does by itself what our two fixes of 2027-01-01 did there: an empty tab offers the first deal or contact, prefilled, and a tab is known by its name in every language. `tests/unit/anEmptyTabOffersTheFirstOne.test.js` now plays upstream's pieces. Only the French is ours: `utils/linkedListWords.js` (added), read by `LinkedListActions.vue`, `LinkedListTab.vue`, `LinkedListPanel.vue` and `phone/LinkedListPhone.vue`, says « Nouvelle affaire » and « Affaires : rien pour l'instant » where « New {0} » and « No {0} yet » cannot agree with the noun. |
+| **Absorbed upstream — our patch removed** | the `override_whitelisted_methods` shim of `crm/hooks.py` (`frappe.desk.form.assign_to.*` now has upstream's own four checks; the two definitions had merged without a conflict and ours, the second, cancelled theirs: `crm/tests/test_a_hook_is_defined_once.py`, added), `crm/telemetry.py`, `Settings.vue` (a settings page has an address, `#settings/<page>`, and still answers to its English name). |
+| **Shims of Frappe 15 removed** | the stand-in test of `crm/automation/events.py` and `test_automation_engine_is_the_real_one.py`: the engine ships with Frappe 16. |
+| **Written again on upstream's new files** | the translated values of the generic lists, groups and Kanban columns (`translateValue` in `utils/genericList.js`), the field kit's words (`fieldKit/fieldNode.js`), the pages of the settings a person cannot read (`settingsTabs.js`), the CRM's users in every picker (`crmUsersQuery.js`), the pages a sales representative does not have, now also out of the saved views of the menu and of the palette's « Create » (`getSidebarSections`, `useCRMCommands.js`). |
+| **`NeoCockpitCRMSidebar.vue`** | draws the rows of upstream's customizable sidebar (`getSidebarSections`: pages, public and pinned views, lists of other documents, sections that fold) in place of a fixed list, and leads to the window that arranges them. |
+| **`frontend/sharedWords.js`** (added, plugged in `vite.config.js`) | the generic lists and records are drawn by two shared packages (frappe-ui 1.2 and `frappe/ui` of the framework) that write most of their words in English in their own files. A table of these words, applied when the bundle is built, passes them through `__()`; the build warns (« is no longer there ») about a word upstream has moved, and `tests/unit/sharedWords.test.js` holds the table against the installed packages. Read the warnings after each upstream merge. To drop, file by file, once upstream translates them. Written for the pieces of Frappe 16.69.1, which says the words of the phone field itself: a test refuses a word translated twice, and one the file no longer has. |
+| **The state of a deal or a lead in a generic list** | `GenericCell.vue`, `genericListPhone.js` and `LinkedListPanel.vue` say it in French with its colour, as our lists did before the generic pages; the quick filters say their field's translated label (`genericListView.js`), the foot of the list « 7 sur 7 » (`GenericListFooter.vue`), and the date of the last change can be read in dark mode (upstream gives it no colour). |
+| **What a role other than the CRM's three may read** | 16.11 refuses the list of organizations and the layout of a side panel to an account that reads leads by another role (a sales representative). `stores/organizations.js` took that refusal for an ended session: every page of leads went back to the home; only an ended session does now. `crm_fields_layout/side_panel.py` reads the layout once the right on the doctype is given, as `get_fields_layout` does (`crm/tests/test_a_reader_of_leads_gets_its_side_panel.py`, added). |
+| **Settings: a line that pushed its switch out of the window** | `GeneralSettings.vue`, `DashboardSettings.vue`: a French description is longer than the window and upstream keeps it on one row; it wraps. Same reason in `Activities.vue`: an e-mail was wider than a phone. |
+| **Left out: « Explore CRM »** | upstream reads the guides of docs.frappe.io inside the CRM, in English and about Frappe's product. The palette and the application's menu do not offer it (`useCRMCommands.js`, `standard_dropdown_items` in `crm/hooks.py`); its files stay as upstream's. To put back if the guides can come from our manual. |
+| **`crm/api/page_routes.json`** (no comment possible) | `team` added to `page_words`: the word of our route `/team/:name`, so that no document's list takes it. |
+| **Migration** | five patches of upstream; `bench migrate` is required. |
+| **Upstream's `changelog.yml`** | sends a page to docs.frappe.io on a published release. This fork publishes none: it never runs. |
 
 ### Merge record — upstream `version-15` v15.1.3, 2026-12-25
 
@@ -184,6 +211,7 @@ fixture, no permission rule. There is nothing of ours in the CRM backend.
 |---|---|---|
 | `package.json` | `build` became a guard: skip `yarn build` when `crm/public/frontend/assets` already exists, unless `FORCE_REBUILD=1`; the real build moved to `build:force`. Reason: the artifacts are committed (see below), so an instance must never rebuild. Commit `f303b6ed`. | Keep ours, re-apply upstream's other scripts. |
 | `frontend/package.json` | `build` / `build:force` wrapped in `cross-env NODE_OPTIONS=--max-old-space-size=4096` (the build OOMs on a 4 GB VM); `cross-env ^10.1.0` added to devDependencies; `frappe-ui` pinned to the exact `0.1.201` instead of `^0.1.201` (a floating minor changed the sidebar under us). Commits `d7c4209b`, `9b8eb395`, `aecf7240`. | Keep the pin and the NODE_OPTIONS; take upstream's dependency bumps. |
+| `crm/api/page_routes.json` | `team` added to `page_words`: the first word of our route `/team/:name` (`TeamPage`). `tests/unit/pageRoutes.test.js` compares the file with the router. | Keep the word as long as the route is there. |
 | `.mcp.json` | **Added file, no upstream equivalent.** Declared two local MCP servers (`po-translation`, `poeditor`) by absolute path under `/Users/jeremy/mcp/`. Machine-specific; the `POEDITOR_API_TOKEN` value was the placeholder `your_token_here_if_you_use_poeditor_com`, not a secret. Added by commit `5afea979` without a word about it in the message. **Deleted 2026-09-04** — dead on every machine but one, and it shipped to every instance. | Nothing to merge. |
 | `frappe-ui` (git submodule pointer) | **Resolved 2026-09-06 (tracker #233): commit `aecf7240` ("Update FR") moved it BACKWARDS.** `3423aa5b` is upstream `frappe-ui` v0.1.120 of 2025-03-24; the pointer it replaced, `c9a0fc93`, is v0.1.200 of 2025-09-22 — and `frontend/package.json` pins the npm package to `0.1.201`. So the bump was a stale local checkout committed by accident, not a decision. Restored to `c9a0fc93`, which matches the npm pin. No production impact either way: the submodule is only an alias source for local dev (`vite.config.js` adds it when `isDev`), the shipped build uses the npm package. | Take upstream's pointer at the merge — it is now `f730c189`, v1.0.0-beta.29, which belongs with a newer crm. |
 | `crm/locale/fr.po`, `crm/locale/main.pot` | Our French pass (+1893 / −1634 on `fr.po`). See "Known defects". | Merge with the PO tooling (`bench generate-pot-file` / `update-po-files`), never by hand. |

@@ -23,12 +23,15 @@
     </div>
 
     <div class="flex-1 flex flex-col overflow-y-auto">
-      <div class="flex items-center justify-between py-3 px-2">
+      <!-- //// Neoffice — gap-4: see the description below -->
+      <div class="flex gap-4 items-center justify-between py-3 px-2">
         <div class="flex flex-col">
           <div class="text-p-base-medium text-ink-gray-7 truncate">
             {{ __('Enable Forecasting') }}
           </div>
-          <div class="text-p-sm text-ink-gray-5 truncate">
+          <!-- //// Neoffice — no `truncate`: a French description is longer than the window and pushed the switch out of it.
+               It wraps, as in the other rows. To drop when upstream does the same. -->
+          <div class="text-p-sm text-ink-gray-5">
             {{
               __(
                 'Makes "Expected Closure Date" and "Expected Deal Value" mandatory for deal value forecasting',
@@ -41,12 +44,15 @@
         </div>
       </div>
       <div class="h-px border-t mx-2 border-outline-elevation-2" />
-      <div class="flex items-center justify-between py-3 px-2">
+      <!-- //// Neoffice — gap-4: see the description below -->
+      <div class="flex gap-4 items-center justify-between py-3 px-2">
         <div class="flex flex-col">
           <div class="text-p-base-medium text-ink-gray-7 truncate">
             {{ __('Auto Update Expected Deal Value') }}
           </div>
-          <div class="text-p-sm text-ink-gray-5 truncate">
+          <!-- //// Neoffice — no `truncate`: a French description is longer than the window and pushed the switch out of it.
+               It wraps, as in the other rows. To drop when upstream does the same. -->
+          <div class="text-p-sm text-ink-gray-5">
             {{
               __(
                 'Automatically update "Expected Deal Value" based on the total value of associated products in a deal',

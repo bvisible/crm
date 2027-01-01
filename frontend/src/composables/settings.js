@@ -1,3 +1,6 @@
+import router from '@/router'
+import { isPhone } from '@/composables/phone'
+import { getSettingsHash, parseSettingsHash } from '@/utils/settingsHash'
 import { computed, ref, watch } from 'vue'
 
 export const mobileSidebarOpened = ref(false)
@@ -25,24 +28,103 @@ export function onMobileSidebarClosed() {
 
 export const isMobileView = computed(() => window.innerWidth < 768)
 
-export const showSettings = ref(false)
-
 export const disableSettingModalOutsideClick = ref(false)
-
-export const activeSettingsPage = ref('')
 
 //// Neoffice — four pages of the settings show a document of Frappe that a manager of the CRM may not read (upstream
 //// shows them to every « Sales Manager »): « Defaults » crashed into a blank page; « Accounts », « Assignment Rules »
-//// and, on Frappe 16, « Workflow Automations » said there was none. Where only Administrator is System Manager,
-//// everybody met it. The boot (`crm/www/crm.py`) names the documents the person cannot read; their pages leave the
-//// window and the command palette. To drop when upstream asks for the right itself.
+//// and « Workflow Automations » said there was none. Where only Administrator is System Manager, everybody met it.
+//// The boot (`crm/www/crm.py`) names the documents the person cannot read; their pages leave the window and the
+//// command palette. A page is named by its key, or by the English label the palette uses. To drop when upstream asks
+//// for the right itself.
 const DOCUMENT_OF_PAGE = {
+  defaults: 'System Settings',
   Defaults: 'System Settings',
+  'email-accounts': 'Email Account',
   Accounts: 'Email Account',
+  'assignment-rules': 'Assignment Rule',
   'Assignment Rules': 'Assignment Rule',
-  'Workflow Automations': 'Automation Flow', //// Neoffice — the engine of Frappe 16
+  'workflow-automations': 'Automation Flow',
+  'Workflow Automations': 'Automation Flow',
 }
 
 export function canOpenSettingsPage(page) {
   return !window.unreadable_settings?.includes(DOCUMENT_OF_PAGE[page])
+}
+
+const settingsPageInUrl = computed(() =>
+  parseSettingsHash(router.currentRoute.value.hash),
+)
+
+/** True while the URL hash is a settings address. */
+export const showSettings = computed(() => settingsPageInUrl.value !== null)
+
+/** The page key in the settings address, '' for a bare "#settings". */
+export const activeSettingsPage = computed(() => settingsPageInUrl.value || '')
+
+/**
+ * Opens CRM Settings over the current route at a page key ('' for the first
+ * page; on a phone, the list of pages). Older callers may pass a page label.
+ */
+export async function openSettings(page = '') {
+  if (!showSettings.value) {
+    // each settings entry remembers the entry that opened Settings, so closing returns there
+    const opener = window.history.state?.position ?? null
+    // on a phone a page opens over the list, so Back returns to it
+    if (isPhone.value && page) await goToHash(getSettingsHash(), false, opener)
+    return goToHash(getSettingsHash(page), false, opener)
+  }
+  // a computer moves between pages in place, so Back closes Settings;
+  // a phone stacks them, so Back returns to the page before
+  return goToHash(getSettingsHash(page), !isPhone.value)
+}
+
+export function replaceSettingsPage(page) {
+  return goToHash(getSettingsHash(page), true)
+}
+
+/** Closes Settings; the route under it stays as it is. */
+export function closeSettings() {
+  const { position, settingsOpener, backClose } = window.history.state || {}
+  // going back, not forward, so a later Back does not reopen Settings
+  if (
+    !backClose?.length &&
+    settingsOpener != null &&
+    position > settingsOpener
+  ) {
+    return router.go(settingsOpener - position)
+  }
+  return goToHash('', true, null)
+}
+
+/** From a settings page back to the list of pages (phone). */
+export function showSettingsList() {
+  const route = router.currentRoute.value
+  const { back, backClose } = window.history.state || {}
+  const [backPath, backHash] = splitHash(back)
+  const isListBelow =
+    !backClose?.length &&
+    backPath === splitHash(route.fullPath)[0] &&
+    backHash === getSettingsHash()
+  if (isListBelow) return router.back()
+  return goToHash(getSettingsHash(), true)
+}
+
+// A replaced entry drops the ids of phone layers on it, so their unwind
+// does not step back into Settings once it has closed.
+function goToHash(hash, replace, settingsOpener = currentOpener()) {
+  const { path, query } = router.currentRoute.value
+  const state = { settingsOpener, ...(replace && { backClose: null }) }
+  return router[replace ? 'replace' : 'push']({ path, query, hash, state })
+}
+
+function currentOpener() {
+  return window.history.state?.settingsOpener ?? null
+}
+
+function splitHash(fullPath) {
+  if (typeof fullPath !== 'string') return [null, '']
+  const index = fullPath.indexOf('#')
+  return index === -1
+    ? [fullPath, '']
+    : [fullPath.slice(0, index), decodeURIComponent(fullPath.slice(index))]
 }

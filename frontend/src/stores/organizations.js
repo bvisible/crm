@@ -17,9 +17,11 @@ export const organizationsStore = defineStore('crm-organizations', () => {
       return organizations
     },
     onError(error) {
-      const isAuthError = ['AuthenticationError', 'PermissionError'].includes(
-        error?.exc_type,
-      )
+      //// Neoffice — upstream takes a refusal (`PermissionError`) for a session that ended too: since 16.11 the server
+      //// refuses this list to an account that may not read organizations (a sales representative, `crm.utils.crm_roles`),
+      //// whose every page of leads was then sent to the sign-in page, and back to the home. As in `users.js`, only an
+      //// ended session goes there. To drop when upstream does the same.
+      const isAuthError = error?.exc_type === 'AuthenticationError'
 
       if (isAuthError) {
         window.location.href = '/login?redirect-to=/crm'

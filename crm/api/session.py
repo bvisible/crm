@@ -147,33 +147,32 @@ def get_users(include_all: bool = False):
 	return users, crm_users
 
 
-# //// Neoffice — added: the user search of the CRM's assignment box and owner fields. They asked `frappe.desk.search.search_link` for
-# //// the CRM's users, and Frappe answers a desk user who may not read the User doctype with the account itself and nobody else: a
-# //// manager could assign a prospect to no representative (« Attribuer à » listed only the manager, 18.11). The CRM's users are what
-# //// `get_users` already hands every CRM account, so the same list is searched here, in the shape of `search_link`.
+# //// Neoffice — added: the link query of the CRM's pickers of a person (the assignment box, the owner fields, « share with »). They
+# //// ask `frappe.desk.search.search_link` for users, and Frappe answers a desk user who may not read the User doctype with the
+# //// account itself and nobody else: a manager could assign a prospect to no representative (« Attribuer à » listed only the
+# //// manager, 18.11). The CRM's users are what `get_users` already hands every CRM account, so the same list is searched here. The
+# //// front names this query in `frontend/src/utils/crmUsersQuery.js`.
 @frappe.whitelist()
 def search_crm_users(  # permission-check: ok the CRM's own role check, `get_session_role_flags`, comes first
-	txt: str = "", filters=None, page_length: int = 20
-) -> list:
-	"""The CRM's users whose name or full name contains `txt`: [{value, description}], as `search_link` answers.
+	doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict | list | None = None
+) -> list[tuple[str, str]]:
+	"""The CRM's users whose name or full name contains `txt`, one page of (name, full name) from `start`.
 
 	Only an account of the CRM may ask (`get_users` refuses the others), and `filters` can only narrow the list: a `name in [...]`
 	given by the screen keeps the users named there.
 	"""
 	get_session_role_flags()
 	_users, crm_users = get_users()
-	filters = frappe.parse_json(filters) if filters else {}
 	names = filters.get("name") if isinstance(filters, dict) else None
-	allowed = set(names[1]) if isinstance(names, (list, tuple)) and len(names) == 2 and names[0] == "in" else None
+	allowed = set(names[1]) if isinstance(names, list | tuple) and len(names) == 2 and names[0] == "in" else None
 	query = (txt or "").strip().lower()
-	found = []
-	for user in crm_users:
-		if allowed is not None and user.name not in allowed:
-			continue
-		if query and query not in user.name.lower() and query not in (user.full_name or "").lower():
-			continue
-		found.append({"value": user.name, "description": user.full_name or user.name})
-	return found[: int(page_length or 20)]
+	found = [
+		(user.name, user.full_name or user.name)
+		for user in crm_users
+		if (allowed is None or user.name in allowed)
+		and (not query or query in user.name.lower() or query in (user.full_name or "").lower())
+	]
+	return found[start : start + page_len]
 
 
 @frappe.whitelist()
@@ -208,6 +207,7 @@ def get_organizations():
 		fields=["*"],
 		order_by="name asc",
 		distinct=True,
+		ignore_permissions=False,
 	).run(as_dict=1)
 
 	return organizations

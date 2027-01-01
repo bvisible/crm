@@ -51,7 +51,11 @@
               </Popover>
               <!-- //// Neoffice — the column's name read through the catalogue, as the status menus read it (columnLabel) -->
               <div class="text-ink-gray-9">
-                {{ columnLabel(column.column.name) }}
+                {{
+                  options.getColumnLabel?.(column.column.name) ??
+                  //// Neoffice — `columnLabel(…)` (upstream: the bare name)
+                  columnLabel(column.column.name)
+                }}
               </div>
             </div>
             <div class="flex">
@@ -210,6 +214,8 @@ defineProps({
       getRoute: null,
       onClick: null,
       onNewClick: null,
+      // a Link column shows its record's title
+      getColumnLabel: null,
     }),
   },
 })

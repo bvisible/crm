@@ -5,12 +5,19 @@ import path from 'path'
 import { VitePWA } from 'vite-plugin-pwa'
 import frappeui from 'frappe-ui/vite'
 import { whatsappUISource } from './whatsapp-ui.js'
-import { frameworkUIExportAliases } from './framework-ui.js'
+import {
+  absentCodePackAliases,
+  frameworkUIExportAliases,
+} from './framework-ui.js'
+//// Neoffice — see the file
+import sharedWords from './sharedWords.js'
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
   const config = {
     plugins: [
+      //// Neoffice — the words of Frappe's shared pieces (lists, fields, uploads) in the reader's language: see the file
+      sharedWords(),
       vue(),
       vueJsx(),
       VitePWA({
@@ -31,6 +38,7 @@ export default defineConfig(() => {
         { find: '@', replacement: path.resolve(import.meta.dirname, 'src') },
         // ahead of '@framework/ui': the exact subpaths its package.json exports
         ...frameworkUIExportAliases(),
+        ...absentCodePackAliases(),
         // ahead of '@framework/ui': the island lives outside ui/src
         {
           find: '@framework/ui/island',
@@ -79,10 +87,6 @@ export default defineConfig(() => {
         'jsbarcode',
         // ConditionBuilder's drag handles; resolved from the host for the same reason
         'vuedraggable',
-        //// Neoffice — the Barcode field of @framework/ui imports it since frappe 16.68, whose latest release this build
-        //// takes: without it here and in package.json the build stops. Upstream's develop has both lines: drop this
-        //// marker when the merge brings them.
-        'jsbarcode',
         '@tiptap/core',
         '@tiptap/pm',
         '@tiptap/vue-3',
@@ -96,6 +100,14 @@ export default defineConfig(() => {
         '@codemirror/commands',
         '@codemirror/language',
         '@codemirror/search',
+        // the kit's Code field: JSON lint and the JSON and Markdown grammars
+        '@codemirror/lang-json',
+        '@codemirror/lang-markdown',
+        '@codemirror/lint',
+        // the grammars' parser and tags: a nested copy breaks highlighting ("tags is not iterable")
+        '@lezer/common',
+        '@lezer/highlight',
+        '@lezer/lr',
         'marked',
         // the kit's Text Editor read view highlights code blocks with it (lazy)
         'lowlight',

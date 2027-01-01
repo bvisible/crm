@@ -151,3 +151,57 @@ Widget
 X (Twitter)
 youtube
 {0} messages
+1 page
+Cc
+Menu
+Navigation
+Page · {0}
+twitter
+YouTube
+{0} pages
+{0}: {1}
+…
+#
+# 16.11: the words of Frappe's shared pieces that the CRM now says (frontend/sharedWords.js), in French at another app already.
+1 file uploaded
+1 row
+Attach a file
+Attach file
+Attach files
+Attach image
+Calendar dates
+Clear All
+Crop
+Crop image
+Hide {0}
+Loading chart
+Mixed
+No data
+No image
+No records
+No results
+No rows
+Now
+Privacy
+Replace
+Row
+Select All
+Select date & time
+Select field
+Select month
+Select month and year
+Select option
+Select options
+Select range
+Select row {0}
+Select time
+Select year
+Selected
+Shortcuts
+Show {0}
+Take a photo
+Upload failed
+Upload from device
+Upload {0} files
+{0} files uploaded
+{0} more

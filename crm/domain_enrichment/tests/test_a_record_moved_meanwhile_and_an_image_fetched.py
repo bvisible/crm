@@ -40,14 +40,15 @@ class Record:
 		self.mismatches = mismatches
 		self.check_permission = mock.Mock()
 
-	def save(self):
+	def save(self, ignore_permissions=False):
+		self.ignored_permissions = ignore_permissions
 		if self.mismatches:
 			raise frappe.TimestampMismatchError("Document has been modified after you have opened it")
 		Record.saved += 1
 
 
 class TheRecordMovedMeanwhile(unittest.TestCase):
-	def run_it(self, mismatches):
+	def run_it(self, mismatches, user_type="System User"):
 		"""`mismatches` saves meet someone else's; each read returns a record that knows how many are left."""
 		reads = []
 
@@ -59,6 +60,7 @@ class TheRecordMovedMeanwhile(unittest.TestCase):
 		Record.saved = 0
 		written = mock.Mock(return_value="RUN-1")
 		db = mock.MagicMock()
+		db.get_value.return_value = user_type
 		rollback = db.rollback
 		with (
 			mock.patch.object(tasks, "get_config", return_value=SimpleNamespace()),
@@ -99,6 +101,18 @@ class TheRecordMovedMeanwhile(unittest.TestCase):
 		self.assertEqual(status, "Completed")
 		self.assertEqual(len(reads), 1)
 		rollback.assert_not_called()
+
+	def test_the_right_to_write_is_asked_of_whoever_enriches_except_the_sender_of_a_web_form(self):
+		reads, _status, _rollback, _mapped = self.run_it(mismatches=1)
+		for record in reads:
+			record.check_permission.assert_called_once_with("write")
+			self.assertFalse(record.ignored_permissions)
+
+		reads, status, _rollback, _mapped = self.run_it(mismatches=1, user_type="Website User")
+		self.assertEqual(status, "Completed")
+		for record in reads:
+			record.check_permission.assert_not_called()
+			self.assertTrue(record.ignored_permissions)
 
 
 class Response:

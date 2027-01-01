@@ -417,6 +417,11 @@ import _ from 'lodash'
 import { importListFilters, withoutImportQuery } from '@/utils/dataImport'
 //// Neoffice — a reload asked while the list loads waits for it (utils/whenIdle.js)
 import { whenIdle } from '@/utils/whenIdle'
+import {
+  getListQueryFilters,
+  LIST_FILTERS_LABEL_QUERY,
+  LIST_FILTERS_QUERY,
+} from '@/utils/genericListView'
 import ImportIcon from '~icons/lucide/import'
 
 const props = defineProps({
@@ -459,11 +464,24 @@ const router = useRouter()
 const defaultFilters = computed(() => ({
   ...props.filters,
   ...importListFilters(route.query),
+  ...getListQueryFilters(route.query),
 }))
 
 const filterChip = computed(() => {
   if (props.filtersLabel) {
     return { label: props.filtersLabel, clear: () => emit('clearFilters') }
+  }
+  if (route.query[LIST_FILTERS_QUERY]) {
+    const query = { ...route.query }
+    const linkedTo = query[LIST_FILTERS_LABEL_QUERY]
+    delete query[LIST_FILTERS_QUERY]
+    delete query[LIST_FILTERS_LABEL_QUERY]
+    return {
+      label: linkedTo
+        ? __('Linked to {0}', [linkedTo])
+        : __('Linked to a record'),
+      clear: () => router.replace({ query }),
+    }
   }
   if (route.query.import) {
     return {
@@ -997,7 +1015,7 @@ function removeQuickFilter(f) {
 }
 
 const updateQuickFilters = createResource({
-  url: 'crm.api.doc.update_quick_filters',
+  url: 'crm.api.list_view.set_quick_filters',
   onSuccess() {
     customizeQuickFilter.value = false
 
@@ -1008,15 +1026,11 @@ const updateQuickFilters = createResource({
 })
 
 function saveQuickFilters() {
-  let new_filters =
-    newQuickFilters.value?.map((filter) => filter.fieldname) || []
-  let old_filters = quickFilters.data?.map((filter) => filter.fieldname) || []
-
   updateQuickFilters.update({
     params: {
-      quick_filters: JSON.stringify(new_filters),
-      old_filters: JSON.stringify(old_filters),
       doctype: props.doctype,
+      fieldnames:
+        newQuickFilters.value?.map((filter) => filter.fieldname) || [],
     },
   })
 
@@ -1078,7 +1092,8 @@ const quickFilterList = computed(() => {
 })
 
 const quickFilters = createResource({
-  url: 'crm.api.doc.get_quick_filters',
+  url: 'crm.api.list_view.get_quick_filters',
+  method: 'GET',
   params: { doctype: props.doctype },
   cache: ['Quick Filters', props.doctype],
   onSuccess(filters) {
@@ -1089,7 +1104,8 @@ const quickFilters = createResource({
 if (!quickFilters.data) quickFilters.fetch()
 
 const filterableFields = createResource({
-  url: 'crm.api.doc.get_filterable_fields',
+  url: 'crm.api.list_view.get_filter_fields',
+  method: 'GET',
   params: { doctype: props.doctype },
   cache: ['filterableFields', props.doctype],
 })

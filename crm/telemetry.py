@@ -2,33 +2,7 @@
 
 import frappe
 from frappe.utils import add_days, nowdate
-from frappe.utils.telemetry import capture
-
-# //// Neoffice — upstream imports is_pulse_enabled from frappe.utils.telemetry.
-# //// That helper landed in Frappe v16; it does not exist in v15 (not even in
-# //// frappe/frappe version-15), so the bare import raised ImportError and took
-# //// this whole module down with it — meaning the `daily` scheduler entry
-# //// crm.telemetry.capture_feature_state failed on every instance of the fleet.
-# //// The fallback returns False: no pulse, no telemetry, which is what we want
-# //// on customer sites anyway. Drop this shim once the fleet is on v16.
-try:
-	from frappe.utils.telemetry import is_pulse_enabled
-except ImportError:
-
-	def is_pulse_enabled() -> bool:
-		return False
-
-
-
-# //// Neoffice — added (no upstream equivalent). Stands in for
-# //// frappe.utils.telemetry.pulse.client.boot_config, a Frappe v16 endpoint our v15 fork
-# //// does not have: frappe-ui's telemetryPlugin (frontend/src/main.js) calls it on every
-# //// CRM load, and each call answered 417 (#366). hooks.py routes the method here through
-# //// override_whitelisted_methods. Pulse is reported disabled, so frappe-ui never loads its
-# //// external telemetry script either. Drop this and the hook once the fleet runs v16.
-@frappe.whitelist(allow_guest=True)
-def pulse_boot_config() -> dict:
-	return {"enabled": False}
+from frappe.utils.telemetry import capture, is_pulse_enabled
 
 
 def capture_feature_state():
