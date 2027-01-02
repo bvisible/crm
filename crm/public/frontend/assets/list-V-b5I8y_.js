@@ -1,1 +1,0 @@
-import{Ct as e,bt as t}from"./vue.runtime.esm-bundler-DNNHColj.js";import{t as n}from"./statuses-dcillP4I.js";import{t as r}from"./DealModal-DIkF82Qs.js";t();var i=class{onLoad(){n()}onRender(){this.create={component:e(r)}}};export{i as CRMDeal};

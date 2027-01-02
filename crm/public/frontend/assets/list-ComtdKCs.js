@@ -1,0 +1,1 @@
+import{V as e}from"./Icon-CMOy-uCu.js";var t=class{onRender(){this.columns=[{fieldname:`website`,format:t=>e(t)||``}]}};export{t as CRMOrganization};

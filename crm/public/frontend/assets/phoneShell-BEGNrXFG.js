@@ -1,1 +1,0 @@
-import{Dt as e,I as t,K as n,b as r,bt as i,ut as a}from"./vue.runtime.esm-bundler-DNNHColj.js";import{t as o}from"./phone-BW1As58-.js";t(),i();var s=e(new Set),c=0,l=r(()=>s.value.size>0);function u(e=()=>!0){let t=++c,r=e=>{let n=new Set(s.value);e?n.add(t):n.delete(t),s.value=n};a(()=>o.value&&!!e(),r,{immediate:!0}),n(()=>r(!1))}export{u as n,l as t};

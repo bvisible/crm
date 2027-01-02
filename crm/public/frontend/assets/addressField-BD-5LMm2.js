@@ -1,1 +1,0 @@
-import{r as e}from"./document-6fEFfHrZ.js";import{$ as t,n}from"./index-C2LftGiA.js";function r(e,t){return{create:(n,r)=>{i(e,t()),r?.()},edit:n=>i(e,t(),n)}}function i(r,i,a=null){n().showModal({name:a,doctype:`Address`,callbacks:{afterInsert:n=>{t().capture(`address_created`);let{document:a}=e(r,i);a.doc.address=n.name,a.save.submit()}}})}export{r as t};
