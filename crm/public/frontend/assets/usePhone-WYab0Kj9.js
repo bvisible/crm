@@ -1,0 +1,1 @@
+import{A as e,B as t}from"./useReactiveSlots-CvTLG9WC.js";var n=t(()=>e(`(max-width: 639.98px)`));export{n as t};

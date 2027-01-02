@@ -1,0 +1,1 @@
+var e=()=>[],t=e,n=e,r=e,i=e,a=e;export{t as python,n as sass,r as sql,i as xml,a as yaml};

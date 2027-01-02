@@ -1,0 +1,1 @@
+function e(e,t){return e.find(e=>e.fieldname===t)?.direction??null}function t(t,n){return[{fieldname:n,direction:e(t,n)===`asc`?`desc`:`asc`}]}export{t as n,e as t};

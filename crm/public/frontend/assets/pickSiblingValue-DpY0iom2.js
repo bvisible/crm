@@ -1,0 +1,1 @@
+function e(e){return e!=null&&e!==``}function t(t,n){let r=t.row?.[n];if(e(r))return r;let i=t.doc?.[n];return e(i)?i:t.parentDoc?.[n]}export{t};

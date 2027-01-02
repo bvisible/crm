@@ -1,0 +1,1 @@
+import{t as e}from"./frappeRequest-Dh5rW7fH.js";function t(t,n={},r={}){return e({url:t,method:`POST`,params:n??{},headers:r.headers,onError:e=>{r.onError&&e.response&&r.onError({response:e.response,status:e.status??e.response.status,error:e})}})}export{t};
