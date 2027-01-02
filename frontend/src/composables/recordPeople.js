@@ -185,9 +185,11 @@ export function useUserSearch(pinned, { offerMe = false } = {}) {
         page_length: 20,
       })
       if (request === lastRequest) {
+        //// Neoffice — the description first, which is the person's name: Frappe gives the name of a User as its label only
+        //// when the User doctype shows titles in links, else the address, and the lists showed the address twice
         results.value = found.map((result) => ({
           value: result.value,
-          label: result.label || result.value,
+          label: result.description || result.label || result.value,
         }))
       }
     } finally {

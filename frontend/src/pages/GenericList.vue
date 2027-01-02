@@ -102,10 +102,12 @@
           @create="create"
         />
       </template>
+      <!-- //// Neoffice — the title in words that agree, by the name the page bears (utils/linkedListWords.js): upstream's
+      //// « No {0} yet » around the doctype read « Aucun Organisation CRM pour l'instant » -->
       <EmptyState
         v-else-if="isEmpty && !isFiltered"
         :name="doctype"
-        :title="__('No {0} yet', [__(doctype)])"
+        :title="getEmptyTitle(getDoctypeLabel(doctype))"
         :description="doctypeMeta?.description || ''"
         :importDoctype="permissions.import ? doctype : ''"
         :onCreate="permissions.create ? () => create() : null"
@@ -231,6 +233,7 @@ import {
   withStandardUserFields,
 } from '@/utils/genericList'
 import { getGroupByField } from '@/utils/genericListView'
+import { getEmptyTitle } from '@/utils/linkedListWords' //// Neoffice — see the empty list
 import { call, toast, usePageMeta } from 'frappe-ui'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'

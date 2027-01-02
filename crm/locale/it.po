@@ -8993,3 +8993,13 @@ msgstr "Oggetto e-mail per il lead"
 #: crm/i18n_anchors.py:30
 msgid "Unassign Condition JSON"
 msgstr "Condizione di annullamento assegnazione JSON"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:38
+msgctxt "Rows of the menu"
+msgid "Items"
+msgstr "Voci"
+
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:141
+msgctxt "Write a message"
+msgid "New email"
+msgstr "Scrivi e-mail"

@@ -15,7 +15,13 @@ const OrganizationCell = markRaw({
             label: props.value,
             size: 'sm',
           }),
-          h('span', { class: 'truncate text-base' }, props.value),
+          //// Neoffice — text-ink-gray-7, as the other cells of the list: upstream gives this one no colour, black on
+          //// black in dark mode. Drop when upstream colours it.
+          h(
+            'span',
+            { class: 'truncate text-base text-ink-gray-7' },
+            props.value,
+          ),
         ])
       : null,
 })

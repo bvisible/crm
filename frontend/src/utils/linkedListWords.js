@@ -10,7 +10,7 @@ export function getNewLabel(noun) {
   return said === phrase ? __('New {0}', [__(noun)]) : said
 }
 
-/** An empty list, named as its tab is. The context keeps the words of another app of the site away. */
+/** An empty list, named as its tab or its page is. The context keeps the words of another app of the site away. */
 export function getEmptyTitle(plural) {
   return __('No {0} yet', [plural], 'CRM linked records')
 }

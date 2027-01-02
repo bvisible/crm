@@ -78,10 +78,12 @@
         />
       </div>
       <p class="text-base-medium text-ink-gray-8">
+        <!-- //// Neoffice — the words of the computer's list (pages/GenericList.vue), which agree: upstream's « No {0} yet »
+        //// around the doctype read « Aucun Organisation CRM pour l'instant » -->
         {{
           isFiltered
-            ? __('No {0} match these filters', [__(view.doctype)])
-            : __('No {0} yet', [__(view.doctype)])
+            ? __('No matching records')
+            : getEmptyTitle(getDoctypeLabel(view.doctype))
         }}
       </p>
       <p
@@ -145,7 +147,10 @@ import PhoneListControls from '@/components/ListViews/phone/PhoneListControls.vu
 import PhoneListRows from '@/components/ListViews/phone/PhoneListRows.vue'
 import PhoneSelectionBar from '@/components/ListViews/phone/PhoneSelectionBar.vue'
 import PullToRefresh from '@/components/PullToRefresh.vue'
+//// Neoffice — getDoctypeLabel, getEmptyTitle: see the empty list
+import { getDoctypeLabel } from '@/utils/doctypeRoutes'
 import { getBulkActionOptions } from '@/utils/genericList'
+import { getEmptyTitle } from '@/utils/linkedListWords'
 import { Skeleton } from 'frappe-ui'
 import { computed, ref, watch } from 'vue'
 

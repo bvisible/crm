@@ -133,7 +133,13 @@ const emptyState = computed(
       emails: {
         title: __('No emails yet'),
         description: __('Emails sent to or from this record show up here.'),
-        action: { key: 'email', label: __('New email') },
+        //// Neoffice — with a context: a bare « New email » is said in Frappe's words, the new address of an account
+        //// (« Nouvelle adresse e-mail » in French), on the button that writes a message. Drop when upstream gives
+        //// the word a context.
+        action: {
+          key: 'email',
+          label: __('New email', null, 'Write a message'),
+        },
       },
       comments: {
         title: __('No comments yet'),

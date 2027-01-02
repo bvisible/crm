@@ -39,7 +39,10 @@ If a row turns red, upstream put the old code back (or moved it): read the merge
 | `frontend/src/stores/organizations.js` | absent | `'PermissionError'` | 2026-12-30: a refusal is not an ended session: a sales representative was sent from every page of leads to the home |
 | `crm/fcrm/doctype/crm_fields_layout/side_panel.py` | absent | `frappe\.get_list\(` | 2026-12-30: the side panel of a lead was empty for whoever reads leads by a role of their own |
 | `frontend/src/components/GenericRecord/LinkedList*.vue` | present | `linkedListWords` | 2027-01-01: the empty tab of a contact or an organization offers « Nouvelle affaire », in a French that agrees; the phone's `LinkedListPhone.vue` is held by `anEmptyTabOffersTheFirstOne.test.js` |
+| `frontend/src/pages/GenericList.vue` | present | `getEmptyTitle\(getDoctypeLabel\(doctype\)\)` | 2027-01-02: an empty list read « Aucun Organisation CRM pour l'instant »; the phone's list and the colour of a contact's organization are held by `aGenericListIsReadInFrenchAndInTheDark.test.js` |
 | `frontend/vite.config.js` | present | `sharedWords\(\)` | 2026-12-30: without it the generic lists and records are in English |
+| `frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue` | present | `__\('Items', null, 'Rows of the menu'\)` | 2027-01-02: a bare « Items » is said in ERPNext's words, « Articles » over the rows of a menu |
+| `frontend/src/components/GenericRecord/RecordTimeline.vue` | present | `__\('New email', null, 'Write a message'\)` | 2027-01-02: a bare « New email » is said in Frappe's words, a new address on the button that writes a message |
 
 ### Only on `version-16`: no guided setup, no example data (2026-12-23)
 

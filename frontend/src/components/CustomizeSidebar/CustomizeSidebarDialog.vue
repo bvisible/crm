@@ -32,8 +32,10 @@
             class="flex h-12 shrink-0 items-center justify-between gap-2 pl-6 pr-4 pt-2"
           >
             <span class="flex items-baseline gap-1.5">
+              <!-- //// Neoffice — with a context: a bare « Items » is said in ERPNext's words, the goods one sells
+              //// (« Articles » in French), over the rows of a menu. Drop when upstream gives the word a context. -->
               <span class="text-base-medium text-ink-gray-8">
-                {{ __('Items') }}
+                {{ __('Items', null, 'Rows of the menu') }}
               </span>
               <span class="text-sm tabular-nums text-ink-gray-5">
                 {{ itemCount }}

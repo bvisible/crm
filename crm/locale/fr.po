@@ -20506,3 +20506,13 @@ msgstr "Aucun {0}"
 #: frontend/src/components/ListViews/GenericListFooter.vue:21
 msgid "of"
 msgstr "de"
+
+#: frontend/src/components/CustomizeSidebar/CustomizeSidebarDialog.vue:38
+msgctxt "Rows of the menu"
+msgid "Items"
+msgstr "Rubriques"
+
+#: frontend/src/components/GenericRecord/RecordTimeline.vue:141
+msgctxt "Write a message"
+msgid "New email"
+msgstr "Rédiger un e-mail"
